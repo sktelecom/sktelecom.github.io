@@ -1,17 +1,18 @@
 ---
-title: "에이닷 전화"
-linkTitle: "에이닷 전화"
+title: "A. Phone"
+linkTitle: "A. Phone"
 weight: 1
 type: docs
 description: >
 ---
 
-에이닷 전화 오픈소스 고지문 / 소스 코드
+Open Source Notice & Source Code for A. Phone
 
 ### Android
 
 | Version | OSS Notice | Source Code |
 |---|:---:|:---:|
+| 14.5.0 | [notice](https://opensource.sktelecom.com/compliance_artifacts/t_phone/android/14.5.0/A._Phone_Android_14.5.0_OSS_Notice.html)  | [zip](https://opensource.sktelecom.com/compliance_artifacts/t_phone/android/14.3.0/sources.zip) |
 | 14.4.0 | [notice](https://opensource.sktelecom.com/compliance_artifacts/t_phone/android/14.4.0/A._Phone_Android_14.4.0_OSS_Notice.html)  | [zip](https://opensource.sktelecom.com/compliance_artifacts/t_phone/android/14.3.0/sources.zip) |
 | 14.3.0 | [notice](https://opensource.sktelecom.com/compliance_artifacts/t_phone/android/14.3.0/A._Phone_Android_14.3.0_OSS_Notice.html)  | [zip](https://opensource.sktelecom.com/compliance_artifacts/t_phone/android/14.3.0/sources.zip) |
 | 14.0.0 | [notice](https://opensource.sktelecom.com/compliance_artifacts/t_phone/android/14.0.0/A._Phone_Android_14.0.0_OSS_Notice.html)  | [zip](https://opensource.sktelecom.com/compliance_artifacts/t_phone/android/14.0.0/sources.zip) |
