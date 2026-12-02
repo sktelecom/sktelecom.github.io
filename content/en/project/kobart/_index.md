@@ -49,8 +49,8 @@ pip install transformers torch
 from transformers import PreTrainedTokenizerFast, BartForConditionalGeneration
 
 # Load model and tokenizer
-tokenizer = PreTrainedTokenizerFast.from_pretrained('gogamza/kobart-base-v2')
-model = BartForConditionalGeneration.from_pretrained('gogamza/kobart-base-v2')
+tokenizer = PreTrainedTokenizerFast.from_pretrained('skt/kobart-base-v1')
+model = BartForConditionalGeneration.from_pretrained('skt/kobart-base-v1')
 
 # Summarize long text
 text = """
@@ -133,4 +133,4 @@ trainer.train()
 ## Resources
 
 * GitHub: [https://github.com/SKT-AI/KoBART](https://github.com/SKT-AI/KoBART)
-* Hugging Face: [gogamza/kobart-base-v2](https://huggingface.co/gogamza/kobart-base-v2)
+* Hugging Face: [skt/kobart-base-v1](https://huggingface.co/skt/kobart-base-v1)

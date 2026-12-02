@@ -49,8 +49,8 @@ pip install transformers torch
 from transformers import PreTrainedTokenizerFast, BartForConditionalGeneration
 
 # 모델 및 토크나이저 로드
-tokenizer = PreTrainedTokenizerFast.from_pretrained('gogamza/kobart-base-v2')
-model = BartForConditionalGeneration.from_pretrained('gogamza/kobart-base-v2')
+tokenizer = PreTrainedTokenizerFast.from_pretrained('skt/kobart-base-v1')
+model = BartForConditionalGeneration.from_pretrained('skt/kobart-base-v1')
 
 # 긴 텍스트 요약
 text = """
@@ -134,4 +134,4 @@ trainer.train()
 ## 리소스
 
 * GitHub: [https://github.com/SKT-AI/KoBART](https://github.com/SKT-AI/KoBART)
-* Hugging Face: [gogamza/kobart-base-v2](https://huggingface.co/gogamza/kobart-base-v2)
+* Hugging Face: [skt/kobart-base-v1](https://huggingface.co/skt/kobart-base-v1)
