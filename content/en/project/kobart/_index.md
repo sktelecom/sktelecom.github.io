@@ -16,7 +16,7 @@ KoBART is a BART (Bidirectional and Auto-Regressive Transformers) model speciali
 ## Project Information
 
 * Developer: SK Telecom (SKT-AI)
-* License: CC-BY-NC-SA 4.0
+* License: [MIT](https://github.com/SKT-AI/KoBART/blob/main/LICENSE)
 * GitHub: [https://github.com/SKT-AI/KoBART](https://github.com/SKT-AI/KoBART)
 
 ## Key Features

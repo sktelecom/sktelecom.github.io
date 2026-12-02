@@ -16,7 +16,7 @@ KoBART는 한국어 텍스트 생성 및 요약에 특화된 BART(Bidirectional 
 ## 프로젝트 정보
 
 * 개발: SK텔레콤 (SKT-AI)
-* 라이선스: CC-BY-NC-SA 4.0
+* 라이선스: [MIT](https://github.com/SKT-AI/KoBART/blob/main/LICENSE)
 * GitHub: [https://github.com/SKT-AI/KoBART](https://github.com/SKT-AI/KoBART)
 
 ## 주요 특징
