@@ -3,6 +3,8 @@ title: "A. Phone"
 linkTitle: "A. Phone"
 weight: 1
 type: docs
+aliases:
+  - /compliance/t_phone/
 description: >
 ---
 

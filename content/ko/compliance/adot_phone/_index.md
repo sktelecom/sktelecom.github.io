@@ -3,6 +3,8 @@ title: "에이닷 전화"
 linkTitle: "에이닷 전화"
 weight: 1
 type: docs
+aliases:
+  - /compliance/t_phone/
 description: >
 ---
 
