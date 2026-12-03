@@ -3,6 +3,8 @@ title: "T Universe"
 linkTitle: "T Universe"
 weight: 1
 type: docs
+aliases:
+  - /compliance/ssp2.0/
 description: >
 ---
 
