@@ -42,7 +42,7 @@ docker pull ghcr.io/sktelecom/sbom-generator:latest
 /path/to/bomlens/scripts/scan-sbom.sh --ui
 ```
 
-A CLI workflow for CI/CD pipelines is also provided, and a double-click desktop app is available for Windows and macOS. For more details, see the [BomLens project page](/en/project/sbom-generator/) and the [getting started guide](https://github.com/sktelecom/bomlens/blob/main/docs/getting-started.en.md).
+A CLI workflow for CI/CD pipelines is also provided, and a double-click desktop app is available for Windows and macOS. For more details, see the [BomLens project page](/en/project/sbom-generator/) and the [getting started guide](https://sktelecom.github.io/bomlens/start/first-scan/).
 
 We hope BomLens helps with your software supply chain security and open source compliance work. If you have feedback or suggestions, please share them anytime on [GitHub](https://github.com/sktelecom/bomlens).
 

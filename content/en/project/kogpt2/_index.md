@@ -211,7 +211,7 @@ while True:
 
 * GitHub: [https://github.com/SKT-AI/KoGPT2](https://github.com/SKT-AI/KoGPT2)
 * Hugging Face: [skt/kogpt2-base-v2](https://huggingface.co/skt/kogpt2-base-v2)
-* Tutorials: [GitHub Examples](https://github.com/SKT-AI/KoGPT2/tree/master/scripts)
+* Tutorials: [GitHub Examples](https://github.com/SKT-AI/KoGPT2#readme)
 * Issues: [GitHub Issues](https://github.com/SKT-AI/KoGPT2/issues)
 
 ## License
