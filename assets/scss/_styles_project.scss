@@ -234,6 +234,27 @@ body {
   font-weight: 400;
 }
 
+/* 현재 섹션 표시 */
+.td-navbar .nav-link.active {
+  font-weight: 600;
+  text-decoration: underline 2px var(--skt-accent);
+  text-underline-offset: .4em;
+}
+
+/* 첫 화면의 고지문 바로가기 */
+.skt-hero__notice {
+  margin: 1.25rem 0 0;
+  word-break: keep-all;
+  a { color: var(--skt-text-muted); text-decoration: underline; text-underline-offset: .2em; }
+}
+
+/* 한글이 단어 중간에서 끊기지 않게 한다 */
+.td-content,
+.skt-section-page {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
 /* ===================================================================
    4. 재사용 컴포넌트 (skt- 네임스페이스)
    =================================================================== */

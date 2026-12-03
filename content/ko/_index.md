@@ -6,6 +6,8 @@ hero_cta_primary_text: 가이드 보러가기
 hero_cta_primary_url: /guide/
 hero_cta_secondary_text: 공개 프로젝트
 hero_cta_secondary_url: /project/
+hero_notice_text: 제품의 오픈소스 고지문과 소스 코드 찾기
+hero_notice_url: compliance/
 features:
   - icon: fa-layer-group
     title: Technology
