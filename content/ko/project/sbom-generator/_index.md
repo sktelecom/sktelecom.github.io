@@ -90,7 +90,7 @@ Apache License 2.0 - 상업적 사용 가능
 ## 리소스
 
 * GitHub: [https://github.com/sktelecom/bomlens](https://github.com/sktelecom/bomlens)
-* 시작하기: [getting-started.md](https://github.com/sktelecom/bomlens/blob/main/docs/getting-started.md)
-* 라이선스 담당자용 빠른 시작: [notice-quickstart.md](https://github.com/sktelecom/bomlens/blob/main/docs/notice-quickstart.md)
+* 시작하기: [첫 스캔](https://sktelecom.github.io/bomlens/ko/start/first-scan/)
+* 결과 확인: [보고서 가이드](https://sktelecom.github.io/bomlens/ko/guides/reports/)
 * 데스크톱 앱 다운로드: [Releases](https://github.com/sktelecom/bomlens/releases)
 * 이슈: [GitHub Issues](https://github.com/sktelecom/bomlens/issues)

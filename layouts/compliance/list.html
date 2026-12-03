@@ -14,12 +14,13 @@
   </div>
 
   <div class="skt-compliance-list" id="complianceList">
-    {{ range .Pages.ByTitle }}
+    {{/* ISO5230 은 제품이 아니라 인증 안내 문서라 목록에서 뺀다(상단 안내에 링크가 있다) */}}
+    {{ range .Pages.ByTitle }}{{ if ne (path.Base .RelPermalink) "iso5230" }}
       <a class="skt-compliance-item" href="{{ .RelPermalink }}" data-name="{{ lower .Title }}">
         <span>{{ .Title }}</span>
         <i class="fas fa-chevron-right" aria-hidden="true"></i>
       </a>
-    {{ end }}
+    {{ end }}{{ end }}
   </div>
   <p id="complianceNoResult" class="text-center py-5" style="color:var(--skt-text-muted)" hidden>
     {{ T "compliance_no_results" }}

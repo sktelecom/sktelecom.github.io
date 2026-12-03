@@ -213,7 +213,7 @@ while True:
 
 * GitHub: [https://github.com/SKT-AI/KoGPT2](https://github.com/SKT-AI/KoGPT2)
 * Hugging Face: [skt/kogpt2-base-v2](https://huggingface.co/skt/kogpt2-base-v2)
-* 튜토리얼: [GitHub Examples](https://github.com/SKT-AI/KoGPT2/tree/master/scripts)
+* 튜토리얼: [GitHub Examples](https://github.com/SKT-AI/KoGPT2#readme)
 * 이슈: [GitHub Issues](https://github.com/SKT-AI/KoGPT2/issues)
 
 ## 라이선스

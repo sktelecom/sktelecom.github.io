@@ -90,7 +90,7 @@ Apache License 2.0 - Commercial use allowed
 ## Resources
 
 * GitHub: [https://github.com/sktelecom/bomlens](https://github.com/sktelecom/bomlens)
-* Getting started: [getting-started.en.md](https://github.com/sktelecom/bomlens/blob/main/docs/getting-started.en.md)
-* Usage guide: [usage-guide.en.md](https://github.com/sktelecom/bomlens/blob/main/docs/usage-guide.en.md)
+* Getting started: [First scan](https://sktelecom.github.io/bomlens/start/first-scan/)
+* Reading results: [Reports guide](https://sktelecom.github.io/bomlens/guides/reports/)
 * Desktop app download: [Releases](https://github.com/sktelecom/bomlens/releases)
 * Issues: [GitHub Issues](https://github.com/sktelecom/bomlens/issues)

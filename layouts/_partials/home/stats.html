@@ -2,7 +2,7 @@
 {{ $projectSection := .Site.GetPage "/project" }}
 {{ $complianceSection := .Site.GetPage "/compliance" }}
 {{ $projects := 0 }}{{ with $projectSection }}{{ $projects = len .Pages }}{{ end }}
-{{ $compliance := 0 }}{{ with $complianceSection }}{{ $compliance = len .Pages }}{{ end }}
+{{ $compliance := 0 }}{{ with $complianceSection }}{{ range .Pages }}{{ if ne (path.Base .RelPermalink) "iso5230" }}{{ $compliance = add $compliance 1 }}{{ end }}{{ end }}{{ end }}
 {{ $posts := len (where .Site.RegularPages "Section" "blog") }}
 {{ $years := sub now.Year 2019 }}
 <section class="skt-section skt-section--subtle py-5">

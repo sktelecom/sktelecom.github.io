@@ -42,7 +42,7 @@ docker pull ghcr.io/sktelecom/sbom-generator:latest
 /path/to/bomlens/scripts/scan-sbom.sh --ui
 ```
 
-CI/CD 파이프라인에 붙일 수 있는 명령줄 사용법도 제공하며, Windows와 macOS에서는 더블 클릭으로 실행되는 데스크톱 앱도 받을 수 있습니다. 더 자세한 내용은 [BomLens 프로젝트 소개](/project/sbom-generator/)와 [시작하기 문서](https://github.com/sktelecom/bomlens/blob/main/docs/getting-started.md)를 참고해 주세요.
+CI/CD 파이프라인에 붙일 수 있는 명령줄 사용법도 제공하며, Windows와 macOS에서는 더블 클릭으로 실행되는 데스크톱 앱도 받을 수 있습니다. 더 자세한 내용은 [BomLens 프로젝트 소개](/project/sbom-generator/)와 [시작하기 문서](https://sktelecom.github.io/bomlens/ko/start/first-scan/)를 참고해 주세요.
 
 소프트웨어 공급망 보안과 오픈소스 컴플라이언스 업무에 BomLens가 도움이 되기를 바랍니다. 사용 중 의견이나 개선 제안이 있다면 [GitHub](https://github.com/sktelecom/bomlens)에서 언제든 남겨 주세요.
 
