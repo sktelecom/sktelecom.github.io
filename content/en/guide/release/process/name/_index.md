@@ -34,5 +34,5 @@ That is, "Test Library for Java" is better than "Java Test Library."
 It is also important to verify that the project name does not infringe a trademark. A company that holds the trademark could later request that the project be discontinued or take legal action. There is no need to create a situation where you have to take on such a risk. You can check for trademark conflicts using Kipris's [trademark search](http://kdtj.kipris.or.kr/kdtj/searchLogina.do?method=loginTM) (or, for overseas, the [WIPO Global Brand Database](https://www3.wipo.int/branddb/en/)).
 
 {{% alert title="T-legalnet" color="warning" %}}
-If you need a more detailed check regarding trademarks, get a review from the IPR team through [T-legalnet](http://t-legalnet.sktelecom.com).
+If you need a more detailed check regarding trademarks, get a review from the IPR team through T-legalnet (internal system).
 {{% /alert %}}
