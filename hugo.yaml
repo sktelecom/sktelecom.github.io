@@ -23,15 +23,6 @@ taxonomies:
   tag: tags
   category: categories
 
-# Highlighting config
-pygmentsCodeFences: true
-pygmentsUseClasses: false
-# Use the new Chroma Go highlighter in Hugo.
-pygmentsUseClassic: false
-# pygmentsOptions: "linenos=table"
-# See https://help.farbox.com/pygments.html
-pygmentsStyle: tango
-
 # Configure how URLs look like per section.
 permalinks:
   blog: /:section/:year/:month/:day/:slug/
@@ -70,6 +61,8 @@ markup:
   highlight:
     # See a complete list of available styles at https://xyproto.github.io/splash/docs/all.html
     style: tango
+    # 클래스 방식이어야 다크 모드 색(td/code-dark)이 적용된다
+    noClasses: false
     # Uncomment if you want your chosen highlight style used for code blocks without a specified language
     # guessSyntax: true
 

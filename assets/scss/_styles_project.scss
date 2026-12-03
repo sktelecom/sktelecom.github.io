@@ -770,6 +770,7 @@ a.skt-card:hover,
     overflow: auto;                 /* 모바일 가로 스크롤 + radius 클립 */
   }
   .skt-table > table {
+    display: table;                 /* Docsy 의 display:block 은 width:100% 를 무시한다 */
     margin: 0;
     width: 100%;
     border-collapse: collapse;
@@ -997,4 +998,7 @@ a.skt-card:hover,
   .skt-table td { border-color: var(--skt-border-strong); }
   .skt-table tbody tr:hover > * { background: var(--skt-surface-muted); }
   img { border-color: var(--skt-border-strong); }
+  /* 투명 배경 그림의 검은 선과 글자가 보이도록 밝은 바탕을 준다.
+     PNG 는 렌더 훅이 WebP 로 바꾸므로 SVG(자체 배경 있음)만 제외한다 */
+  img:not([src$='.svg']) { background: #f1f1f1; }
 }
