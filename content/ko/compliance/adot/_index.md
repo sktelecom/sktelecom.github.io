@@ -65,4 +65,4 @@ description: >
 | 1.4.0 | [notice](https://opensource.sktelecom.com/compliance_artifacts/a./ios/1.4.0/A._ios_1.4.0_OSS_Notice.html)  | [zip](https://opensource.sktelecom.com/compliance_artifacts/a./ios/0.9.17/swift-ical-0.0.8.zip) |
 | 1.3.0 | [notice](https://opensource.sktelecom.com/compliance_artifacts/a./ios/1.3.0/A._ios_1.3.0_OSS_Notice.html)  | [zip](https://opensource.sktelecom.com/compliance_artifacts/a./ios/0.9.17/swift-ical-0.0.8.zip) |
 | 1.2.0 | [notice](https://opensource.sktelecom.com/compliance_artifacts/a./ios/1.2.0/A._ios_1.2.0_OSS_Notice.html)  | [zip](https://opensource.sktelecom.com/compliance_artifacts/a./ios/0.9.17/swift-ical-0.0.8.zip) |
-| 0.9.17 | [notice](https://opensource.sktelecom.com/compliance_artifacts/a./ios/0.9.17/A._ios_0.9.17_OSS_Notice.html)  | [zip](https://opensource.sktelecom.com/compliance_artifacts/a./ios/A._ios_0.9.17/swift-ical-0.0.8.zip) |
+| 0.9.17 | [notice](https://opensource.sktelecom.com/compliance_artifacts/a./ios/0.9.17/A._ios_0.9.17_OSS_Notice.html)  | [zip](https://opensource.sktelecom.com/compliance_artifacts/a./ios/0.9.17/swift-ical-0.0.8.zip) |
