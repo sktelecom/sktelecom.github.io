@@ -49,8 +49,6 @@ Activities that minimize legal risk by complying with open source license obliga
 {{% alert title="Requesting an Open Source Notice" color="warning" %}}
 For open source compliance activities such as issuing notices, SK Telecom development organizations should finalize the open source to be used at the analysis/design completion stage of the development process and then request a review through ITGO.
 
-* http://link-removed
-
 The responsible department (IPR Team, Legal & Compliance Management Group) reviews the request and issues the open source notice to be used for the notification.
 
 {{% /alert %}}
@@ -65,11 +63,9 @@ GitHub, the representative open source repository, detects vulnerable dependenci
 
 ### Requesting a Security Vulnerability Assessment
 SK Telecom operates tools for assessing open source security vulnerabilities. You can request an assessment from the responsible department (Information Security).
-* [Request an Open Source Security Vulnerability Assessment](http://link-removed/)
 
 ## SK Telecom Open Source Policy
-For the SK Telecom open source policy, departmental R&R, and verification process, refer to the following page.
-* [Open Source Review Process (internal only)](https://link-removed/)
+For the SK Telecom open source policy, departmental R&R, and verification process, refer to the internal document (Open Source Review Process).
 
 
 ---
