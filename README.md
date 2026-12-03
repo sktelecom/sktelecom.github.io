@@ -8,7 +8,7 @@ SK Telecom shares innovative technologies across AI, Big Data, Cloud, and more a
 
 This website is built with:
 - **[Hugo](https://gohugo.io/)** - Fast, modern static site generator
-- **[Docsy](https://github.com/google/docsy)** - Professional documentation theme for open source projects
+- **[Docsy](https://github.com/docsy/docsy)** - Professional documentation theme for open source projects
 - **GitHub Actions** - Automated build and deployment to GitHub Pages
 
 All content is written in Markdown, automatically built by Hugo, and deployed to GitHub Pages on every commit to the `master` branch.
@@ -18,6 +18,7 @@ All content is written in Markdown, automatically built by Hugo, and deployed to
 
 ### Prerequisites
 - Node.js 22+ (Hugo Extended and PostCSS are installed locally via npm)
+- [Dart Sass](https://github.com/sass/dart-sass/releases) on `PATH` (see [local website server](docs/local-website-server.md))
 - Go toolchain (required because the Docsy theme is fetched as a Hugo module, not a git submodule)
 
 > The exact Hugo Extended version is pinned in `package.json` and installed by `npm ci`,
