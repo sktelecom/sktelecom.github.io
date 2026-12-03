@@ -168,7 +168,7 @@ The namespace must hold the identifier the repository itself uses. A human-reada
 
 A component needs a PURL even when its source was copied into your project without a package manager, or copied and then modified. A component without a PURL does not appear in the analysis result and is left out of the check. Because the SBOM is accepted without any error, the submitter has no way to notice that it was left out.
 
-Write the PURL based on the original repository the source was taken from. For source taken from GitHub, use `pkg:github/<owner>/<repo>@<tag>`.
+Write the PURL based on the original repository the source was taken from. For source taken from GitHub, use `pkg:github/<owner>/<repo>@<version>`. Use the tag of the original you took as the version. For an older version that has no tag, use the version number written in that source.
 
 *   **Example**: Minizip taken from version 1.1 of the repository owned by `nmoinvaz` is `pkg:github/nmoinvaz/minizip@1.1`.
 *   **If you modified it**: Put the version of the original you took in the PURL, and record the modification in the component's `description` and `pedigree`. PURL matching works on the repository and the version, so a modification does not change how it behaves.
