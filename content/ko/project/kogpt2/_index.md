@@ -17,7 +17,7 @@ KoGPT2는 한국어로 학습된 오픈소스 기반 GPT-2 모델입니다. Open
 
 * 개발: SK텔레콤
 * 출시일: 2020년 (한국 최초 한국어 GPT-2 오픈소스)
-* 라이선스: CC-BY-NC-ND 4.0 (수정 및 재배포 가능)
+* 라이선스: [CC-BY-NC-SA 4.0](https://github.com/SKT-AI/KoGPT2/blob/master/LICENSE) (비상업적 이용, 동일 조건 변경 허락)
 * GitHub: [https://github.com/SKT-AI/KoGPT2](https://github.com/SKT-AI/KoGPT2)
 
 ## 주요 특징
@@ -213,9 +213,9 @@ while True:
 
 * GitHub: [https://github.com/SKT-AI/KoGPT2](https://github.com/SKT-AI/KoGPT2)
 * Hugging Face: [skt/kogpt2-base-v2](https://huggingface.co/skt/kogpt2-base-v2)
-* 튜토리얼: [GitHub Examples](https://github.com/SKT-AI/KoGPT2/tree/master/scripts)
+* 튜토리얼: [GitHub Examples](https://github.com/SKT-AI/KoGPT2#readme)
 * 이슈: [GitHub Issues](https://github.com/SKT-AI/KoGPT2/issues)
 
 ## 라이선스
 
-CC-BY-NC-ND 4.0 - 비상업적 사용, 수정 및 재배포 가능
+CC-BY-NC-SA 4.0 - 비상업적 사용, 수정 및 재배포 가능 (동일한 라이선스 적용)

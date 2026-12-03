@@ -3,6 +3,8 @@ title: "T kids safe pack"
 linkTitle: "T kids safe pack"
 weight: 1
 type: docs
+aliases:
+  - /compliance/t_safepack/
 description: >
 ---
 

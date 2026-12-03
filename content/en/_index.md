@@ -6,6 +6,8 @@ hero_cta_primary_text: Read the Guide
 hero_cta_primary_url: /en/guide/
 hero_cta_secondary_text: View Projects
 hero_cta_secondary_url: /en/project/
+hero_notice_text: Find open source notices and source code for our products
+hero_notice_url: compliance/
 features:
   - icon: fa-layer-group
     title: Technology

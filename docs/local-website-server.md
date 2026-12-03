@@ -16,6 +16,14 @@ Hugo는 따로 설치하지 않아도 됩니다. 정확한 Hugo Extended 버전�
 
 시스템에 Hugo가 이미 설치되어 있더라도 `hugo` 명령을 직접 실행하지 마세요. 버전이 이 프로젝트가 요구하는 것과 다르면 Docsy 테마와 호환되지 않아 페이지 렌더링이 실패할 수 있습니다. 항상 `npm run serve`, `npm run build` 등 npm 스크립트로 실행해 고정된 버전을 사용하세요.
 
+## Dart Sass 설치
+
+SCSS 변환에 Dart Sass가 필요합니다. [릴리스 페이지](https://github.com/sass/dart-sass/releases/tag/1.108.2)에서 운영체제에 맞는 압축 파일(예: `macos-arm64`, `windows-x64`)을 받아 풀고, 풀린 `dart-sass` 폴더를 `PATH`에 추가합니다. CI와 같은 버전(1.108.2)을 사용하세요. npm의 `sass` 패키지는 Hugo에서 동작하지 않습니다.
+
+```bash
+sass --embedded --version   # 버전 정보가 JSON으로 출력되면 정상
+```
+
 ## Go 설치
 
 Docsy 테마는 [Hugo 모듈](https://gohugo.io/hugo-modules/)([`go.mod`](../go.mod))로 받아오므로, 로컬에서 빌드하려면 [Go](https://go.dev/dl/) 툴체인이 별도로 설치되어 있어야 합니다. Go로 직접 코드를 작성하지는 않으며, Hugo가 모듈을 내려받을 때만 사용됩니다. PATH에서 `go` 명령을 쓸 수 있는지 확인하세요.

@@ -1,6 +1,8 @@
 name: Deploy Hugo Site to GitHub Pages
 
 on:
+  push:
+    branches: ["master"]
   workflow_dispatch:
 
 permissions:
@@ -28,6 +30,17 @@ jobs:
           node-version: 'current'
           cache: 'npm'
           cache-dependency-path: '**/package-lock.json'
+
+      # Docsy 0.17 부터 SCSS 변환에 Dart Sass 가 필요하다. 버전과 체크섬을 함께 고정한다.
+      - name: Install Dart Sass
+        env:
+          DART_SASS_VERSION: 1.108.2
+          DART_SASS_SHA256: 32d2eb5b83cbc180fce9657ff3c57401a9006c59eccfe0bfdde0aa755a66d42f
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/dart-sass.tar.gz" "https://github.com/sass/dart-sass/releases/download/${DART_SASS_VERSION}/dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz"
+          echo "${DART_SASS_SHA256}  $RUNNER_TEMP/dart-sass.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/dart-sass.tar.gz" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/dart-sass" >> "$GITHUB_PATH"
 
       - name: Install dependencies
         run: npm install

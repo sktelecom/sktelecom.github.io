@@ -19,7 +19,7 @@
 
 ## 개발 환경 구성
 
-이 사이트는 웹사이트 구축용 오픈소스인 [Hugo](https://gohugo.io/) 프레임워크를 기반으로 문서 작업에 최적화된 [Docsy](https://github.com/google/docsy) 테마를 사용하여 제작하였습니다. 
+이 사이트는 웹사이트 구축용 오픈소스인 [Hugo](https://gohugo.io/) 프레임워크를 기반으로 문서 작업에 최적화된 [Docsy](https://github.com/docsy/docsy) 테마를 사용하여 제작하였습니다. 
 
 개발 환경을 구성하여 로컬에서 웹사이트를 실행할 수 있습니다. Hugo는 별도로 설치할 필요가 없으며, 다음 가이드에 따라 Node.js 설치 등 필요한 작업을 수행하세요.
 

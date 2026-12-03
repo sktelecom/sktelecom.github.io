@@ -3,6 +3,8 @@ title: "T 우주"
 linkTitle: "T 우주"
 weight: 1
 type: docs
+aliases:
+  - /compliance/ssp2.0/
 description: >
 ---
 

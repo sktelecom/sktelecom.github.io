@@ -18,5 +18,8 @@
         </a>
       {{ end }}
     </div>
+    {{ with .Params.hero_notice_text }}
+      <p class="skt-hero__notice"><a href="{{ $.Params.hero_notice_url | relLangURL }}">{{ . }}</a></p>
+    {{ end }}
   </div>
 </section>

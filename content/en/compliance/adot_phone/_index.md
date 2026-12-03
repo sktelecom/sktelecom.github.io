@@ -3,6 +3,8 @@ title: "A. Phone"
 linkTitle: "A. Phone"
 weight: 1
 type: docs
+aliases:
+  - /compliance/t_phone/
 description: >
 ---
 
@@ -12,6 +14,7 @@ Open Source Notice & Source Code for A. Phone
 
 | Version | OSS Notice | Source Code |
 |---|:---:|:---:|
+| 14.5.0 | [notice](https://opensource.sktelecom.com/compliance_artifacts/t_phone/android/14.5.0/A._Phone_Android_14.5.0_OSS_Notice.html)  | [zip](https://opensource.sktelecom.com/compliance_artifacts/t_phone/android/14.3.0/sources.zip) |
 | 14.4.0 | [notice](https://opensource.sktelecom.com/compliance_artifacts/t_phone/android/14.4.0/A._Phone_Android_14.4.0_OSS_Notice.html)  | [zip](https://opensource.sktelecom.com/compliance_artifacts/t_phone/android/14.3.0/sources.zip) |
 | 14.3.0 | [notice](https://opensource.sktelecom.com/compliance_artifacts/t_phone/android/14.3.0/A._Phone_Android_14.3.0_OSS_Notice.html)  | [zip](https://opensource.sktelecom.com/compliance_artifacts/t_phone/android/14.3.0/sources.zip) |
 | 14.0.0 | [notice](https://opensource.sktelecom.com/compliance_artifacts/t_phone/android/14.0.0/A._Phone_Android_14.0.0_OSS_Notice.html)  | [zip](https://opensource.sktelecom.com/compliance_artifacts/t_phone/android/14.0.0/sources.zip) |

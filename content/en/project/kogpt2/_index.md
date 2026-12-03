@@ -17,7 +17,7 @@ KoGPT2 is an open-source based GPT-2 model trained on Korean language. By optimi
 
 * Developer: SK Telecom
 * Release Date: 2020 (Korea's first open-source Korean GPT-2)
-* License: CC-BY-NC-ND 4.0 (Modification and redistribution allowed for non-commercial use)
+* License: [CC-BY-NC-SA 4.0](https://github.com/SKT-AI/KoGPT2/blob/master/LICENSE) (non-commercial use, share alike)
 * GitHub: [https://github.com/SKT-AI/KoGPT2](https://github.com/SKT-AI/KoGPT2)
 
 ## Key Features
@@ -211,9 +211,9 @@ while True:
 
 * GitHub: [https://github.com/SKT-AI/KoGPT2](https://github.com/SKT-AI/KoGPT2)
 * Hugging Face: [skt/kogpt2-base-v2](https://huggingface.co/skt/kogpt2-base-v2)
-* Tutorials: [GitHub Examples](https://github.com/SKT-AI/KoGPT2/tree/master/scripts)
+* Tutorials: [GitHub Examples](https://github.com/SKT-AI/KoGPT2#readme)
 * Issues: [GitHub Issues](https://github.com/SKT-AI/KoGPT2/issues)
 
 ## License
 
-CC-BY-NC-ND 4.0 - Non-commercial use, modification and redistribution allowed
+CC-BY-NC-SA 4.0 - Non-commercial use, modification and redistribution allowed under the same license
