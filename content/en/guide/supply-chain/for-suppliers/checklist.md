@@ -39,7 +39,7 @@ Missing transitive dependencies are the most common reason for rejection. Be sur
 
 ### 4. Identifier (PURL) Check
 SK Telecom's system maps vulnerabilities by PURL. This is the most important item.
-- [ ] Does every component (`components`) object contain a `purl` field?
+- [ ] Does every component (`components`) object contain a `purl` field? (Entries of type `file` and `operating-system` are exempt; see the PURL section of [Submission Requirements](../requirements/).)
 - [ ] Does the number of components with a PURL match (or come close to) the total component count?
 - [ ] Does the PURL format follow the standard (`pkg:type/namespace/name@version`)?
 - [ ] Is every PURL type one that the Package URL specification defines? A type invented by a tool (for example `pkg:applications/`) passes format validation, but it names no repository to query, so matching fails.
@@ -54,8 +54,9 @@ Use the commands below to check the PURL count directly. The total component cou
 
 ```bash
 # CycloneDX — the two values should be equal
-jq '.components | length' sbom.json                      # total component count
-jq '[.components[] | select(.purl)] | length' sbom.json  # count with a PURL
+# entries of type file and operating-system are exempt from the PURL requirement, so they are not counted
+jq '[.components[] | select(.type != "file" and .type != "operating-system")] | length' sbom.json              # total component count
+jq '[.components[] | select(.type != "file" and .type != "operating-system") | select(.purl)] | length' sbom.json  # count with a PURL
 
 # SPDX — number of packages that have a PURL (externalRef)
 jq '[.packages[] | select(.externalRefs[]?.referenceType == "purl")] | length' sbom.json
