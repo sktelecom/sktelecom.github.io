@@ -39,7 +39,7 @@ jq empty sbom.json && echo "OK: valid JSON"
 
 ### 4. 식별자 (PURL) 확인
 SK텔레콤 시스템은 PURL로 취약점을 매핑합니다. 가장 중요한 항목입니다.
-- [ ] 모든 컴포넌트(`components`) 객체 안에 `purl` 필드가 존재하는가?
+- [ ] 모든 컴포넌트(`components`) 객체 안에 `purl` 필드가 존재하는가? (`type`이 `file`, `operating-system`인 항목은 제외. [제출 요구사항](../requirements/)의 PURL 절 참고)
 - [ ] purl 보유 컴포넌트 수가 전체 컴포넌트 수와 일치(또는 근접)하는가?
 - [ ] PURL 형식이 표준(`pkg:type/namespace/name@version`)을 따르는가?
 - [ ] PURL 타입이 Package URL 규격에 정의된 것인가? 도구가 지어낸 타입(예: `pkg:applications/`)은 형식 검사를 통과해도 조회할 저장소를 특정할 수 없어 매칭에 실패합니다.
@@ -54,8 +54,9 @@ SK텔레콤 시스템은 PURL로 취약점을 매핑합니다. 가장 중요한 
 
 ```bash
 # CycloneDX — 두 값이 같아야 한다
-jq '.components | length' sbom.json                      # 전체 컴포넌트 수
-jq '[.components[] | select(.purl)] | length' sbom.json  # purl 보유 수
+# type이 file, operating-system인 항목은 PURL 요구에서 제외되므로 세지 않는다
+jq '[.components[] | select(.type != "file" and .type != "operating-system")] | length' sbom.json              # 전체 컴포넌트 수
+jq '[.components[] | select(.type != "file" and .type != "operating-system") | select(.purl)] | length' sbom.json  # purl 보유 수
 
 # SPDX — purl(externalRef) 보유 패키지 수
 jq '[.packages[] | select(.externalRefs[]?.referenceType == "purl")] | length' sbom.json

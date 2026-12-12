@@ -110,6 +110,8 @@ PURL (Package URL) is a standard URL format for uniquely identifying a software 
 
 Here, "component" means an entry in the SBOM's `components` list (an individual library or package); it does not apply to the top-level product itself (the component information in the SBOM's metadata). A first-party component that has a supplier and a SHA-512 hash may also be submitted without a PURL (see [5. First-Party Components](#5-first-party-components)).
 
+A scan of an image, a binary or firmware can also record entries whose `type` is `file` (an individual file such as an executable or a configuration file) and `operating-system` (the distribution itself, for example `debian 12`). The Package URL specification defines no type for a single file or for a whole distribution, so these two kinds of entries are exempt from the PURL requirement. A file entry is identified by its hash. A package contained in such a file (for example a jar inside an image or a library linked into a binary) still needs its own component with a PURL.
+
 > **A PURL must be in the standard format beginning with the `pkg:` prefix.** Free text such as `name:version` or `org/repo:tag` is not allowed; in such cases vulnerability mapping is impossible and the SBOM will be rejected.
 
 Some PURLs look well formed and still fail to match. The three rules below are not caught by schema validation, so check them with particular care.
