@@ -3487,7 +3487,7 @@ section.warning h1 { color: #FF6F00; }
 </tbody>
 </table>
 <blockquote>
-<p>※ Trivy: 2025년 공급망 공격 피해 → GitHub Actions에서 <code>@latest</code> 금지, 버전 고정 필수</p>
+<p>※ Trivy: 2026년 공급망 공격 피해 → GitHub Actions에서 <code>@latest</code> 금지, 버전 고정 필수</p>
 </blockquote>
 <div class="url-link"><a href="https://sktelecom.github.io/guide/use/check/">sktelecom.github.io/guide/use/check</a></div>
 </section>
@@ -14320,7 +14320,7 @@ section.warning h1 { color: #FF6F00; }
 <td><strong>SolarWinds</strong></td>
 <td>2020</td>
 <td>정상 업데이트에 백도어 삽입</td>
-<td>미국 정부·기업 18,000개</td>
+<td>약 18,000개 고객사가 악성 업데이트 수신</td>
 </tr>
 <tr>
 <td><strong>Log4Shell</strong></td>
@@ -14336,7 +14336,7 @@ section.warning h1 { color: #FF6F00; }
 </tr>
 <tr>
 <td><strong>Trivy</strong></td>
-<td>2025</td>
+<td>2026</td>
 <td>릴리즈 태그 재지정 → 악성 Docker 이미지</td>
 <td>CI/CD 파이프라인</td>
 </tr>
@@ -14926,24 +14926,24 @@ section.warning h1 { color: #FF6F00; }
 <tr>
 <td><strong>EO 14028</strong> (2021)</td>
 <td>미국 연방 정부</td>
-<td>연방 납품 기업 SBOM 제출 의무화, NIST SSDF 준수</td>
+<td>SBOM 최소 요소 정의, NIST SSDF. 2026년부터 SBOM 요구는 기관별 위험 기반 판단</td>
 </tr>
 <tr>
 <td><strong>Cyber Resilience Act</strong> (CRA)</td>
 <td>EU</td>
-<td>CE 마크 인증, 5년 보안 업데이트, 24h 취약점 신고</td>
+<td>CE 마크, 원칙적으로 5년 이상 보안 업데이트, 악용 취약점 24시간 내 조기경보 (2026년 9월 신고 의무 적용)</td>
 </tr>
 <tr>
-<td><strong>SW 공급망 보안 가이드라인</strong></td>
+<td><strong>SW 공급망 보안 가이드라인 1.0</strong> (2024)</td>
 <td>한국</td>
 <td>SBOM 도입 권고, 역할별 보안 활동 정의</td>
 </tr>
 </tbody>
 </table>
-<p><strong>추세</strong>: 법적 의무화 방향으로 <strong>빠르게 전개</strong> → 선제적 대응 필수</p>
+<p><strong>추세</strong>: EU는 법으로 의무화, 미국은 기관별 판단으로 전환 → 납품처 요구에 맞춘 대응 필요</p>
 <blockquote>
-<p>SolarWinds 사태 이후 미국은 국가 안보 차원에서 공급망 보안을 강제화.<br />
-글로벌 비즈니스를 하는 기업은 이러한 규제를 반드시 준수해야 합니다.</p>
+<p>EU에 제품을 파는 기업은 CRA 적용 일정에 맞춰 SBOM 관리 체계를 갖춰야 합니다.<br />
+미국 연방 납품은 기관마다 요구가 다르므로 계약 조건을 확인해야 합니다.</p>
 </blockquote>
 <div class="url-link"><a href="https://sktelecom.github.io/guide/supply-chain/overview/regulations/">sktelecom.github.io/guide/supply-chain/overview/regulations</a></div>
 </section>
@@ -15224,23 +15224,22 @@ section.warning h1 { color: #FF6F00; }
 <p><strong>원칙 1</strong><br />
 <strong>SBOM 제출 의무화</strong></p>
 <p>모든 납품 소프트웨어에<br />
-CycloneDX v1.3+ 또는<br />
-SPDX v2.2+ 형식<br />
+CycloneDX v1.3~1.7 또는<br />
+SPDX v2.2·v2.3 형식<br />
 SBOM 제출</p>
 </div>
 <div class="box-orange">
 <p><strong>원칙 2</strong><br />
 <strong>취약점 점검 및 조치</strong></p>
 <p>납품 전 CVE 자체 점검<br />
-Critical: <strong>7일</strong> 이내 대응<br />
-High: <strong>30일</strong> 이내 대응<br />
+Critical/High는 패치·완화 후 납품<br />
 불가 시 소명서 제출</p>
 </div>
 <div class="box-red">
 <p><strong>원칙 3</strong><br />
 <strong>투명한 변경 관리</strong></p>
-<p>구성요소 변경 시<br />
-갱신된 SBOM 즉시 제출<br />
+<p>구성요소가 바뀐 버전 납품 시<br />
+(패치 포함) 갱신 SBOM 함께 제출<br />
 라이선스 의무 준수 보증</p>
 </div>
 </div>
@@ -16423,9 +16422,9 @@ section.warning h1 { color: #FF6F00; }
 <td>OWASP</td>
 </tr>
 <tr>
-<td>표준 인증</td>
+<td>국제 표준</td>
 <td>ISO/IEC 5962</td>
-<td>—</td>
+<td>ECMA-424</td>
 </tr>
 <tr>
 <td>주요 목적</td>
@@ -16435,12 +16434,12 @@ section.warning h1 { color: #FF6F00; }
 <tr>
 <td>파일 레벨 추적</td>
 <td>지원</td>
-<td>미지원</td>
+<td>제한적</td>
 </tr>
 <tr>
 <td>취약점 정보</td>
-<td>별도 설정 필요</td>
-<td><strong>기본 포함</strong></td>
+<td>SPDX 3.0 Security 프로파일</td>
+<td>vulnerabilities 필드, VEX</td>
 </tr>
 <tr>
 <td>구조 복잡도</td>
@@ -16741,6 +16740,11 @@ section.warning h1 { color: #FF6F00; }
 </thead>
 <tbody>
 <tr>
+<td><strong>BomLens</strong></td>
+<td>SK텔레콤 제공, Docker만으로 실행</td>
+<td>소스코드, 컨테이너 이미지, 서버 rootfs, 펌웨어</td>
+</tr>
+<tr>
 <td><strong>cdxgen</strong></td>
 <td>소스코드 분석, 다중 언어 지원</td>
 <td>Java, Python, Node.js, Go, Ruby, PHP, Rust, .NET, C++</td>
@@ -16765,7 +16769,7 @@ pip install -r requirements.txt
 → 그 후 SBOM 생성 도구 실행
 </code></pre>
 <blockquote>
-<p>※ <strong>Trivy 경고</strong>: 2025년 공급망 공격 피해 → GitHub Actions에서 <code>@latest</code> <strong>절대 금지</strong></p>
+<p>※ <strong>Trivy 경고</strong>: 2026년 공급망 공격 피해 → GitHub Actions에서 <code>@latest</code> <strong>절대 금지</strong></p>
 </blockquote>
 <div class="url-link"><a href="https://sktelecom.github.io/guide/supply-chain/for-suppliers/creation-guide/">sktelecom.github.io/guide/supply-chain/for-suppliers/creation-guide</a></div>
 </section>
@@ -17042,8 +17046,8 @@ section.warning h1 { color: #FF6F00; }
 ;" data-marpit-pagination-total="62">
 <h1 id="sbom-%EC%A0%9C%EC%B6%9C-%EC%A0%88%EC%B0%A8-%EB%B0%8F-%EA%B2%80%EC%A6%9D-%EC%B2%B4%ED%81%AC%EB%A6%AC%EC%8A%A4%ED%8A%B8">SBOM 제출 절차 및 검증 체크리스트</h1>
 <p><strong>제출 프로세스:</strong></p>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code>SBOM 생성 → 사전 검증 → 이메일/시스템 제출
-→ 형식 검토 (3일) → 취약점 분석 → 승인/보완 요청
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code>SBOM 생성 → 사전 검증 → 이메일(또는 지정 채널) 제출
+→ 형식 검증 → 취약점 분석 → 승인/보완 요청
 </code></pre>
 <p><strong>제출 전 검증 체크리스트:</strong></p>
 <ul>
@@ -17630,9 +17634,9 @@ section.warning h1 { color: #FF6F00; }
 <td>cyclonedx.org</td>
 </tr>
 <tr>
-<td><strong>NTIA SBOM Minimum Elements</strong></td>
-<td>SBOM 최소 요소 정의 (미국 상무부)</td>
-<td>ntia.gov</td>
+<td><strong>CISA 2026 Minimum Elements for an SBOM</strong></td>
+<td>SBOM 최소 요소 정의 (2021년 NTIA 문서 대체)</td>
+<td>cisa.gov</td>
 </tr>
 <tr>
 <td><strong>Open Source Guide</strong></td>
@@ -18293,7 +18297,7 @@ Permissive 라이선스는 고지문 하나로 해결되지만, GPL은 결합된
 단, SaaS 형태로 외부 사용자에게 서비스하는 경우는 반드시 확인이 필요하며, 특히 AGPL은 네트워크 서비스도 '배포'로 간주합니다.
 경계가 모호한 경우에는 항상 법무팀 또는 OSPO에 문의하는 것이 안전합니다.</p></div><div class="bespoke-marp-note" data-index="11" tabindex="0"><p>대규모 프로젝트에서 수백 개 의존성을 수동으로 확인하는 것은 현실적으로 불가능합니다.
 Syft나 Trivy 같은 자동화 도구를 CI/CD 파이프라인에 통합하여 라이선스 확인을 자동화하는 것을 권장합니다.
-2025년 Trivy 공급망 공격 사례처럼 도구 자체의 보안도 주의해야 합니다.</p></div><div class="bespoke-marp-note" data-index="12" tabindex="0"><p>Permissive 라이선스는 기업 입장에서 가장 다루기 쉬운 유형입니다.
+2026년 Trivy 공급망 공격 사례처럼 도구 자체의 보안도 주의해야 합니다.</p></div><div class="bespoke-marp-note" data-index="12" tabindex="0"><p>Permissive 라이선스는 기업 입장에서 가장 다루기 쉬운 유형입니다.
 제품의 About 페이지나 별도 고지 파일에 저작권과 라이선스 내용을 포함하면 의무를 충족할 수 있습니다.
 Apache-2.0은 특허 관련 분쟁을 예방하는 조항이 포함되어 있어 특히 기업 환경에서 권장됩니다.</p></div><div class="bespoke-marp-note" data-index="13" tabindex="0"><p>LGPL 라이브러리를 Static Link로 포함하면 자사 코드도 공개해야 하지만, Dynamic Link 방식으로 분리하면 LGPL 라이브러리 부분만 공개하면 됩니다.
 임베디드 제품 개발 시에는 GPL-3.0/LGPL-3.0 사용에 특히 주의가 필요합니다.
@@ -18358,11 +18362,11 @@ PR이 몇 달째 리뷰 없이 방치되면 기여자들이 떠나고 프로젝�
 4가지 요소 중 하나라도 부족하면 공개를 미루거나, 부족한 부분을 먼저 해결하는 것이 낫습니다.</p></div><div class="bespoke-marp-note" data-index="46" tabindex="0"><p>이 파트에서는 소프트웨어 공급망 공격의 개념과 사례, SBOM의 정의와 활용, 공급망 보안 규제 동향을 다룹니다.</p></div><div class="bespoke-marp-note" data-index="47" tabindex="0"><p>공급망 공격은 직접 공격이 아닌 우회 공격입니다. 개발자가 매일 사용하는 라이브러리나 빌드 도구를 오염시키는 방식으로, 보안이 철저한 기업도 방어하기 어렵습니다.
 이 때문에 사용하는 모든 소프트웨어 구성요소를 파악하고 관리하는 것이 필수입니다.</p></div><div class="bespoke-marp-note" data-index="48" tabindex="0"><p>Log4Shell 사태는 SBOM의 중요성을 전 세계에 알린 결정적 사건입니다.
 SBOM이 있었다면 영향받는 시스템을 즉시 파악할 수 있었지만, 대부분의 기업이 어디에 Log4j가 쓰이는지조차 몰라 수개월간 혼란이 지속됐습니다.
-2025년 Trivy 공격은 CI/CD에서 사용하는 도구 자체도 공급망 공격의 대상이 됨을 보여주었습니다.</p></div><div class="bespoke-marp-note" data-index="49" tabindex="0"><p>소프트웨어 의존성 그래프는 점점 복잡해지고 있습니다. 내가 직접 쓰는 라이브러리만이 아니라, 그 라이브러리가 의존하는 라이브러리까지 파악해야 합니다.
+2026년 Trivy 공격은 CI/CD에서 사용하는 도구 자체도 공급망 공격의 대상이 됨을 보여주었습니다.</p></div><div class="bespoke-marp-note" data-index="49" tabindex="0"><p>소프트웨어 의존성 그래프는 점점 복잡해지고 있습니다. 내가 직접 쓰는 라이브러리만이 아니라, 그 라이브러리가 의존하는 라이브러리까지 파악해야 합니다.
 SBOM은 이 복잡한 의존성을 투명하게 문서화하는 도구입니다.
-3대 관리 중 하나라도 소홀히 하면 공급망 보안의 약한 고리가 됩니다.</p></div><div class="bespoke-marp-note" data-index="50" tabindex="0"><p>SolarWinds 사태 이후 미국은 국가 안보 차원에서 공급망 보안을 강제화하기 시작했습니다.
-EU도 CRA를 통해 디지털 제품의 전체 생명주기 보안을 법제화했습니다.
-현재 권고 수준인 한국도 법제화 방향으로 움직이고 있으므로 선제적 대응이 필요합니다.</p></div><div class="bespoke-marp-note" data-index="51" tabindex="0"><p>이 세 가지 원칙은 공급망의 투명성을 확보하고 알려진 취약점으로부터 고객을 보호하기 위한 최소한의 기준입니다.
+3대 관리 중 하나라도 소홀히 하면 공급망 보안의 약한 고리가 됩니다.</p></div><div class="bespoke-marp-note" data-index="50" tabindex="0"><p>SolarWinds 사태 이후 미국은 EO 14028로 SBOM 최소 요소와 개발 보안 기준을 마련했습니다. 2026년 1월 OMB M-26-05로 일률적인 요구는 폐지되고, 지금은 각 기관이 위험에 따라 SBOM 요구 여부를 정합니다.
+EU는 CRA로 디지털 제품의 전체 생명주기 보안을 법제화했고, 취약점 신고 의무는 2026년 9월 11일부터, 나머지 의무 대부분은 2027년 12월 11일부터 적용됩니다.
+한국은 2024년 5월 가이드라인으로 SBOM 도입을 권고하고 있습니다.</p></div><div class="bespoke-marp-note" data-index="51" tabindex="0"><p>이 세 가지 원칙은 공급망의 투명성을 확보하고 알려진 취약점으로부터 고객을 보호하기 위한 최소한의 기준입니다.
 패치가 불가능한 취약점은 왜 실제 서비스에 영향이 없는지 소명서를 통해 증명해야 합니다.
 공급사 입장에서는 계약 전부터 SBOM 생성 체계를 갖추는 것이 중요합니다.</p></div><div class="bespoke-marp-note" data-index="52" tabindex="0"><p>SBOM을 식재료 목록에 비유하면 이해하기 쉽습니다. 음식에 어떤 재료가 들어갔는지 모르면 알레르기 대응도 안전 점검도 할 수 없습니다.
 소프트웨어도 마찬가지로 구성요소를 모르면 취약점 발생 시 즉각 대응이 불가능합니다.
@@ -18374,9 +18378,9 @@ SBOM은 보안뿐만 아니라 라이선스 관리, 기술 부채 파악, 규제
 내부 DevSecOps 파이프라인에는 CycloneDX가 보안 도구와의 통합이 더 용이합니다.
 라이선스 감사가 주목적이라면 SPDX가 더 상세한 파일 레벨 정보를 제공합니다.</p></div><div class="bespoke-marp-note" data-index="56" tabindex="0"><p>도구마다 전이적 의존성 지원 방식이 다릅니다. Syft로 Docker 이미지를 스캔하면 OS 패키지와 앱 라이브러리를 모두 포함한 가장 완전한 SBOM을 생성할 수 있습니다.
 소스코드 분석은 빌드 전 상태에서는 전이적 의존성이 누락되므로 패키지 설치 후 실행해야 합니다.
-SKT SBOM Scanner는 Docker 기반으로 별도 언어 설치 없이 사용 가능한 편의 도구입니다.</p></div><div class="bespoke-marp-note" data-index="57" tabindex="0"><p>가장 흔한 반려 사유는 전이적 의존성 누락과 PURL 미기재입니다.
+SK텔레콤이 제공하는 BomLens는 Docker 기반이라 별도 언어 설치 없이 소스코드, 이미지, rootfs, 펌웨어를 모두 스캔할 수 있습니다.</p></div><div class="bespoke-marp-note" data-index="57" tabindex="0"><p>가장 흔한 반려 사유는 전이적 의존성 누락과 PURL 미기재입니다.
 제출 전 온라인 CycloneDX Validator로 형식 검증을 먼저 수행하면 반려를 방지할 수 있습니다.
-처음 제출하는 경우 담당자에게 사전 문의하면 시행착오를 줄일 수 있습니다.</p></div><div class="bespoke-marp-note" data-index="58" tabindex="0"><p>오픈소스는 현대 소프트웨어 개발의 핵심 인프라입니다. 올바르게 사용하고, 기여하고, 공개하며, 공급망을 안전하게 관리하는 것이 기업과 개발자 모두의 지속가능한 성장을 이끕니다.
+처음 제출하는 경우 계약의 사업부서 담당자에게 사전 문의하면 시행착오를 줄일 수 있습니다. 가이드 내용이나 생성 방법 문의는 opensource@sktelecom.com으로 받습니다.</p></div><div class="bespoke-marp-note" data-index="58" tabindex="0"><p>오픈소스는 현대 소프트웨어 개발의 핵심 인프라입니다. 올바르게 사용하고, 기여하고, 공개하며, 공급망을 안전하게 관리하는 것이 기업과 개발자 모두의 지속가능한 성장을 이끕니다.
 모르는 것이 있다면 혼자 판단하지 말고, 항상 법무팀 또는 OSPO에 먼저 문의하는 습관을 갖추세요.</p></div><div class="bespoke-marp-note" data-index="59" tabindex="0"><p>이 자료들은 교육 내용을 심화 학습하거나 실무에서 기준 문서로 활용할 수 있습니다.
 OpenChain은 기업 오픈소스 컴플라이언스 체계를 인증받는 국제 표준으로, ISO 인증을 준비하는 기업에게 특히 중요합니다.</p></div><div class="bespoke-marp-note" data-index="60" tabindex="0"><p>이 표는 현장에서 빠르게 참조할 수 있는 요약본입니다. 실제 업무에서는 경계가 모호한 사례가 많으므로, 이 표는 최초 판단 기준으로만 활용하고 모호한 경우에는 반드시 전문가에게 문의하세요.</p></div><div class="bespoke-marp-note" data-index="61" tabindex="0"><p>세 가지 활동(기여·공개·SBOM)의 핵심 공통점은 '혼자 결정하지 않는다'는 것입니다.
 기업의 지식재산과 법적 리스크가 걸린 문제이므로, 내부 승인 체계와 OSPO 지원을 적극 활용하세요.
