@@ -68,7 +68,7 @@ A supplier submitted a CycloneDX SBOM with 8,129 components. Every component car
 
 Three separate causes were mixed together.
 
-*   Missing namespace, 663 entries: identifiers such as `pkg:maven/org.slf4j.jcl-over-slf4j@2.0.15`, where the groupId and artifactId were joined by a dot into one slot. The form is valid and passes schema validation, but the coordinate does not exist in the repository.
+*   Missing namespace: identifiers such as `pkg:maven/org.slf4j.jcl-over-slf4j@2.0.15`, where the groupId and artifactId were joined by a dot into one slot. The form is valid and passes schema validation, but the coordinate does not exist in the repository.
 *   A type not defined by the spec: `pkg:applications/java@11.0.25` used an invented `applications` type. Because it is not `generic`, the existing prohibition did not catch it.
 *   A vendor string in the namespace: `pkg:maven/The%2BApache%2BSoftware%2BFoundation/poi@5.4.1` and `pkg:maven/http%3A/www.jboss.org/jbossxts@1.1` placed a company name or a URL in the groupId slot.
 

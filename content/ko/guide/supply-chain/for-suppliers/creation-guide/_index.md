@@ -79,6 +79,16 @@ syft dir:/root/nag_pkg   # 패키지 매니저 메타데이터가 없으면 purl
 - 공식 문서: [https://trivy.dev/](https://trivy.dev/)
 - GitHub: [https://github.com/aquasecurity/trivy](https://github.com/aquasecurity/trivy)
 
+SBOM은 CycloneDX 형식으로 다음과 같이 생성합니다. 아래 보안 경고에 따라 검증된 버전을 고정해 실행하시기 바랍니다.
+
+```bash
+# 컨테이너 이미지
+trivy image --format cyclonedx --output myserver-os_1.0.0_bom.json myserver:7
+
+# 서버 rootfs (rootfs의 루트를 대상으로 지정)
+trivy rootfs --format cyclonedx --output myserver-os_1.0.0_bom.json /path/to/server-rootfs
+```
+
 {{% alert title="보안 경고: Trivy 공급망 공격 사례 (2026년)" color="danger" %}}
 2026년 3월, 공격자가 `aquasecurity/trivy`의 기존 릴리즈 태그를 재지정하여 악성코드를 삽입하는
 공급망 공격이 발생하였습니다. **GitHub 릴리즈 v0.69.4(3/19) 및 DockerHub 이미지
@@ -209,16 +219,9 @@ libradius,,own-code
 
 ### 층별로 제출
 
-층별 SBOM은 합치지 않고 그대로 제출합니다. SK텔레콤 시스템은 SBOM 문서 하나를 스캔 단위로 등록하고, 같은 제품 버전에 등록된 문서들을 합쳐 하나의 목록으로 봅니다. 층별로 포맷이 달라도 됩니다.
+층별 SBOM은 합치지 않고 그대로 제출합니다. SK텔레콤 시스템은 SBOM 문서 하나를 스캔 단위로 등록하고, 같은 제품 버전에 등록된 문서들을 합쳐 하나의 목록으로 봅니다. 층별로 포맷이 달라도 됩니다. 파일 이름은 층마다 접미어(`-os`, `-app`)를 붙여 구분하며, 규칙은 [제출 절차](../submission/#파일-이름-규칙)의 파일 이름 규칙 절을 따릅니다.
 
-파일마다 이름이 달라야 하고, 재제출할 때는 같은 이름을 그대로 써야 합니다. SBOM 문서 이름이 스캔의 정체성이라, 이름이 바뀌면 이전 제출분이 지워지지 않고 남아 이미 조치한 취약점이 계속 집계됩니다. 층을 나타내는 접미어는 재제출해도 바뀌지 않으므로 안전하지만, 제출 회차를 나타내는 순번은 붙이지 마시기 바랍니다.
-
-| 층 | 파일 이름 예 |
-|----|--------------|
-| OS | `myserver-os_1.0.0_bom.json` |
-| 애플리케이션 | `myserver-app_1.0.0_bom.json` |
-
-층 구분은 `--project` 값에 붙이는 접미어(`-os`, `-app`)로 합니다. BomLens는 `{프로젝트 이름}_{버전}_bom.json`을 자동으로 만들므로, 두 층을 모두 만들 때는 `--project`를 층마다 다르게 주십시오(예: `myserver-os`, `myserver-app`). 같은 이름으로 두 번 실행하면 파일 이름이 같아져 나중에 실행한 쪽이 앞선 산출물을 덮어씁니다. cdxgen이나 Syft로 직접 만들 때도 출력 파일 이름을 같은 규칙(`-o myserver-app_1.0.0_bom.json` 등)으로 맞추시기 바랍니다.
+BomLens에서는 층 구분을 `--project` 값에 붙이는 접미어로 합니다. BomLens는 `{프로젝트 이름}_{버전}_bom.json`을 자동으로 만들므로, 두 층을 모두 만들 때는 `--project`를 층마다 다르게 주십시오(예: `myserver-os`, `myserver-app`). 같은 이름으로 두 번 실행하면 파일 이름이 같아져 나중에 실행한 쪽이 앞선 산출물을 덮어씁니다. cdxgen이나 Syft로 직접 만들 때도 출력 파일 이름을 같은 규칙(`-o myserver-app_1.0.0_bom.json` 등)으로 맞추시기 바랍니다.
 
 최상위 컴포넌트 이름(CycloneDX는 `metadata.component.name`, SPDX는 JSON의 `name`, Tag-Value의 `DocumentName`)도 파일 이름 앞부분(`{이름}_{버전}`)과 같은 값으로 기재합니다. BomLens는 `--project`/`--version` 값을 이 필드에 자동으로 넣으므로 따로 손댈 필요가 없습니다. 이 값이 제출 건 전체에서 고유해야 하는 식별자입니다. 자세한 내용은 [제출 요구사항](../requirements/#파일-이름과-일치)의 메타데이터 절을 참고하세요.
 
