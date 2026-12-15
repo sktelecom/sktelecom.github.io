@@ -400,14 +400,14 @@ Permissive 라이선스는 고지문 하나로 해결되지만, GPL은 결합된
 | **Trivy** | 취약점 + 라이선스 스캔 |
 | **FOSSology** | 파일 단위 상세 스캔 |
 
-> ※ Trivy: 2025년 공급망 공격 피해 → GitHub Actions에서 `@latest` 금지, 버전 고정 필수
+> ※ Trivy: 2026년 공급망 공격 피해 → GitHub Actions에서 `@latest` 금지, 버전 고정 필수
 
 <div class="url-link"><a href="https://sktelecom.github.io/guide/use/check/">sktelecom.github.io/guide/use/check</a></div>
 
 <!--
 대규모 프로젝트에서 수백 개 의존성을 수동으로 확인하는 것은 현실적으로 불가능합니다.
 Syft나 Trivy 같은 자동화 도구를 CI/CD 파이프라인에 통합하여 라이선스 확인을 자동화하는 것을 권장합니다.
-2025년 Trivy 공급망 공격 사례처럼 도구 자체의 보안도 주의해야 합니다.
+2026년 Trivy 공급망 공격 사례처럼 도구 자체의 보안도 주의해야 합니다.
 -->
 
 ---
@@ -1450,10 +1450,10 @@ PR이 몇 달째 리뷰 없이 방치되면 기여자들이 떠나고 프로젝�
 
 | 사례 | 연도 | 공격 방법 | 피해 규모 |
 |------|------|----------|----------|
-| **SolarWinds** | 2020 | 정상 업데이트에 백도어 삽입 | 미국 정부·기업 18,000개 |
+| **SolarWinds** | 2020 | 정상 업데이트에 백도어 삽입 | 약 18,000개 고객사가 악성 업데이트 수신 |
 | **Log4Shell** | 2021 | Log4j 취약점 (CVE-2021-44228) | 수억 대 디바이스 노출 |
 | **3CX** | 2023 | 직원 PC 해킹 → 개발환경 침투 → 바이너리 변조 | VoIP 앱 사용자 전체 |
-| **Trivy** | 2025 | 릴리즈 태그 재지정 → 악성 Docker 이미지 | CI/CD 파이프라인 |
+| **Trivy** | 2026 | 릴리즈 태그 재지정 → 악성 Docker 이미지 | CI/CD 파이프라인 |
 
 > **Log4Shell의 교훈**: SBOM이 있었다면 영향받는 시스템을 즉시 파악할 수 있었다.
 > SBOM 없이 수개월간 혼란 지속.
@@ -1463,7 +1463,7 @@ PR이 몇 달째 리뷰 없이 방치되면 기여자들이 떠나고 프로젝�
 <!--
 Log4Shell 사태는 SBOM의 중요성을 전 세계에 알린 결정적 사건입니다.
 SBOM이 있었다면 영향받는 시스템을 즉시 파악할 수 있었지만, 대부분의 기업이 어디에 Log4j가 쓰이는지조차 몰라 수개월간 혼란이 지속됐습니다.
-2025년 Trivy 공격은 CI/CD에서 사용하는 도구 자체도 공급망 공격의 대상이 됨을 보여주었습니다.
+2026년 Trivy 공격은 CI/CD에서 사용하는 도구 자체도 공급망 공격의 대상이 됨을 보여주었습니다.
 -->
 
 ---
@@ -1513,21 +1513,21 @@ SBOM은 이 복잡한 의존성을 투명하게 문서화하는 도구입니다.
 
 | 규제 | 주체 | 핵심 요구사항 |
 |------|------|--------------|
-| **EO 14028** (2021) | 미국 연방 정부 | 연방 납품 기업 SBOM 제출 의무화, NIST SSDF 준수 |
-| **Cyber Resilience Act** (CRA) | EU | CE 마크 인증, 5년 보안 업데이트, 24h 취약점 신고 |
-| **SW 공급망 보안 가이드라인** | 한국 | SBOM 도입 권고, 역할별 보안 활동 정의 |
+| **EO 14028** (2021) | 미국 연방 정부 | SBOM 최소 요소 정의, NIST SSDF. 2026년부터 SBOM 요구는 기관별 위험 기반 판단 |
+| **Cyber Resilience Act** (CRA) | EU | CE 마크, 원칙적으로 5년 이상 보안 업데이트, 악용 취약점 24시간 내 조기경보 (2026년 9월 신고 의무 적용) |
+| **SW 공급망 보안 가이드라인 1.0** (2024) | 한국 | SBOM 도입 권고, 역할별 보안 활동 정의 |
 
-**추세**: 법적 의무화 방향으로 **빠르게 전개** → 선제적 대응 필수
+**추세**: EU는 법으로 의무화, 미국은 기관별 판단으로 전환 → 납품처 요구에 맞춘 대응 필요
 
-> SolarWinds 사태 이후 미국은 국가 안보 차원에서 공급망 보안을 강제화.
-> 글로벌 비즈니스를 하는 기업은 이러한 규제를 반드시 준수해야 합니다.
+> EU에 제품을 파는 기업은 CRA 적용 일정에 맞춰 SBOM 관리 체계를 갖춰야 합니다.
+> 미국 연방 납품은 기관마다 요구가 다르므로 계약 조건을 확인해야 합니다.
 
 <div class="url-link"><a href="https://sktelecom.github.io/guide/supply-chain/overview/regulations/">sktelecom.github.io/guide/supply-chain/overview/regulations</a></div>
 
 <!--
-SolarWinds 사태 이후 미국은 국가 안보 차원에서 공급망 보안을 강제화하기 시작했습니다.
-EU도 CRA를 통해 디지털 제품의 전체 생명주기 보안을 법제화했습니다.
-현재 권고 수준인 한국도 법제화 방향으로 움직이고 있으므로 선제적 대응이 필요합니다.
+SolarWinds 사태 이후 미국은 EO 14028로 SBOM 최소 요소와 개발 보안 기준을 마련했습니다. 2026년 1월 OMB M-26-05로 일률적인 요구는 폐지되고, 지금은 각 기관이 위험에 따라 SBOM 요구 여부를 정합니다.
+EU는 CRA로 디지털 제품의 전체 생명주기 보안을 법제화했고, 취약점 신고 의무는 2026년 9월 11일부터, 나머지 의무 대부분은 2027년 12월 11일부터 적용됩니다.
+한국은 2024년 5월 가이드라인으로 SBOM 도입을 권고하고 있습니다.
 -->
 
 ---
@@ -1542,8 +1542,8 @@ EU도 CRA를 통해 디지털 제품의 전체 생명주기 보안을 법제화�
 **SBOM 제출 의무화**
 
 모든 납품 소프트웨어에
-CycloneDX v1.3+ 또는
-SPDX v2.2+ 형식
+CycloneDX v1.3~1.7 또는
+SPDX v2.2·v2.3 형식
 SBOM 제출
 
 </div>
@@ -1553,8 +1553,7 @@ SBOM 제출
 **취약점 점검 및 조치**
 
 납품 전 CVE 자체 점검
-Critical: **7일** 이내 대응
-High: **30일** 이내 대응
+Critical/High는 패치·완화 후 납품
 불가 시 소명서 제출
 
 </div>
@@ -1563,8 +1562,8 @@ High: **30일** 이내 대응
 **원칙 3**
 **투명한 변경 관리**
 
-구성요소 변경 시
-갱신된 SBOM 즉시 제출
+구성요소가 바뀐 버전 납품 시
+(패치 포함) 갱신 SBOM 함께 제출
 라이선스 의무 준수 보증
 
 </div>
@@ -1689,10 +1688,10 @@ SBOM은 보안뿐만 아니라 라이선스 관리, 기술 부채 파악, 규제
 | | **SPDX** | **CycloneDX** |
 |--|----------|---------------|
 | 주관 | Linux Foundation | OWASP |
-| 표준 인증 | ISO/IEC 5962 | — |
+| 국제 표준 | ISO/IEC 5962 | ECMA-424 |
 | 주요 목적 | **라이선스 컴플라이언스** | **보안 취약점 관리** |
-| 파일 레벨 추적 | 지원 | 미지원 |
-| 취약점 정보 | 별도 설정 필요 | **기본 포함** |
+| 파일 레벨 추적 | 지원 | 제한적 |
+| 취약점 정보 | SPDX 3.0 Security 프로파일 | vulnerabilities 필드, VEX |
 | 구조 복잡도 | 상대적으로 복잡 | 간결 |
 | 권장 상황 | 라이선스 감사 목적 | **보안 목적 (일반 권장)** |
 
@@ -1713,6 +1712,7 @@ SBOM은 보안뿐만 아니라 라이선스 관리, 기술 부채 파악, 규제
 
 | 도구 | 특징 | 적합 용도 |
 |------|------|----------|
+| **BomLens** | SK텔레콤 제공, Docker만으로 실행 | 소스코드, 컨테이너 이미지, 서버 rootfs, 펌웨어 |
 | **cdxgen** | 소스코드 분석, 다중 언어 지원 | Java, Python, Node.js, Go, Ruby, PHP, Rust, .NET, C++ |
 | **Syft** | 이미지·파일시스템·바이너리 분석 | Docker 이미지, 컨테이너, 바이너리/펌웨어 |
 | **Trivy** | 취약점 스캔 + SBOM 생성 | **반드시 버전 고정 사용** |
@@ -1727,14 +1727,14 @@ pip install -r requirements.txt
 → 그 후 SBOM 생성 도구 실행
 ```
 
-> ※ **Trivy 경고**: 2025년 공급망 공격 피해 → GitHub Actions에서 `@latest` **절대 금지**
+> ※ **Trivy 경고**: 2026년 공급망 공격 피해 → GitHub Actions에서 `@latest` **절대 금지**
 
 <div class="url-link"><a href="https://sktelecom.github.io/guide/supply-chain/for-suppliers/creation-guide/">sktelecom.github.io/guide/supply-chain/for-suppliers/creation-guide</a></div>
 
 <!--
 도구마다 전이적 의존성 지원 방식이 다릅니다. Syft로 Docker 이미지를 스캔하면 OS 패키지와 앱 라이브러리를 모두 포함한 가장 완전한 SBOM을 생성할 수 있습니다.
 소스코드 분석은 빌드 전 상태에서는 전이적 의존성이 누락되므로 패키지 설치 후 실행해야 합니다.
-SKT SBOM Scanner는 Docker 기반으로 별도 언어 설치 없이 사용 가능한 편의 도구입니다.
+SK텔레콤이 제공하는 BomLens는 Docker 기반이라 별도 언어 설치 없이 소스코드, 이미지, rootfs, 펌웨어를 모두 스캔할 수 있습니다.
 -->
 
 ---
@@ -1746,8 +1746,8 @@ SKT SBOM Scanner는 Docker 기반으로 별도 언어 설치 없이 사용 가�
 **제출 프로세스:**
 
 ```
-SBOM 생성 → 사전 검증 → 이메일/시스템 제출
-→ 형식 검토 (3일) → 취약점 분석 → 승인/보완 요청
+SBOM 생성 → 사전 검증 → 이메일(또는 지정 채널) 제출
+→ 형식 검증 → 취약점 분석 → 승인/보완 요청
 ```
 
 **제출 전 검증 체크리스트:**
@@ -1764,7 +1764,7 @@ SBOM 생성 → 사전 검증 → 이메일/시스템 제출
 <!--
 가장 흔한 반려 사유는 전이적 의존성 누락과 PURL 미기재입니다.
 제출 전 온라인 CycloneDX Validator로 형식 검증을 먼저 수행하면 반려를 방지할 수 있습니다.
-처음 제출하는 경우 담당자에게 사전 문의하면 시행착오를 줄일 수 있습니다.
+처음 제출하는 경우 계약의 사업부서 담당자에게 사전 문의하면 시행착오를 줄일 수 있습니다. 가이드 내용이나 생성 방법 문의는 opensource@sktelecom.com으로 받습니다.
 -->
 
 ---
@@ -1795,7 +1795,7 @@ SBOM 생성 → 사전 검증 → 이메일/시스템 제출
 | **OpenChain** (ISO/IEC 5230) | 오픈소스 컴플라이언스 국제 표준 | openchainproject.org |
 | **SPDX Specification** | 라이선스·패키지 정보 교환 표준 | spdx.dev |
 | **CycloneDX** | 보안 중심 SBOM 표준 | cyclonedx.org |
-| **NTIA SBOM Minimum Elements** | SBOM 최소 요소 정의 (미국 상무부) | ntia.gov |
+| **CISA 2026 Minimum Elements for an SBOM** | SBOM 최소 요소 정의 (2021년 NTIA 문서 대체) | cisa.gov |
 | **Open Source Guide** | 기여·공개 실무 가이드 | opensource.guide |
 | **choosealicense.com** | 라이선스 선택 도움 도구 | choosealicense.com |
 | **SPDX License List** | SPDX 라이선스 ID 목록 | spdx.org/licenses |
