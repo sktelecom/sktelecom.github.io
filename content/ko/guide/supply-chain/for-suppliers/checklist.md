@@ -12,18 +12,19 @@ description: >
 아래 체크리스트를 통과하지 못한 SBOM은 시스템에서 자동으로 반려될 수 있습니다. 2~4번 항목은 아래 [검증 도구](#검증-도구)의 BomLens 자동 검증으로 한 번에 확인할 수 있습니다.
 
 ### 1. 파일 무결성
-- [ ] 파일 확장자가 `.json` 또는 `.xml` 인가? (압축 파일 아님)
+- [ ] 파일 확장자가 `.json`, `.xml`, `.spdx`(SPDX Tag-Value) 중 하나인가? (압축 파일 아님)
 - [ ] 파일 크기가 1KB 이상이며, 내용이 비어있지 않은가?
-- [ ] JSON 문법 오류가 없는가?
+- [ ] JSON 문법 오류가 없는가? (JSON 파일인 경우)
 
-아래 명령으로 확인하시기 바랍니다. 오류 없이 종료되면 통과입니다.
+JSON 파일은 아래 명령으로 확인하시기 바랍니다. 오류 없이 종료되면 통과입니다.
 
 ```bash
 jq empty sbom.json && echo "OK: valid JSON"
 ```
 
 ### 2. 필수 데이터 필드
-- [ ] bomFormat: `CycloneDX` 또는 `SPDX`가 명시되었는가?
+- [ ] 형식 표시: CycloneDX는 `bomFormat` 값이 `CycloneDX`인가? SPDX는 `spdxVersion`(예: `SPDX-2.3`)이 있는가?
+- [ ] 생성 정보: 생성 일시와 생성 도구(이름과 버전)가 기재되어 있는가? ([제출 요구사항](../requirements/)의 메타데이터 절 참고)
 - [ ] Metadata: 최상위 컴포넌트(납품 프로젝트)의 이름과 버전이 정확한가?
 - [ ] Components: 포함된 라이브러리 목록이 실제와 일치하는가?
 
@@ -39,7 +40,7 @@ jq empty sbom.json && echo "OK: valid JSON"
 
 ### 4. 식별자 (PURL) 확인
 SK텔레콤 시스템은 PURL로 취약점을 매핑합니다. 가장 중요한 항목입니다.
-- [ ] 모든 컴포넌트(`components`) 객체 안에 `purl` 필드가 존재하는가? (`type`이 `file`, `operating-system`인 항목은 제외. [제출 요구사항](../requirements/)의 PURL 절 참고)
+- [ ] 모든 컴포넌트(`components`) 객체 안에 `purl` 필드가 존재하는가? (`type`이 `file`, `operating-system`인 항목과, 공급자와 SHA-512 해시를 갖춘 자체개발 구성요소는 제외. [제출 요구사항](../requirements/)의 PURL 절 참고)
 - [ ] purl 보유 컴포넌트 수가 전체 컴포넌트 수와 일치(또는 근접)하는가?
 - [ ] PURL 형식이 표준(`pkg:type/namespace/name@version`)을 따르는가?
 - [ ] PURL 타입이 Package URL 규격에 정의된 것인가? 도구가 지어낸 타입(예: `pkg:applications/`)은 형식 검사를 통과해도 조회할 저장소를 특정할 수 없어 매칭에 실패합니다.
@@ -50,16 +51,17 @@ SK텔레콤 시스템은 PURL로 취약점을 매핑합니다. 가장 중요한 
 - [ ] rpm/deb/apk 패키지의 배포판이 네임스페이스(타입과 패키지 이름 사이)에 있는가? 물음표 뒤 쿼리 파라미터(`?distro=...`)에만 있으면 인식되지 않아 네임스페이스가 빈 것과 동일하게 반려됩니다.
 - [ ] 바이너리 스캔에서 purl 없는 항목이 생기지 않았는가? Syft의 바이너리 카탈로거는 생태계를 특정하지 못한 항목을 purl 없이 남길 수 있습니다. 해당 항목은 제거하거나 실제 컴포넌트로 보완합니다.
 
-아래 명령으로 purl 개수를 직접 확인하시기 바랍니다. 전체 컴포넌트 수와 purl 보유 수가 같아야 합니다.
+아래 명령으로 purl 개수를 직접 확인하시기 바랍니다. 전체 컴포넌트 수와 purl 보유 수가 같아야 합니다. 자체개발 구성요소를 선언했다면 그 개수만큼 차이가 나는 것은 정상입니다.
 
 ```bash
-# CycloneDX — 두 값이 같아야 한다
+# CycloneDX: 두 값이 같아야 한다
 # type이 file, operating-system인 항목은 PURL 요구에서 제외되므로 세지 않는다
 jq '[.components[] | select(.type != "file" and .type != "operating-system")] | length' sbom.json              # 전체 컴포넌트 수
 jq '[.components[] | select(.type != "file" and .type != "operating-system") | select(.purl)] | length' sbom.json  # purl 보유 수
 
-# SPDX — purl(externalRef) 보유 패키지 수
-jq '[.packages[] | select(.externalRefs[]?.referenceType == "purl")] | length' sbom.json
+# SPDX: 전체 패키지 수와 purl(externalRef) 보유 패키지 수
+jq '.packages | length' sbom.json
+jq '[.packages[] | select(any(.externalRefs[]?; .referenceType == "purl"))] | length' sbom.json
 
 # CycloneDX: 네임스페이스가 필수인 타입인데 그 자리가 빈 개수 (0이어야 한다)
 #   rpm/deb/apk의 배포판 누락과 maven의 groupId 누락이 함께 잡힌다
@@ -91,7 +93,9 @@ jq -r --slurpfile ok purl-types-index.json '
 
 실행하면 `my-app_1.0.0/` 폴더에 적합성 리포트(`my-app_1.0.0_conformance.html`)가 생성됩니다. 리포트가 자동으로 확인하는 항목은 다음과 같습니다.
 
-BomLens로 SBOM을 직접 생성한 경우에도 이 명령으로 한 번 더 점검하시기 바랍니다. 방금 만든 SBOM을 그대로 `--analyze`에 넣으면 됩니다 — 생성과 검증을 한 번에 하지 않는 이유는, 갓 만든 SBOM이 자기 자신을 채점하는 것보다 별도 단계로 재확인하는 편이 실수를 더 잘 잡아내기 때문입니다.
+BomLens로 SBOM을 생성했다면 생성할 때 같은 검사를 거친 적합성 리포트가 함께 만들어지므로, 그 리포트로 제출 전 점검을 할 수 있습니다. 생성 명령에 `--conformance-profile skt-submission`을 붙이면 SK텔레콤 심사 기준으로 확인됩니다. 특히 [자체개발 구성요소](../requirements/#5-자체개발-구성요소)를 선언했다면 생성할 때의 리포트를 기준으로 하세요. `--analyze`로 다시 검사하면 이 구성요소에 PURL 예외가 적용되지 않아 실패로 표시됩니다.
+
+BomLens가 만든 SBOM을 `--analyze`로 다시 검사하려면 `-o`로 다른 결과 폴더를 지정하세요(예: `-o check`). 생성할 때와 같은 결과 폴더, 같은 `--project`와 `--version`으로 실행하면 입력한 SBOM 파일이 이전 실행의 결과로 간주되어 삭제됩니다.
 
 | 검사 항목 | 체크리스트 대응 |
 |-----------|-----------------|
@@ -100,7 +104,7 @@ BomLens로 SBOM을 직접 생성한 경우에도 이 명령으로 한 번 더 �
 | 모든 컴포넌트의 이름·버전 | 2. 필수 데이터 필드 |
 | 직접·전이적 의존성 포함 여부 | 3. 의존성 완전성 확인 |
 | PURL 보유율, 표준 형식(`pkg:type/name@version`), `pkg:generic` 금지, 규격에 정의된 타입, 네임스페이스 필수 타입의 네임스페이스 | 4. 식별자 (PURL) 확인 |
-| 라이선스·해시 보유율 (권장 항목) | — |
+| 라이선스·해시 보유율 (권장 항목) | - |
 
 위 표는 BomLens v1.12.1 이상 기준입니다. 이전 버전으로 검증한다면 CycloneDX 1.7로 생성했거나 maven 등 네임스페이스가 필요한 타입을 쓰는 경우에 위 jq 명령으로 함께 확인하시기 바랍니다.
 
@@ -110,9 +114,9 @@ BomLens로 SBOM을 직접 생성한 경우에도 이 명령으로 한 번 더 �
 
 ### CycloneDX Validator (스키마 검사)
 
-*   CycloneDX Validator: [https://cyclonedx.github.io/cyclonedx-web-tool/validate](https://cyclonedx.github.io/cyclonedx-web-tool/validate)
+*   CycloneDX Validator: [https://cyclonedx.github.io/cyclonedx-web-tool/](https://cyclonedx.github.io/cyclonedx-web-tool/) (페이지에서 Validate 메뉴 선택)
 
-CycloneDX 파일이 표준 스키마에 맞는지 확인하는 온라인 도구입니다. JSON 문법과 형식 오류(체크리스트 1번)를 설치 없이 빠르게 확인할 때 유용합니다. 다만 스키마 검사만 수행하므로, 통과하더라도 2~4번(필수 필드, 의존성 완전성, PURL)을 충족한다는 뜻은 아닙니다. SPDX 파일은 이 도구로 검사할 수 없습니다.
+CycloneDX 파일이 표준 스키마에 맞는지 확인하는 온라인 도구입니다. JSON 문법과 형식 오류(체크리스트 1번)를 설치 없이 빠르게 확인할 때 유용합니다. 다만 스키마 검사만 수행하므로, 통과하더라도 2~4번(필수 필드, 의존성 완전성, PURL)을 충족한다는 뜻은 아닙니다. SPDX 파일은 이 도구로 검사할 수 없으므로, BomLens 자동 검증(`--analyze`는 SPDX도 받습니다)을 이용하세요.
 
 ## 관련 문서
 

@@ -49,18 +49,18 @@ SK텔레콤은 글로벌 표준으로 자리 잡은 두 가지 형식을 모두 
 
 #### 파일 이름과 일치
 
-여러 층(OS·애플리케이션 등)으로 나눠 제출하는 경우, 각 층의 최상위 컴포넌트 이름과 버전은 그 SBOM 파일 이름의 앞부분(`{이름}_{버전}`)과 같은 값이어야 합니다. 예를 들어 파일 이름이 `myserver-os_1.0.0_bom.json`이면 `metadata.component.name`(CycloneDX) 또는 `DocumentName`(SPDX)은 `myserver-os`, 버전은 `1.0.0`이어야 합니다.
+여러 층(OS·애플리케이션 등)으로 나눠 제출하는 경우, 각 층의 최상위 컴포넌트 이름과 버전은 그 SBOM 파일 이름의 앞부분(`{이름}_{버전}`)과 같은 값이어야 합니다. 예를 들어 파일 이름이 `myserver-os_1.0.0_bom.json`이면 `metadata.component.name`(CycloneDX) 또는 SPDX 문서 이름(JSON은 `name`, Tag-Value는 `DocumentName`)은 `myserver-os`, 버전은 `1.0.0`이어야 합니다.
 
 재제출할 때는 이 이름을 그대로 유지하시기 바랍니다. 이 이름이 스캔의 식별자이므로, 이름이 바뀌면 이전 제출분이 지워지지 않고 남아 이미 조치한 취약점이 계속 집계됩니다.
 
-BomLens로 생성하면 `--project`와 `--version` 값이 이 필드에 자동으로 채워지므로 따로 손댈 필요가 없습니다. 층별 파일 이름 규칙은 [오픈소스 도구 활용](../creation-guide/#층별로-제출)의 층별로 제출 절을 참고하세요.
+BomLens로 생성하면 `--project`와 `--version` 값이 이 필드에 자동으로 채워지므로 따로 손댈 필요가 없습니다. 층별 파일 이름 규칙은 [SBOM 생성 방법](../creation-guide/#층별로-제출)의 층별로 제출 절을 참고하세요.
 
 #### 생성 도구 명시 형식
 
 생성 도구 정보는 형식에 따라 다음 필드에 기재해야 합니다.
 
 *   **SPDX**: `creationInfo.creators` 필드에 `Tool:` 접두어로 도구명과 버전 기재
-*   **CycloneDX**: `metadata.tools` 배열에 `vendor`, `name`, `version` 기재
+*   **CycloneDX**: 1.5 이상은 `metadata.tools.components`에 도구의 `name`과 `version`을 기재합니다. 1.4 이하에서 쓰던 `metadata.tools` 배열(`vendor`, `name`, `version`) 형식도 인정됩니다.
 
 ```json
 // SPDX creationInfo 예시
@@ -73,7 +73,7 @@ BomLens로 생성하면 `--project`와 `--version` 값이 이 필드에 자동�
 ### 2.2 컴포넌트 정보 (Components)
 소프트웨어를 구성하는 개별 라이브러리와 패키지 정보입니다. 공급사가 직접 만든 구성요소도 여기에 함께 적을 수 있습니다([5. 자체개발 구성요소](#5-자체개발-구성요소) 참고).
 *   Name: 컴포넌트 이름 (예: `commons-lang3`)
-*   Version: 컴포넌트 버전 (예: `3.12.0`) — 필수. SPDX는 `versionInfo`, CycloneDX는 `version` 필드에 정확한 버전을 기재합니다. 버전이 없으면 취약점 매핑이 불가능합니다.
+*   Version: 컴포넌트 버전 (예: `3.12.0`), 필수. SPDX는 `versionInfo`, CycloneDX는 `version` 필드에 정확한 버전을 기재합니다. 버전이 없으면 취약점 매핑이 불가능합니다.
 *   PURL (Package URL): [필수] 패키지 식별자
 
 ### 2.3 의존성 범위 (Dependency Scope)
@@ -102,7 +102,7 @@ SK텔레콤은 제출된 SBOM을 기반으로 취약점을 분석합니다. 직�
 - Node.js: `npm install` 또는 `yarn install` 실행 후 생성
 - Go: `go mod download` 실행 후 생성
 
-> 각 도구별 전이적 의존성 포함 방법은 [오픈소스 도구 활용](../creation-guide/) 가이드를 참고하시기 바랍니다.
+> 각 도구별 전이적 의존성 포함 방법은 [SBOM 생성 방법](../creation-guide/)을 참고하시기 바랍니다.
 
 ## 3. Package URL (PURL) 준수
 
@@ -311,6 +311,6 @@ BSI TR-03183-2 기준 검사가 필요하면 다음 옵션을 더합니다. `--s
 
 - [공급사 가이드 홈](../)
 - [BomLens](../skt-scanner/): SK텔레콤이 제공하는 SBOM 생성 도구
-- [오픈소스 도구 활용](../creation-guide/): cdxgen, Syft 등 오픈소스 도구 안내
+- [SBOM 생성 방법](../creation-guide/): cdxgen, Syft 등 오픈소스 도구 안내
 - [검증 체크리스트](../checklist/): 제출 전 확인 사항과 검증 도구(BomLens 자동 검증, CycloneDX Validator) 안내
 - [제출 절차](../submission/): 제출 방법 및 이메일 양식

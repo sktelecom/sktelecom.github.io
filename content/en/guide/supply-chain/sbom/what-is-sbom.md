@@ -68,7 +68,7 @@ Open source license violations can lead to legal disputes. Through an SBOM, you 
 ### 3. Software Quality and Obsolescence Management
 By identifying old and unsupported (EOL, End-of-Life) components, you can manage technical debt and maintain the health of your software.
 
-Against this backdrop, regulations in the United States, Europe, and elsewhere are also moving toward mandatory SBOM submission. See [Regulatory Trends](/en/guide/supply-chain/overview/regulations/) for details.
+Against this backdrop, regulations also call for SBOMs. The EU Cyber Resilience Act (CRA) requires manufacturers to draw up an SBOM, and in the United States federal agencies require SBOMs in procurement based on risk. See [Regulatory Trends](/en/guide/supply-chain/overview/regulations/) for details.
 
 ## Related Documents
 
@@ -77,6 +77,7 @@ Against this backdrop, regulations in the United States, Europe, and elsewhere a
 
 ## References
 
-- [NTIA SBOM Minimum Elements](https://www.ntia.gov/files/ntia/publications/sbom_minimum_elements_report.pdf)
+- [CISA 2026 Minimum Elements for an SBOM](https://www.cisa.gov/sites/default/files/2026-07/2026_cisa_sbom_minimum_elements_508c.pdf) (replaces the 2021 NTIA document)
+- [NTIA SBOM Minimum Elements (2021)](https://www.ntia.gov/files/ntia/publications/sbom_minimum_elements_report.pdf)
 - [CISA SBOM Sharing Lifecycle](https://www.cisa.gov/sbom)
 - [Linux Foundation: SBOM Guide](https://www.linuxfoundation.org/tools/the-state-of-software-bill-of-materials-sbom-and-cybersecurity-readiness/)

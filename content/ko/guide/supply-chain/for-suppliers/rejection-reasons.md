@@ -46,7 +46,7 @@ description: >
 
 한 공급사가 제조사 제공 SBOM 생성 도구로 만든 CycloneDX SBOM을 제출했는데, 이미 등록된 다른 장비의 SBOM과 이름이 겹쳐 반려되었습니다. 확인 결과 이 도구는 스캔한 장비와 무관하게 `metadata.component.name`을 항상 같은 고정값으로 채우고 있었습니다. 같은 도구로 다른 장비의 SBOM을 만들어도 이름이 매번 똑같이 나오기 때문에, 먼저 등록된 건과 계속 충돌합니다.
 
-이런 도구를 사용하는 경우 SBOM을 텍스트 편집기로 열어 `metadata.component.name`(CycloneDX) 또는 최상단 `name`(SPDX) 값을 장비를 식별할 수 있는 값으로 직접 수정한 뒤 제출해야 합니다.
+이런 도구를 사용하는 경우 SBOM을 텍스트 편집기로 열어 `metadata.component.name`(CycloneDX) 또는 최상단 `name`(SPDX JSON, Tag-Value는 `DocumentName`) 값을 장비를 식별할 수 있는 값으로 직접 수정한 뒤 제출해야 합니다.
 
 ### 사례 4: OS 패키지가 빠지고 실제와 다른 배포판 PURL로 선언
 

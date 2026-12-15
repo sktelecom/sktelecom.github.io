@@ -46,7 +46,7 @@ If a project has several direct dependencies but the SBOM has fewer than 10 comp
 
 A supplier submitted a CycloneDX SBOM generated with a manufacturer-provided SBOM generation tool, and it was rejected because the name collided with an SBOM for a different device that had already been registered. On inspection, this tool always fills `metadata.component.name` with the same fixed value, regardless of which device it scanned. SBOMs for other devices generated with the same tool keep producing that same value, so each one collides with whatever was registered first.
 
-When using a tool like this, open the SBOM in a text editor and manually change the `metadata.component.name` value (CycloneDX) or the top-level `name` value (SPDX) to something that identifies the device before submitting.
+When using a tool like this, open the SBOM in a text editor and manually change the `metadata.component.name` value (CycloneDX) or the top-level `name` value (SPDX JSON; `DocumentName` in Tag-Value) to something that identifies the device before submitting.
 
 ### Case 4: OS packages omitted and PURLs declared for a different distribution
 

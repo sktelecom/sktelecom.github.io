@@ -15,45 +15,47 @@ For SBOMs submitted to SK Telecom, we recommend the CycloneDX (JSON) format. Che
 
 Two standards are in wide use today, and both are accepted for submission to SK Telecom. They differ in their origins and primary focus areas.
 
-- SPDX (Software Package Data Exchange): A standard led by the Linux Foundation (ISO/IEC 5962). Developed to exchange open source license information, it expresses license and copyright information in detail and can carry information down to the individual file level.
-- CycloneDX: A security-focused standard developed by OWASP (ECMA-424). Designed from the start for vulnerability management, it has a compact structure and integrates well with security tools.
+- SPDX (Software Package Data Exchange): A standard led by the Linux Foundation (ISO/IEC 5962:2021, which corresponds to SPDX 2.2.1). Developed to exchange open source license information, it expresses license and copyright information in detail and can carry information down to the individual file level.
+- CycloneDX: A security-focused standard developed by OWASP (Open Worldwide Application Security Project) (ECMA-424; the 2nd edition of December 2025 corresponds to CycloneDX 1.7). Designed from the start for vulnerability management, it has a compact structure and integrates well with security tools.
 
 ## SPDX vs CycloneDX
 
 | Aspect | SPDX | CycloneDX |
 |------|------|-----------|
 | Governing body | Linux Foundation | OWASP |
-| Standard certification | ISO/IEC 5962 | ECMA-424 |
+| International standard | ISO/IEC 5962 | ECMA-424 |
+| Latest version (as of December 2026) | 3.0.1 | 1.7 |
 | Primary purpose | License compliance | Security vulnerability management |
 | Structural complexity | High (detailed) | Low (compact) |
 | File-level tracking | Supported | Limited |
-| Vulnerability information | Optional | Built in |
+| Vulnerability information | Supported (SPDX 3.0 Security profile) | Supported (vulnerabilities field, VEX) |
 | Tool ecosystem | Mature | Growing fast |
-| File formats | JSON, RDF/XML, YAML, Tag-Value | JSON, XML |
+| File formats | JSON, RDF/XML, YAML, Tag-Value (SK Telecom accepts JSON and Tag-Value) | JSON, XML |
 | Typical users | Legal teams, open source program offices | Security teams, DevOps engineers |
-| SKT recommendation | When license verification is the main goal | When vulnerability management is the main goal |
+| Best suited for | License verification as the main goal | Vulnerability management as the main goal |
 
-Whichever format you use, acceptance is decided by content, not format. Pick the format your generation tool supports and meet the required fields in the [Submission Requirements](/en/guide/supply-chain/for-suppliers/requirements/).
+Whichever format you use, acceptance is decided by content, not format. Pick the format your generation tool supports and meet the required fields in the [Submission Requirements](/en/guide/supply-chain/for-suppliers/requirements/). Note that SK Telecom accepts only SPDX 2.2 and 2.3, so do not generate SPDX 3.0.
 
 ## Converting Between the Two
 
-Conversion tools are available between SPDX and CycloneDX.
+You can use [cyclonedx-cli](https://github.com/CycloneDX/cyclonedx-cli) to convert between SPDX and CycloneDX. It supports SPDX JSON v2.3 only, and because the two formats represent data differently some information may be lost in conversion, so check the result again with the [Validation Checklist](/en/guide/supply-chain/for-suppliers/checklist/).
 
 ### SPDX to CycloneDX
 
 ```bash
 # Using cyclonedx-cli
 cyclonedx convert --input-file sbom.spdx.json \
-  --output-file sbom.cdx.json --input-format spdx \
+  --output-file sbom.cdx.json --input-format spdxjson \
   --output-format json
 ```
 
 ### CycloneDX to SPDX
 
 ```bash
-# Using spdx-tools
-java -jar tools-java-1.1.0-jar-with-dependencies.jar \
-  Convert bom.cdx.json bom.spdx.json
+# Using cyclonedx-cli
+cyclonedx convert --input-file bom.cdx.json \
+  --output-file bom.spdx.json --input-format json \
+  --output-format spdxjson
 ```
 
 ## Related Documents
@@ -65,4 +67,4 @@ java -jar tools-java-1.1.0-jar-with-dependencies.jar \
 
 - [SPDX Specification](https://spdx.github.io/spdx-spec/)
 - [CycloneDX Specification](https://cyclonedx.org/specification/overview/)
-- [NTIA SBOM Formats Comparison](https://www.ntia.gov/files/ntia/publications/sbom_formats_survey-version-2021_0.pdf)
+- [NTIA SBOM Formats Comparison](https://www.ntia.gov/sites/default/files/publications/sbom_formats_survey-version-2021_0.pdf)

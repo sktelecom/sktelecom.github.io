@@ -68,7 +68,7 @@ SBOM은 단순한 문서가 아니라 소프트웨어 투명성을 위한 핵심
 ### 3. 소프트웨어 품질 및 노후화 관리
 오래되고 지원이 중단된(EOL, End-of-Life) 컴포넌트를 식별하여 기술 부채를 관리하고 소프트웨어의 건전성을 유지할 수 있습니다.
 
-이런 배경에서 미국·유럽 등의 규제도 SBOM 제출을 의무화하는 방향으로 강화되고 있습니다. 자세한 내용은 [규제 동향](/guide/supply-chain/overview/regulations/)을 참고하세요.
+이런 배경에서 규제도 SBOM을 요구하고 있습니다. EU 사이버 복원력법(CRA)은 제조사에 SBOM 작성을 의무화했고, 미국은 연방 조달에서 기관이 위험에 따라 SBOM을 요구합니다. 자세한 내용은 [규제 동향](/guide/supply-chain/overview/regulations/)을 참고하세요.
 
 ## 관련 문서
 
@@ -77,6 +77,7 @@ SBOM은 단순한 문서가 아니라 소프트웨어 투명성을 위한 핵심
 
 ## 참고 자료
 
-- [NTIA SBOM Minimum Elements](https://www.ntia.gov/files/ntia/publications/sbom_minimum_elements_report.pdf)
+- [CISA 2026 Minimum Elements for an SBOM](https://www.cisa.gov/sites/default/files/2026-07/2026_cisa_sbom_minimum_elements_508c.pdf) (2021년 NTIA 문서를 대체)
+- [NTIA SBOM Minimum Elements (2021)](https://www.ntia.gov/files/ntia/publications/sbom_minimum_elements_report.pdf)
 - [CISA SBOM Sharing Lifecycle](https://www.cisa.gov/sbom)
 - [Linux Foundation: SBOM Guide](https://www.linuxfoundation.org/tools/the-state-of-software-bill-of-materials-sbom-and-cybersecurity-readiness/)

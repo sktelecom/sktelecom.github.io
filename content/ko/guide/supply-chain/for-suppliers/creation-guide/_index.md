@@ -51,7 +51,7 @@ Java, Python, Node.js, Go 등 다양한 언어 프로젝트를 자동 분석하�
 - 공식 문서: [https://github.com/anchore/syft](https://github.com/anchore/syft)
 - 권장 분석 대상: 빌드된 Docker 이미지, OCI 이미지, tar 파일
 
-{{% alert title="경고 — 설치 디렉터리나 원시 파일 모음은 스캔하지 마십시오 (purl 누락으로 전량 반려)" color="danger" %}}
+{{% alert title="경고: 설치 디렉터리나 원시 파일 모음은 스캔하지 마십시오 (purl 누락으로 전량 반려)" color="danger" %}}
 `syft dir:` 모드로 패키지 매니저 메타데이터(`package.json`, `go.mod`, `*.jar`, RPM/DEB 패키지 DB 등)가
 없는 설치 디렉터리나 바이너리 모음을 스캔하면, Syft가 생태계(ecosystem)를 식별하지 못해 **purl이 비어 있는
 SBOM**이 생성됩니다. SK텔레콤 시스템은 purl로 취약점을 매핑하므로, 이런 SBOM은 매칭이 전량 실패하여 반려됩니다.
@@ -64,7 +64,8 @@ Syft는 다음 대상으로 실행하시기 바랍니다.
 # 권장: 빌드된 이미지 스캔 (purl과 생태계를 자동 식별)
 syft <이미지명>:<태그> -o cyclonedx-json=sbom.json
 
-# 비권장: 설치 디렉터리나 원시 파일 스캔 (purl 누락으로 반려)
+# 비권장: 패키지 DB가 없는 설치 디렉터리나 원시 파일 스캔 (purl 누락으로 반려)
+# (패키지 DB가 있는 rootfs 루트는 괜찮습니다. 아래 서버 납품 절 참고)
 syft dir:/root/nag_pkg   # 패키지 매니저 메타데이터가 없으면 purl이 0개가 됩니다
 ```
 
@@ -75,10 +76,10 @@ syft dir:/root/nag_pkg   # 패키지 매니저 메타데이터가 없으면 purl
 
 컨테이너 이미지 분석과 취약점 스캔을 함께 수행할 수 있는 올인원 도구입니다.
 
-- 공식 문서: [https://aquasecurity.github.io/trivy/](https://aquasecurity.github.io/trivy/)
+- 공식 문서: [https://trivy.dev/](https://trivy.dev/)
 - GitHub: [https://github.com/aquasecurity/trivy](https://github.com/aquasecurity/trivy)
 
-{{% alert title="보안 경고 — Trivy 공급망 공격 사례 (2026년)" color="danger" %}}
+{{% alert title="보안 경고: Trivy 공급망 공격 사례 (2026년)" color="danger" %}}
 2026년 3월, 공격자가 `aquasecurity/trivy`의 기존 릴리즈 태그를 재지정하여 악성코드를 삽입하는
 공급망 공격이 발생하였습니다. **GitHub 릴리즈 v0.69.4(3/19) 및 DockerHub 이미지
 v0.69.5·v0.69.6(3/22)이 오염된 것으로 확인되었으므로 사용을 중단하시기 바랍니다.**
@@ -100,7 +101,7 @@ Trivy를 안전하게 사용하려면 다음 원칙을 따르시기 바랍니다
   docker run aquasecurity/trivy:<검증된-버전> image <대상-이미지>
   ```
 
-- **공식 채널**: [GitHub Security Advisory](https://github.com/aquasecurity/trivy-action/security/advisories)를 통해 최신 보안 권고사항을 확인합니다.
+- **보안 권고**: 이 사고의 상세 내용과 영향 범위는 Trivy의 [보안 권고(GHSA-69fq-xp46-6x23)](https://github.com/aquasecurity/trivy/security/advisories/GHSA-69fq-xp46-6x23)에서 확인합니다.
 
 이 사례는 오픈소스 도구를 도입할 때 버전을 고정하지 않으면 언제든 공급망 공격에 노출될 수 있음을 보여줍니다. 모든 외부 도구는 버전을 명시하고 무결성을 검증한 뒤 사용하시기 바랍니다.
 {{% /alert %}}
@@ -130,10 +131,10 @@ OS나 베이스 이미지를 포함해 공급하는 경우(서버, 컨테이너 
 
 OS 층은 서버의 rootfs(추출한 루트 파일시스템)나 그 컨테이너 이미지를 대상으로 합니다. 패키지 데이터베이스(rpm/dpkg/apk)를 읽어 설치된 패키지를 모두 실제 purl(`pkg:rpm/...`)로 식별합니다. 대상은 받아온 원본 베이스가 아니라 빌드가 끝나 납품되는 상태여야 합니다. 빌드 과정에서 설치한 OS 패키지까지 포함해야 하기 때문입니다. 설치 파일만 풀어 놓고 패키지 데이터베이스가 없는 폴더를 스캔하면 purl이 비어 반려됩니다.
 
-대상은 rootfs의 루트여야 합니다. 하위 디렉터리만 지정하면 패키지 데이터베이스는 읽혀도 배포판이 판정되지 않습니다. Syft는 대상 안의 `/etc/os-release`로 배포판을 정하고 그 값을 purl에 넣습니다. 정상이라면 `pkg:rpm/rhel/bind@9.11.36-16.el8_10.6`처럼 타입과 패키지 이름 사이에 배포판이 들어갑니다. 이 자리가 비면 형식 검증은 통과하지만 SK텔레콤 시스템이 패키지를 식별하지 못해 OS 패키지가 전량 미매칭으로 반려됩니다. 스캔 전에 대상 안에 이 파일이 있는지 확인하시기 바랍니다.
+대상은 rootfs의 루트여야 합니다. 하위 디렉터리만 지정하면 패키지 데이터베이스는 읽혀도 배포판이 판정되지 않습니다. Syft는 대상 안의 `/etc/os-release`로 배포판을 정하고 그 값을 purl에 넣습니다. 정상이라면 `pkg:rpm/redhat/bind@9.11.36-16.el8_10.6`처럼 타입과 패키지 이름 사이에 배포판이 들어갑니다. 이 자리가 비면 형식 검증은 통과하지만 SK텔레콤 시스템이 패키지를 식별하지 못해 OS 패키지가 전량 미매칭으로 반려됩니다. 스캔 전에 대상 안에 이 파일이 있는지 확인하시기 바랍니다.
 
 {{% alert title="주의: rootfs를 감싼 릴리스 폴더를 그대로 지정하지 마십시오" color="warning" %}}
-`--target`은 rootfs 폴더 자체를 가리켜야 합니다. 납품 산출물이 `릴리스-20260919/rootfs/`처럼 릴리스 폴더 한 겹 아래 rootfs가 들어있는 경우 그 릴리스 폴더를 그대로 주면, BomLens 1.13.2 이하 버전은 rootfs로 인식하지 못하고 조용히 일반 소스 스캔으로 처리해 컴포넌트가 거의 없는 SBOM을 만듭니다. 1.13.3부터는 이런 폴더를 만나면 스캔을 멈추고 지정할 `--target`을 안내하므로, 안내된 대상으로 다시 실행하시기 바랍니다. 릴리스 폴더 전체를 `.tar.gz`나 `.zip`으로 압축해서 지정해도 됩니다(압축 파일은 안에 rootfs가 한두 단계 아래 있어도 자동으로 찾습니다).
+`--target`은 rootfs 폴더 자체를 가리켜야 합니다. 납품 산출물이 `릴리스-20260919/rootfs/`처럼 릴리스 폴더 한 겹 아래 rootfs가 들어있는 경우 그 릴리스 폴더를 그대로 주면, BomLens 1.13.2 이하 버전은 rootfs로 인식하지 못하고 조용히 일반 소스 스캔으로 처리해 컴포넌트가 거의 없는 SBOM을 만듭니다. 1.13.3부터는 소스 트리가 아닌 폴더 바로 아래에 rootfs나 펌웨어 이미지가 하나만 있으면 알림과 함께 그것을 스캔하고, 여러 개 있으면 스캔을 멈추고 대상마다 지정할 `--target`을 안내합니다. 안내가 나오면 안내된 대상으로 다시 실행하시기 바랍니다. 릴리스 폴더 전체를 `.tar.gz`나 `.zip`으로 압축해서 지정해도 됩니다(압축 파일은 안에 rootfs가 한두 단계 아래 있어도 자동으로 찾습니다).
 {{% /alert %}}
 
 ```bash
@@ -219,7 +220,7 @@ libradius,,own-code
 
 층 구분은 `--project` 값에 붙이는 접미어(`-os`, `-app`)로 합니다. BomLens는 `{프로젝트 이름}_{버전}_bom.json`을 자동으로 만들므로, 두 층을 모두 만들 때는 `--project`를 층마다 다르게 주십시오(예: `myserver-os`, `myserver-app`). 같은 이름으로 두 번 실행하면 파일 이름이 같아져 나중에 실행한 쪽이 앞선 산출물을 덮어씁니다. cdxgen이나 Syft로 직접 만들 때도 출력 파일 이름을 같은 규칙(`-o myserver-app_1.0.0_bom.json` 등)으로 맞추시기 바랍니다.
 
-최상위 컴포넌트 이름(CycloneDX는 `metadata.component.name`, SPDX는 `DocumentName`)도 파일 이름 앞부분(`{이름}_{버전}`)과 같은 값으로 기재합니다. BomLens는 `--project`/`--version` 값을 이 필드에 자동으로 넣으므로 따로 손댈 필요가 없습니다. 이 값이 제출 건 전체에서 고유해야 하는 식별자입니다. 자세한 내용은 [제출 요구사항](../requirements/#파일-이름과-일치)의 메타데이터 절을 참고하세요.
+최상위 컴포넌트 이름(CycloneDX는 `metadata.component.name`, SPDX는 JSON의 `name`, Tag-Value의 `DocumentName`)도 파일 이름 앞부분(`{이름}_{버전}`)과 같은 값으로 기재합니다. BomLens는 `--project`/`--version` 값을 이 필드에 자동으로 넣으므로 따로 손댈 필요가 없습니다. 이 값이 제출 건 전체에서 고유해야 하는 식별자입니다. 자세한 내용은 [제출 요구사항](../requirements/#파일-이름과-일치)의 메타데이터 절을 참고하세요.
 
 클러스터처럼 노드가 여럿인 제품을 어떤 단위로 묶어 내는지는 [제출 절차](../submission/)의 제출 단위 절을 참고하세요.
 

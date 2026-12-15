@@ -51,7 +51,7 @@ Analyzes built container images and build artifacts that include package manager
 - Official documentation: [https://github.com/anchore/syft](https://github.com/anchore/syft)
 - Recommended analysis targets: built Docker images, OCI images, tar files
 
-{{% alert title="Warning — Do not scan installation directories or collections of raw files (PURL omission causes full rejection)" color="danger" %}}
+{{% alert title="Warning: Do not scan installation directories or collections of raw files (PURL omission causes full rejection)" color="danger" %}}
 If you use `syft dir:` mode to scan an installation directory or a collection of binaries that has no
 package manager metadata (`package.json`, `go.mod`, `*.jar`, RPM/DEB package DB, etc.), Syft cannot
 identify the ecosystem and produces an **SBOM with empty PURLs**. Because SK Telecom's system maps
@@ -65,7 +65,8 @@ Run Syft against the following targets.
 # Recommended: scan a built image (PURL and ecosystem identified automatically)
 syft <image-name>:<tag> -o cyclonedx-json=sbom.json
 
-# Not recommended: scan an installation directory or raw files (rejected due to missing PURL)
+# Not recommended: scan an installation directory or raw files without a package DB (rejected due to missing PURL)
+# (A rootfs root with a package DB is fine; see the server delivery section below.)
 syft dir:/root/nag_pkg   # without package manager metadata, PURL count becomes 0
 ```
 
@@ -76,10 +77,10 @@ Immediately after generation, be sure to check the PURL count. See the [Validati
 
 An all-in-one tool that can perform container image analysis and vulnerability scanning together.
 
-- Official documentation: [https://aquasecurity.github.io/trivy/](https://aquasecurity.github.io/trivy/)
+- Official documentation: [https://trivy.dev/](https://trivy.dev/)
 - GitHub: [https://github.com/aquasecurity/trivy](https://github.com/aquasecurity/trivy)
 
-{{% alert title="Security Warning — Trivy Supply Chain Attack Incident (2026)" color="danger" %}}
+{{% alert title="Security Warning: Trivy Supply Chain Attack Incident (2026)" color="danger" %}}
 In March 2026, a supply chain attack occurred in which an attacker re-pointed existing release tags
 of `aquasecurity/trivy` to inject malware. **The GitHub release v0.69.4 (3/19) and the DockerHub images
 v0.69.5 and v0.69.6 (3/22) have been confirmed as compromised, so please stop using them.**
@@ -101,7 +102,7 @@ To use Trivy safely, follow these principles.
   docker run aquasecurity/trivy:<verified-version> image <target-image>
   ```
 
-- **Official channels**: Check the latest security advisories through the [GitHub Security Advisory](https://github.com/aquasecurity/trivy-action/security/advisories).
+- **Security advisory**: See Trivy's [security advisory (GHSA-69fq-xp46-6x23)](https://github.com/aquasecurity/trivy/security/advisories/GHSA-69fq-xp46-6x23) for the details and scope of this incident.
 
 This incident shows that if you do not pin versions when adopting an open source tool, you can be exposed to a supply chain attack at any time. Always specify the version of every external tool and verify its integrity before use.
 {{% /alert %}}
@@ -131,10 +132,10 @@ This applies when you deliver something that includes an OS or base image (a ser
 
 For the OS layer, target the server's rootfs (the extracted root filesystem) or its container image. Syft reads the package database (rpm/dpkg/apk) and identifies every installed package with a real purl (`pkg:rpm/...`). The target must be the state delivered after the build, not the original base image you received, because it must include the OS packages installed during the build. Scanning a folder that only holds unpacked installation files with no package database yields empty purls and is rejected.
 
-The target must be the root of the rootfs. Point Syft at a subdirectory and it still reads the package database, but it cannot determine the distribution. Syft takes the distribution from `/etc/os-release` inside the target and writes it into each purl. A correct result looks like `pkg:rpm/rhel/bind@9.11.36-16.el8_10.6`, with the distribution between the type and the package name. When that slot is empty, the SBOM passes format validation but SK Telecom's system cannot identify the packages, so every OS package fails to match and the submission is rejected. Confirm that this file is present in the target before you scan.
+The target must be the root of the rootfs. Point Syft at a subdirectory and it still reads the package database, but it cannot determine the distribution. Syft takes the distribution from `/etc/os-release` inside the target and writes it into each purl. A correct result looks like `pkg:rpm/redhat/bind@9.11.36-16.el8_10.6`, with the distribution between the type and the package name. When that slot is empty, the SBOM passes format validation but SK Telecom's system cannot identify the packages, so every OS package fails to match and the submission is rejected. Confirm that this file is present in the target before you scan.
 
 {{% alert title="Warning: do not point --target at a release folder that only wraps the rootfs" color="warning" %}}
-Point `--target` at the rootfs folder itself. If your delivery has the rootfs nested one level inside a release folder, like `release-20260919/rootfs/`, and you point `--target` at that release folder, BomLens 1.13.2 and earlier do not recognize it as a rootfs. They silently fall back to a plain source scan and produce an SBOM with almost no components. From 1.13.3 on, BomLens stops on such a folder and prints the `--target` to use; run it again with that target. You can also compress the whole release folder as a `.tar.gz` or `.zip` (an archive is searched a level or two deep automatically, so a nested rootfs inside it is still found).
+Point `--target` at the rootfs folder itself. If your delivery has the rootfs nested one level inside a release folder, like `release-20260919/rootfs/`, and you point `--target` at that release folder, BomLens 1.13.2 and earlier do not recognize it as a rootfs. They silently fall back to a plain source scan and produce an SBOM with almost no components. From 1.13.3 on, if a folder that is not a source tree directly holds one rootfs or firmware image, BomLens scans it with a notice; if it holds several, BomLens stops and prints the `--target` to use for each. If you see that message, run it again with the target shown. You can also compress the whole release folder as a `.tar.gz` or `.zip` (an archive is searched a level or two deep automatically, so a nested rootfs inside it is still found).
 {{% /alert %}}
 
 ```bash
@@ -220,7 +221,7 @@ Each file needs its own name, and a resubmission must reuse the same name. The S
 
 The layer is distinguished by a suffix on the `--project` value (`-os`, `-app`). BomLens always produces `{project name}_{version}_bom.json`, so give each layer a different `--project` (e.g. `myserver-os`, `myserver-app`) when generating both with BomLens. Running it twice with the same name produces the same file name, so the later run overwrites the earlier one's output. When you generate a layer directly with cdxgen or Syft, match its output file name to the same convention (e.g. `-o myserver-app_1.0.0_bom.json`).
 
-Record the same value as the leading part of the file name (`{name}_{version}`) for the top-level component name (`metadata.component.name` in CycloneDX, `DocumentName` in SPDX). BomLens fills this in automatically from `--project`/`--version`, so you do not need to edit it by hand. That value is the identifier that must be unique across all submissions. See the metadata section of [Submission Requirements](../requirements/#matching-the-file-name) for details.
+Record the same value as the leading part of the file name (`{name}_{version}`) for the top-level component name (`metadata.component.name` in CycloneDX, `name` in SPDX JSON, `DocumentName` in SPDX Tag-Value). BomLens fills this in automatically from `--project`/`--version`, so you do not need to edit it by hand. That value is the identifier that must be unique across all submissions. See the metadata section of [Submission Requirements](../requirements/#matching-the-file-name) for details.
 
 For how to decide the submission unit for a product with several nodes, such as a cluster, see the submission unit section of [Submission Procedure](../submission/).
 

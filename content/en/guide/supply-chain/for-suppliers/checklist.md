@@ -12,18 +12,19 @@ description: >
 An SBOM that does not pass the checklist below may be automatically rejected by the system. Items 2 through 4 can be checked at once with BomLens automated validation under [Validation Tools](#validation-tools) below.
 
 ### 1. File Integrity
-- [ ] Is the file extension `.json` or `.xml`? (Not an archive file)
+- [ ] Is the file extension `.json`, `.xml`, or `.spdx` (SPDX Tag-Value)? (Not an archive file)
 - [ ] Is the file size at least 1KB, and the content not empty?
-- [ ] Are there any JSON syntax errors?
+- [ ] Are there any JSON syntax errors? (for JSON files)
 
-Check with the following command. It passes if this exits without error.
+For JSON files, check with the following command. It passes if this exits without error.
 
 ```bash
 jq empty sbom.json && echo "OK: valid JSON"
 ```
 
 ### 2. Required Data Fields
-- [ ] bomFormat: Is `CycloneDX` or `SPDX` specified?
+- [ ] Format marker: For CycloneDX, is `bomFormat` set to `CycloneDX`? For SPDX, is `spdxVersion` (e.g., `SPDX-2.3`) present?
+- [ ] Creation info: Are the creation timestamp and the generation tool (name and version) recorded? (See the metadata section of [Submission Requirements](../requirements/).)
 - [ ] Metadata: Are the name and version of the top-level component (the delivered project) accurate?
 - [ ] Components: Does the list of included libraries match the actual ones?
 
@@ -39,7 +40,7 @@ Missing transitive dependencies are the most common reason for rejection. Be sur
 
 ### 4. Identifier (PURL) Check
 SK Telecom's system maps vulnerabilities by PURL. This is the most important item.
-- [ ] Does every component (`components`) object contain a `purl` field? (Entries of type `file` and `operating-system` are exempt; see the PURL section of [Submission Requirements](../requirements/).)
+- [ ] Does every component (`components`) object contain a `purl` field? (Entries of type `file` and `operating-system`, and first-party components that carry a supplier and a SHA-512 hash, are exempt; see the PURL section of [Submission Requirements](../requirements/).)
 - [ ] Does the number of components with a PURL match (or come close to) the total component count?
 - [ ] Does the PURL format follow the standard (`pkg:type/namespace/name@version`)?
 - [ ] Is every PURL type one that the Package URL specification defines? A type invented by a tool (for example `pkg:applications/`) passes format validation, but it names no repository to query, so matching fails.
@@ -50,16 +51,17 @@ SK Telecom's system maps vulnerabilities by PURL. This is the most important ite
 - [ ] For rpm/deb/apk packages, is the distribution in the namespace (between the type and the package name)? If it only appears in a query parameter (`?distro=...`), it is not recognized and is rejected the same way as an empty namespace.
 - [ ] Did a binary scan produce components with no PURL? Syft's binary catalogers can leave entries with no PURL when the ecosystem cannot be determined. Remove those entries or replace them with the real components.
 
-Use the commands below to check the PURL count directly. The total component count and the PURL-bearing count should be equal.
+Use the commands below to check the PURL count directly. The total component count and the PURL-bearing count should be equal. If you declared first-party components, a difference equal to their number is expected.
 
 ```bash
-# CycloneDX — the two values should be equal
+# CycloneDX: the two values should be equal
 # entries of type file and operating-system are exempt from the PURL requirement, so they are not counted
 jq '[.components[] | select(.type != "file" and .type != "operating-system")] | length' sbom.json              # total component count
 jq '[.components[] | select(.type != "file" and .type != "operating-system") | select(.purl)] | length' sbom.json  # count with a PURL
 
-# SPDX — number of packages that have a PURL (externalRef)
-jq '[.packages[] | select(.externalRefs[]?.referenceType == "purl")] | length' sbom.json
+# SPDX: total package count and number of packages that have a PURL (externalRef)
+jq '.packages | length' sbom.json
+jq '[.packages[] | select(any(.externalRefs[]?; .referenceType == "purl"))] | length' sbom.json
 
 # CycloneDX: count of identifiers whose type requires a namespace but has none (should be 0)
 #   catches both a missing rpm/deb/apk distribution and a missing Maven groupId
@@ -90,7 +92,9 @@ The SBOM analysis feature of [BomLens](../skt-scanner/) automatically checks the
 
 Running it produces a conformance report (`my-app_1.0.0_conformance.html`) in the `my-app_1.0.0/` folder. The report automatically verifies the following items.
 
-Run this same check even when you generated the SBOM with BomLens yourself — just feed the SBOM you just created into `--analyze`. Generation and validation are kept as separate steps rather than one, because a freshly generated SBOM grading itself catches fewer mistakes than a separate re-check.
+If you generated the SBOM with BomLens, the run already produced a conformance report from the same checks, so you can use that report for the pre-submission check. Add `--conformance-profile skt-submission` to the generation command to check against SK Telecom's review criteria. In particular, if you declared [first-party components](../requirements/#5-first-party-components), rely on the report from generation: re-checking with `--analyze` does not apply the PURL exemption to those components, so they show as failures.
+
+To re-check a BomLens-generated SBOM with `--analyze`, give it a different output folder with `-o` (e.g., `-o check`). If you run it with the same output folder, `--project`, and `--version` as the generation run, the input SBOM file is treated as an earlier result and deleted.
 
 | Check | Checklist Item |
 |-------|----------------|
@@ -99,7 +103,7 @@ Run this same check even when you generated the SBOM with BomLens yourself — j
 | Name and version of every component | 2. Required Data Fields |
 | Direct and transitive dependencies included | 3. Dependency Completeness Check |
 | PURL coverage, standard format (`pkg:type/name@version`), no `pkg:generic`, a type the specification defines, and the namespace for types that require one | 4. Identifier (PURL) Check |
-| License and hash coverage (recommended items) | — |
+| License and hash coverage (recommended items) | - |
 
 The table above describes BomLens v1.12.1 and later. If you validate with an earlier release and your SBOM is CycloneDX 1.7, or uses maven and other types that require a namespace, check those with the jq commands above as well.
 
@@ -109,9 +113,9 @@ Before submitting, add `--conformance-profile skt-submission` to the command abo
 
 ### CycloneDX Validator (Schema Check)
 
-*   CycloneDX Validator: [https://cyclonedx.github.io/cyclonedx-web-tool/validate](https://cyclonedx.github.io/cyclonedx-web-tool/validate)
+*   CycloneDX Validator: [https://cyclonedx.github.io/cyclonedx-web-tool/](https://cyclonedx.github.io/cyclonedx-web-tool/) (choose Validate on the page)
 
-An online tool that checks whether a CycloneDX file conforms to the standard schema. It is useful for quickly checking JSON syntax and format errors (checklist item 1) without installing anything. However, it performs schema validation only — passing it does not mean items 2 through 4 (required fields, dependency completeness, PURL) are met. It cannot check SPDX files.
+An online tool that checks whether a CycloneDX file conforms to the standard schema. It is useful for quickly checking JSON syntax and format errors (checklist item 1) without installing anything. However, it performs schema validation only, so passing it does not mean items 2 through 4 (required fields, dependency completeness, PURL) are met. It cannot check SPDX files; use the BomLens automated validation instead (`--analyze` also accepts SPDX).
 
 ## Related Documents
 
