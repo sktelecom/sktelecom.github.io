@@ -11,12 +11,15 @@ description: >
 
 ![A.X LLM](A.X_logo.png)
 
-A.X LLM is a series of Korean-specialized large language models independently developed by SK Telecom. A.X K2, A.X K1, A.X 4.0, and A.X 3.1 are publicly available as open source and can be freely used for academic research and commercial purposes.
+A.X LLM is a series of Korean-specialized large language models independently developed by SK Telecom. A.X K2, A.X K1, A.X 4.0, A.X 3.1, and A.X Encoder are publicly available. Most models are released under Apache-2.0 and can be used commercially, but some models use a different license, so check the license on each model card before use.
 
 ## Project Information
 
 * Developer: SK Telecom
-* License: Apache-2.0
+* License: Varies by model
+  - Apache-2.0: A.X K2 (including deployment checkpoints), A.X K1, A.X 4.0 Light, A.X 4.0-VL-Light, A.X 3.1, A.X 3.1 Light, A.X Encoder, A.X VE
+  - [Qwen License](https://huggingface.co/skt/A.X-4.0/blob/main/LICENSE): A.X 4.0 (72B)
+  - h-research: A.X K2 ALM (model card and technical report only; weights are planned for release)
 * GitHub: 
   - [A.X K2](https://github.com/SKT-AI/A.X-K2)
   - [A.X K1](https://github.com/SKT-AI/A.X-K1)
@@ -27,6 +30,7 @@ A.X LLM is a series of Korean-specialized large language models independently de
   - [A.X K2 Collection](https://huggingface.co/collections/skt/ax-k2)
   - [A.X K2](https://huggingface.co/skt/A.X-K2)
   - [A.X K1](https://huggingface.co/skt/A.X-K1)
+  - [A.X Encoder](https://huggingface.co/skt/A.X-Encoder-base)
   - [SKT-AI Organization](https://huggingface.co/skt)
 
 ## Key Features
@@ -61,6 +65,12 @@ A.X LLM is a series of Korean-specialized large language models independently de
 ### A.X 4.0-VL-Light
 * Vision-Language model: Integrated image and text processing
 * Multimodal AI: Capable of understanding and analyzing visual information
+
+### A.X Encoder
+* Korean document understanding model: An encoder of about 150M parameters, with architecture, data, and training all developed in-house by SK Telecom
+* ModernBERT architecture: Supports long documents of up to 16,384 tokens and fast inference
+* Korean NLU performance: KoBEST 85.5, KLUE 86.1
+* Used as a document classifier for curating A.X LLM training data
 
 ## Technical Achievements
 
@@ -108,6 +118,7 @@ A.X LLM is a series of Korean-specialized large language models independently de
 * A.X K2 Technical Report: [GitHub](https://github.com/SKT-AI/A.X-K2/blob/main/A_X_K2_Tech_Report.pdf)
 * A.X K1: [GitHub](https://github.com/SKT-AI/A.X-K1) / [Hugging Face](https://huggingface.co/skt/A.X-K1)
 * A.X K1 Technical Report: [arXiv:2601.09200](https://arxiv.org/abs/2601.09200)
+* A.X Encoder: [Hugging Face](https://huggingface.co/skt/A.X-Encoder-base) / [Collection](https://huggingface.co/collections/skt/ax-encoder-68803738614e75d061933bc6)
 * Hugging Face: [SKT-AI Organization](https://huggingface.co/skt)
 * GitHub: [SKT-AI](https://github.com/SKT-AI)
 * Related press releases: [Mathematical reasoning performance](https://news.sktelecom.com/229153) / [A.X K2 announcement](https://news.sktelecom.com/en/3204) / [Sovereign AI Phase 2](https://news.sktelecom.com/en/2593)

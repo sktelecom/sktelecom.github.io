@@ -19,7 +19,7 @@ BomLens는 소프트웨어의 구성 요소를 분석해 CycloneDX 1.6 형식의
 * 개발: SK텔레콤
 * 라이선스: Apache License 2.0
 * GitHub: [https://github.com/sktelecom/bomlens](https://github.com/sktelecom/bomlens)
-* 컨테이너 이미지: `ghcr.io/sktelecom/sbom-generator`
+* 컨테이너 이미지: `ghcr.io/sktelecom/bomlens`
 
 ## 주요 특징
 
@@ -56,7 +56,7 @@ Docker 엔진(20.10 이상)이 필요합니다. Windows에서는 무료인 [Ranc
 ```bash
 git clone https://github.com/sktelecom/bomlens.git
 cd bomlens
-docker pull ghcr.io/sktelecom/sbom-generator:latest
+docker pull ghcr.io/sktelecom/bomlens:latest
 ```
 
 ### 웹 UI
