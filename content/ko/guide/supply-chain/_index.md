@@ -12,7 +12,7 @@ description: >
 SK텔레콤에 소프트웨어를 납품하는 공급사라면 [공급사 가이드](for-suppliers/)에서 바로 시작하세요. 제출까지는 네 단계입니다.
 
 1. [공급사 가이드](for-suppliers/)에서 요구사항을 확인합니다.
-2. [BomLens](for-suppliers/skt-scanner/)로 SBOM을 생성합니다. 자체 도구를 쓰는 경우 [SBOM 생성 방법](for-suppliers/creation-guide/)을 참고하세요. 타사가 제조한 상용 완제품이라면 [제조사 SBOM을 받아](for-suppliers/commercial-software/) 제출합니다.
+2. SBOM을 생성합니다. 자체 도구 체계를 이미 운영한다면 [SBOM 생성 방법](for-suppliers/creation-guide/)을 참고해 그 도구로 생성하고, 아직 없다면 [BomLens](for-suppliers/skt-scanner/)로 생성합니다. 타사가 제조한 상용 완제품이라면 [제조사 SBOM을 받아](for-suppliers/commercial-software/) 제출합니다.
 3. [검증 체크리스트](for-suppliers/checklist/)로 제출 전에 점검합니다.
 4. [제출 절차](for-suppliers/submission/)에 따라 제출합니다.
 
@@ -21,7 +21,7 @@ SK텔레콤에 소프트웨어를 납품하는 공급사라면 [공급사 가이
 미국과 유럽의 규제 강화에 따라 SBOM(Software Bill of Materials) 관리와 체계적인 취약점 대응이 필수가 되었습니다. 배경부터 차근차근 배우려면 다음 순서를 권합니다.
 
 1. [공급망 보안이란?](overview/): 공급망 공격 사례와 보안의 필요성, 글로벌 규제 동향, SK텔레콤의 정책을 설명합니다.
-2. [SBOM 이란?](sbom/): SBOM의 개념과 표준(SPDX, CycloneDX)을 다룹니다.
+2. [SBOM이란?](sbom/): SBOM의 개념과 표준(SPDX, CycloneDX)을 다룹니다.
 
 ## 문의
 

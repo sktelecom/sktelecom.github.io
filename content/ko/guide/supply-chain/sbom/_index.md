@@ -1,6 +1,6 @@
 ---
-title: "SBOM 이란?"
-linkTitle: "SBOM 이란?"
+title: "SBOM이란?"
+linkTitle: "SBOM이란?"
 weight: 3
 type: docs
 description: >

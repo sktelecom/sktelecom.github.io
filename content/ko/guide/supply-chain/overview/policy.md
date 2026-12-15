@@ -1,6 +1,6 @@
 ---
 title: "SK텔레콤 공급망 보안 정책"
-linkTitle: "공급망보안 정책"
+linkTitle: "공급망 보안 정책"
 weight: 3
 type: docs
 description: >

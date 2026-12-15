@@ -7,7 +7,7 @@ description: >
   An SBOM generation and submission guide for partner companies that supply software to SK Telecom.
 ---
 
-To strengthen the transparency and security of its software supply chain, SK Telecom asks suppliers to submit an SBOM (Software Bill of Materials) for all software components and dependencies they deliver. This guide explains how suppliers can generate and submit an SBOM in a format that meets SK Telecom's security policy.
+To strengthen the transparency and security of its software supply chain, SK Telecom asks suppliers to submit an SBOM (Software Bill of Materials) for all software components and dependencies they deliver. This guide explains how suppliers can generate and submit an SBOM in a format that meets SK Telecom's security policy. For the background and principles behind this request, see the [SK Telecom Supply Chain Security Policy](/en/guide/supply-chain/overview/policy/).
 
 ## Quick Start: Five Steps to Submission
 
