@@ -12,25 +12,36 @@ description: >
 An SBOM (Software Bill of Materials) is a formalized specification that describes the list of all components, libraries, modules, and so on that make up a piece of software, along with the dependency relationships among them. It applies the manufacturing concept of a BOM (Bill of Materials), used to manage a product's parts list, to software engineering.
 
 ```mermaid
-graph TD
-    A[Software Product] --> B[Direct Dependencies]
-    B --> C[Library A v1.2.3]
-    B --> D[Library B v2.0.1]
-    B --> E[Library C v3.1.0]
-    C --> F[Transitive Dependencies]
-    F --> G[Library D v1.0.0]
-    F --> H[Library E v2.5.0]
-    D --> F
+graph LR
+    P[Software Product]
+
+    subgraph D1["Direct dependencies"]
+      A[Library A v1.2.3]
+      B[Library B v2.0.1]
+      C[Library C v3.1.0]
+    end
+
+    subgraph D2["Transitive dependencies"]
+      D[Library D v1.0.0]
+      E[Library E v2.5.0]
+    end
+
+    P --> A
+    P --> B
+    P --> C
+    A --> D
+    B --> D
+    B --> E
 
     classDef root fill:#F2F2F2,stroke:#171717,color:#171717,stroke-width:1.5px
     classDef direct fill:#D9F0E4,stroke:#00A651,color:#0A5A32,stroke-width:1.5px
     classDef trans fill:#EEDCF3,stroke:#68127A,color:#4A0D57,stroke-width:1.5px
-    classDef lib fill:#ffffff,stroke:#c8c8c8,color:#171717,stroke-width:1px
 
-    class A root
-    class B direct
-    class F trans
-    class C,D,E,G,H lib
+    class P root
+    class A,B,C direct
+    class D,E trans
+    style D1 fill:#F1FAF5,stroke:#00A651,stroke-width:1px,color:#0A5A32
+    style D2 fill:#FAF4FB,stroke:#68127A,stroke-width:1px,color:#4A0D57
 ```
 
 ## Key Components of an SBOM

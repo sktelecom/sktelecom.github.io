@@ -1,0 +1,7 @@
+{{- /* 사용: {{< inline-svg "diagram.svg" >}}. 페이지 번들의 SVG를 본문에 직접 넣어 사이트 글꼴과 다크모드 색 변수를 쓴다. */ -}}
+{{- $name := .Get 0 -}}
+{{- with .Page.Resources.Get $name -}}
+{{ .Content | safeHTML }}
+{{- else -}}
+{{- errorf "inline-svg: %q not found in page bundle of %s" $name $.Page.File.Path -}}
+{{- end -}}

@@ -13,69 +13,7 @@ aliases:
 
 ## 도구 선택 가이드
 
-```mermaid
-graph TD
-    A{{"공급 소프트웨어 분류"}}
-
-    subgraph G1["소프트웨어 공급"]
-      direction LR
-      T1["소스코드·앱<br>(예: OSS/BSS, 관리 포털, 미들웨어)"]
-      T2["실행 파일·라이브러리<br>(예: .jar, .dll, .so)"]
-      T3["OS 없는 펌웨어<br>(예: 베어메탈·RTOS 단말)"]
-    end
-
-    subgraph G2["OS(예: Linux) 포함 공급"]
-      direction LR
-      T4["컨테이너 이미지<br>(예: CNF, 컨테이너형 네트워크 기능)"]
-      T5["서버·VM 이미지<br>(예: VNF, 서버 어플라이언스)"]
-      T6["OS 내장 펌웨어<br>(예: 기지국, 라우터, OLT/ONT, 셋톱박스)"]
-    end
-
-    %% 좌측: 소스코드 스캔 서브 박스 구조
-    subgraph M1["소스코드 스캔"]
-      M1_Sub["BomLens 또는 cdxgen"]
-    end
-
-    %% 우측: 소스코드 + OS 이미지 스캔 서브 박스 구조 (세로 배치)
-    subgraph M2["소스코드 + OS 이미지 스캔"]
-      direction TB
-      M2_Top["OS (예: Linux) 스캔<br>(BomLens 또는 Syft·Trivy,<br>OS 내장 펌웨어는 BomLens)"]
-      M2_Bottom["소스코드 스캔<br>(BomLens 또는 cdxgen)"]
-    end
-
-    A --> G1
-    A --> G2
-    
-    %% 그룹 박스 경계로만 연결 (박스당 화살표 1개)
-    G1 --> M1
-    G2 --> M2
-    
-    %% 그룹 박스에서 다음 단계로 연결
-    M1 --> P(["SBOM 제출"])
-    M2 --> P
-
-    classDef start fill:#F2F2F2,stroke:#171717,color:#171717,stroke-width:1.5px
-    classDef typebox fill:#ffffff,stroke:#c8c8c8,color:#171717,stroke-width:1px
-    classDef submit fill:#F2F2F2,stroke:#171717,color:#171717,stroke-width:1.5px
-    
-    %% 내부 단일 박스용 흰색 스타일 정의 (좌/우 테두리 색상 구분)
-    classDef subwhite_left fill:#ffffff,stroke:#00A651,color:#171717,stroke-width:1px
-    classDef subwhite_right fill:#ffffff,stroke:#68127A,color:#171717,stroke-width:1px
-
-    class A start
-    class T1,T2,T3,T4,T5,T6 typebox
-    class M1_Sub subwhite_left
-    class M2_Top,M2_Bottom subwhite_right
-    class P submit
-
-    style G1 fill:#F1FAF5,stroke:#00A651,stroke-width:1px,color:#0A5A32
-    style G2 fill:#FAF4FB,stroke:#68127A,stroke-width:1px,color:#4A0D57
-    
-    %% 외곽 박스 스타일 (배경색 및 테두리 유지)
-    style M1 fill:#D9F0E4,stroke:#00A651,stroke-width:1px,color:#0A5A32
-    style M2 fill:#EEDCF3,stroke:#68127A,stroke-width:1px,color:#4A0D57
-
-```
+{{< inline-svg "tool-selection.svg" >}}
 
 소스코드·앱, 실행 파일이나 라이브러리, OS 없는 펌웨어는 모두 자기가 개발한 소스코드를 [BomLens](../skt-scanner/) 또는 cdxgen으로 스캔합니다. 완성된 바이너리를 그대로 스캔하면 패키지 매니저 메타데이터가 없어 purl이 누락되고 반려됩니다.
 

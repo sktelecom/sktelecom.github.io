@@ -38,9 +38,9 @@ We ask suppliers to follow the procedure below, from the time of contract throug
 ```mermaid
 flowchart TD
     A[Contract Review] --> B["Software Development/Build"]
-    B --> C{Generate SBOM}
-    C -->|Use SKT-provided tool| D[Use BomLens]
+    B --> C{Choose how to generate}
     C -->|Use your own tool| E["Use open source tools<br>(cdxgen, Syft, etc.)"]
+    C -->|Use SKT-provided tool| D[Use BomLens]
     C -->|Commercial finished product| K[Obtain the manufacturer's SBOM]
     D --> F["Data Validation (PURL Check)"]
     E --> F
