@@ -68,7 +68,7 @@ RHEL 서버 제품의 SBOM이 애플리케이션 소스 트리만 대상으로 �
 
 원인은 세 가지가 섞여 있었습니다.
 
-*   네임스페이스 누락 663건: `pkg:maven/org.slf4j.jcl-over-slf4j@2.0.15`처럼 groupId와 artifactId가 점으로 이어 붙어 한 자리에 들어갔습니다. 형식은 유효하고 스키마 검사도 통과하지만 저장소에 없는 좌표입니다.
+*   네임스페이스 누락: `pkg:maven/org.slf4j.jcl-over-slf4j@2.0.15`처럼 groupId와 artifactId가 점으로 이어 붙어 한 자리에 들어갔습니다. 형식은 유효하고 스키마 검사도 통과하지만 저장소에 없는 좌표입니다.
 *   규격에 없는 타입: `pkg:applications/java@11.0.25`처럼 `applications`라는 임의 타입이 쓰였습니다. `generic`이 아니므로 기존 금지 규칙에 걸리지 않았습니다.
 *   네임스페이스에 벤더 문자열: `pkg:maven/The%2BApache%2BSoftware%2BFoundation/poi@5.4.1`, `pkg:maven/http%3A/www.jboss.org/jbossxts@1.1`처럼 회사 이름이나 URL이 groupId 자리에 들어갔습니다.
 

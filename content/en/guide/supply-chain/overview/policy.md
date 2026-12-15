@@ -41,7 +41,7 @@ Suppliers must comply with the following three principles.
 - If patching is not possible, the supplier must prove, through a "vulnerability justification statement," that the vulnerability has no actual impact on the service.
 
 ### Principle 3: Transparent Change Management
-- If the components of the software change during the contract period (updates, patches, etc.), the supplier must immediately submit an updated SBOM.
+- When the supplier delivers a version whose components have changed during the contract period (updates, patches, etc.), it must submit an SBOM updated for that version along with the delivery.
 - The supplier must warrant that it has complied with open source license obligations (notice obligations, source code disclosure obligations, etc.).
 
 ## Related Documents

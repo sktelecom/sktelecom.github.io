@@ -80,6 +80,16 @@ An all-in-one tool that can perform container image analysis and vulnerability s
 - Official documentation: [https://trivy.dev/](https://trivy.dev/)
 - GitHub: [https://github.com/aquasecurity/trivy](https://github.com/aquasecurity/trivy)
 
+Generate a CycloneDX SBOM as shown below. Following the security warning below, run a verified version pinned in place.
+
+```bash
+# Container image
+trivy image --format cyclonedx --output myserver-os_1.0.0_bom.json myserver:7
+
+# Server rootfs (point at the root of the rootfs)
+trivy rootfs --format cyclonedx --output myserver-os_1.0.0_bom.json /path/to/server-rootfs
+```
+
 {{% alert title="Security Warning: Trivy Supply Chain Attack Incident (2026)" color="danger" %}}
 In March 2026, a supply chain attack occurred in which an attacker re-pointed existing release tags
 of `aquasecurity/trivy` to inject malware. **The GitHub release v0.69.4 (3/19) and the DockerHub images
@@ -210,16 +220,9 @@ libradius,,own-code
 
 ### Submit each layer
 
-Submit the per-layer SBOMs as they are, without merging them. SK Telecom's system registers each SBOM document as one scan unit and treats the documents registered against the same product version as a single combined list. The layers may even use different formats.
+Submit the per-layer SBOMs as they are, without merging them. SK Telecom's system registers each SBOM document as one scan unit and treats the documents registered against the same product version as a single combined list. The layers may even use different formats. Each layer's file name carries a suffix (`-os`, `-app`), following the file naming rule section of [Submission Process](../submission/#file-naming-rule).
 
-Each file needs its own name, and a resubmission must reuse the same name. The SBOM document name is the identity of the scan, so a changed name leaves the previous submission in place and vulnerabilities you have already fixed keep being counted. A suffix naming the layer is safe because it does not change on resubmission, but do not append a sequence number for the submission round.
-
-| Layer | Example file name |
-|----|--------------|
-| OS | `myserver-os_1.0.0_bom.json` |
-| Application | `myserver-app_1.0.0_bom.json` |
-
-The layer is distinguished by a suffix on the `--project` value (`-os`, `-app`). BomLens always produces `{project name}_{version}_bom.json`, so give each layer a different `--project` (e.g. `myserver-os`, `myserver-app`) when generating both with BomLens. Running it twice with the same name produces the same file name, so the later run overwrites the earlier one's output. When you generate a layer directly with cdxgen or Syft, match its output file name to the same convention (e.g. `-o myserver-app_1.0.0_bom.json`).
+With BomLens, the layer is distinguished by a suffix on the `--project` value. BomLens always produces `{project name}_{version}_bom.json`, so give each layer a different `--project` (e.g. `myserver-os`, `myserver-app`) when generating both with BomLens. Running it twice with the same name produces the same file name, so the later run overwrites the earlier one's output. When you generate a layer directly with cdxgen or Syft, match its output file name to the same convention (e.g. `-o myserver-app_1.0.0_bom.json`).
 
 Record the same value as the leading part of the file name (`{name}_{version}`) for the top-level component name (`metadata.component.name` in CycloneDX, `name` in SPDX JSON, `DocumentName` in SPDX Tag-Value). BomLens fills this in automatically from `--project`/`--version`, so you do not need to edit it by hand. That value is the identifier that must be unique across all submissions. See the metadata section of [Submission Requirements](../requirements/#matching-the-file-name) for details.
 

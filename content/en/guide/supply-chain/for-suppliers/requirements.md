@@ -53,7 +53,7 @@ When you submit multiple layers (OS, application, and so on), each layer's top-l
 
 Keep this name the same on a resubmission. It is the identity of the scan, so a changed name leaves the previous submission in place and vulnerabilities you have already fixed keep being counted.
 
-Generating with BomLens fills this field in automatically from `--project` and `--version`, so you do not need to edit it by hand. For the per-layer file naming rule, see the "Submit each layer" section of [How to Generate an SBOM](../creation-guide/#submit-each-layer).
+Generating with BomLens fills this field in automatically from `--project` and `--version`, so you do not need to edit it by hand. For the file naming rule, see the file naming rule section of [Submission Process](../submission/#file-naming-rule).
 
 #### Generation Tool Specification Format
 
@@ -126,7 +126,7 @@ An invented name (for example `pkg:applications/java@11.0.25`) passes format val
 
 The namespace is the slot between the type and the package name. The specification makes it required for these types:
 
-`alpm` `apk` `bitbucket` `composer` `deb` `git` `github` `golang` `huggingface` `maven` `qpkg` `rpm` `swift` `vscode-extension`
+`alpm` `apk` `bitbucket` `composer` `deb` `git` `github` `golang` `huggingface` `maven` `qpkg` `rpm` `swift` `virtual` `vscode-extension`
 
 When that slot is empty the identifier looks well formed but names no specific package, so matching fails and the SBOM is rejected. The two patterns seen most often in actual intake are these:
 
@@ -172,7 +172,7 @@ A component needs a PURL even when its source was copied into your project witho
 
 Write the PURL based on the original repository the source was taken from. For source taken from GitHub, use `pkg:github/<owner>/<repo>@<version>`. Use the tag of the original you took as the version. For an older version that has no tag, use the version number written in that source.
 
-*   **Example**: Minizip taken from version 1.1 of the repository owned by `nmoinvaz` is `pkg:github/nmoinvaz/minizip@1.1`.
+*   **Example**: cJSON taken from the `v1.7.18` tag of the repository owned by `DaveGamble` is `pkg:github/DaveGamble/cJSON@v1.7.18`.
 *   **If you modified it**: Put the version of the original you took in the PURL, and record the modification in the component's `description` and `pedigree`. PURL matching works on the repository and the version, so a modification does not change how it behaves.
 *   **Spelling**: If the owner or repository name differs by even one character, it will not match. Check it against the original repository address.
 *   **Source whose origin is unknown or that the analysis system does not know**: A PURL may still not match. In that case, also write the original address, version, and license in the component's description.

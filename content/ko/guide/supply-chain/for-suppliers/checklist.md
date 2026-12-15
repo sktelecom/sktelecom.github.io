@@ -66,7 +66,7 @@ jq '[.packages[] | select(any(.externalRefs[]?; .referenceType == "purl"))] | le
 # CycloneDX: 네임스페이스가 필수인 타입인데 그 자리가 빈 개수 (0이어야 한다)
 #   rpm/deb/apk의 배포판 누락과 maven의 groupId 누락이 함께 잡힌다
 jq '[.components[] | (.purl // "")
-     | select(test("^pkg:(alpm|apk|bitbucket|composer|deb|git|github|golang|huggingface|maven|qpkg|rpm|swift|vscode-extension)/[^/@?#]+([@?#]|$)"))
+     | select(test("^pkg:(alpm|apk|bitbucket|composer|deb|git|github|golang|huggingface|maven|qpkg|rpm|swift|virtual|vscode-extension)/[^/@?#]+([@?#]|$)"))
     ] | length' sbom.json
 
 # CycloneDX: 규격에 없는 타입을 쓴 경우 그 타입 이름을 출력한다 (아무것도 나오지 않아야 한다)

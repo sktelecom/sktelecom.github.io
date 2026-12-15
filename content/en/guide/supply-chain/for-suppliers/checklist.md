@@ -66,7 +66,7 @@ jq '[.packages[] | select(any(.externalRefs[]?; .referenceType == "purl"))] | le
 # CycloneDX: count of identifiers whose type requires a namespace but has none (should be 0)
 #   catches both a missing rpm/deb/apk distribution and a missing Maven groupId
 jq '[.components[] | (.purl // "")
-     | select(test("^pkg:(alpm|apk|bitbucket|composer|deb|git|github|golang|huggingface|maven|qpkg|rpm|swift|vscode-extension)/[^/@?#]+([@?#]|$)"))
+     | select(test("^pkg:(alpm|apk|bitbucket|composer|deb|git|github|golang|huggingface|maven|qpkg|rpm|swift|virtual|vscode-extension)/[^/@?#]+([@?#]|$)"))
     ] | length' sbom.json
 
 # CycloneDX: print any type not defined by the spec (nothing should be printed)
