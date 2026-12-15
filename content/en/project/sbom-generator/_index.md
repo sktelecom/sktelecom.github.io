@@ -19,7 +19,7 @@ BomLens is a supply chain security tool that analyzes the components of your sof
 * Developer: SK Telecom
 * License: Apache License 2.0
 * GitHub: [https://github.com/sktelecom/bomlens](https://github.com/sktelecom/bomlens)
-* Container image: `ghcr.io/sktelecom/sbom-generator`
+* Container image: `ghcr.io/sktelecom/bomlens`
 
 ## Key Features
 
@@ -56,7 +56,7 @@ A Docker engine (20.10 or later) is required. On Windows, the free [Rancher Desk
 ```bash
 git clone https://github.com/sktelecom/bomlens.git
 cd bomlens
-docker pull ghcr.io/sktelecom/sbom-generator:latest
+docker pull ghcr.io/sktelecom/bomlens:latest
 ```
 
 ### Web UI

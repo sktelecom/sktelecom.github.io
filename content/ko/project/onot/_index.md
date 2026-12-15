@@ -37,9 +37,9 @@ onot는 SBOM(소프트웨어 구성 명세) 문서를 읽어 오픈소스 고지
 
 ### 완전 오프라인 동작과 여러 사용 형태
 
-* 라이선스 본문을 내장해 폐쇄망에서도 동작 (SBOM이 기기를 벗어나지 않음)
+* 라이선스 본문을 내장해 폐쇄망에서도 동작 (SBOM이 기기를 벗어나지 않음, SPDX License List 3.29.0 기준)
 * 명령줄 도구(CLI) 제공
-* 데스크톱 앱 제공 (Windows, macOS)
+* 데스크톱 앱 제공 (Windows, Apple silicon Mac)
 * 로컬 API 사이드카 제공
 
 ### 컴플라이언스 지원
@@ -65,7 +65,7 @@ pip install -e .
 
 ### 데스크톱 앱
 
-별도 설정 없이 사용할 수 있습니다. [Releases](https://github.com/sktelecom/onot/releases)에서 Windows 또는 macOS 설치 프로그램을 내려받아 실행하고, SBOM 파일을 끌어다 놓으면 고지문을 미리 보고 내려받을 수 있습니다.
+별도 설정 없이 사용할 수 있습니다. [Releases](https://github.com/sktelecom/onot/releases)에서 Windows 또는 macOS 설치 프로그램을 내려받아 실행하고, SBOM 파일을 끌어다 놓으면 고지문을 미리 보고 내려받을 수 있습니다. macOS용 설치 프로그램은 Apple silicon Mac만 지원하며, Intel Mac에서는 CLI를 사용합니다. 릴리스마다 onot 자체의 SBOM(CycloneDX)도 함께 제공합니다.
 
 ### 기본 사용법
 

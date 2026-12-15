@@ -36,9 +36,9 @@ onot is a compliance tool that automatically generates open source license notic
 
 ### Fully Offline Operation and Multiple Form Factors
 
-* Bundled license texts run in air-gapped environments (SBOM never leaves the machine)
+* Bundled license texts run in air-gapped environments (SBOM never leaves the machine; based on SPDX License List 3.29.0)
 * Command-line interface (CLI)
-* Desktop app (Windows, macOS)
+* Desktop app (Windows, Apple silicon Mac)
 * Local API sidecar
 
 ### Compliance Support
@@ -64,7 +64,7 @@ pip install -e .
 
 ### Desktop App
 
-No setup required. Download the Windows or macOS installer from [Releases](https://github.com/sktelecom/onot/releases), open the app, and drop in an SBOM file to preview and download a notice.
+No setup required. Download the Windows or macOS installer from [Releases](https://github.com/sktelecom/onot/releases), open the app, and drop in an SBOM file to preview and download a notice. The macOS installer supports Apple silicon Macs only; on Intel Macs, use the CLI. Each release also ships an SBOM (CycloneDX) for onot itself.
 
 ### Basic Usage
 

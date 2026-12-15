@@ -12,13 +12,16 @@ description: >
 
 ![A.X LLM](A.X_logo.png)
 
-A.X LLM은 SK텔레콤이 독자 개발한 한국어 특화 대규모 언어 모델(Large Language Model)입니다. A.X K2, A.X K1, A.X 4.0, A.X 3.1 시리즈가 오픈소스로 공개되어 있으며, 학술 연구 및 상업적 용도로 자유롭게 사용할 수 있습니다.
+A.X LLM은 SK텔레콤이 독자 개발한 한국어 특화 대규모 언어 모델(Large Language Model)입니다. A.X K2, A.X K1, A.X 4.0, A.X 3.1 시리즈와 A.X Encoder가 공개되어 있습니다. 대부분 Apache-2.0으로 상업적 용도에도 사용할 수 있지만, 일부 모델은 라이선스가 달라 사용 전에 모델 카드의 라이선스를 확인해야 합니다.
 
 
 ## 프로젝트 정보
 
 * 개발: SK텔레콤
-* 라이선스: Apache-2.0
+* 라이선스: 모델마다 다릅니다
+  - Apache-2.0: A.X K2(배포용 체크포인트 포함), A.X K1, A.X 4.0 Light, A.X 4.0-VL-Light, A.X 3.1, A.X 3.1 Light, A.X Encoder, A.X VE
+  - [Qwen License](https://huggingface.co/skt/A.X-4.0/blob/main/LICENSE): A.X 4.0 (72B)
+  - h-research: A.X K2 ALM (모델 카드와 기술 보고서만 공개, 가중치는 공개 예정)
 * GitHub: 
   - [A.X K2](https://github.com/SKT-AI/A.X-K2)
   - [A.X K1](https://github.com/SKT-AI/A.X-K1)
@@ -29,6 +32,7 @@ A.X LLM은 SK텔레콤이 독자 개발한 한국어 특화 대규모 언어 모
   - [A.X K2 Collection](https://huggingface.co/collections/skt/ax-k2)
   - [A.X K2](https://huggingface.co/skt/A.X-K2)
   - [A.X K1](https://huggingface.co/skt/A.X-K1)
+  - [A.X Encoder](https://huggingface.co/skt/A.X-Encoder-base)
   - [SKT-AI Organization](https://huggingface.co/skt)
 
 ## 주요 특징
@@ -63,6 +67,12 @@ A.X LLM은 SK텔레콤이 독자 개발한 한국어 특화 대규모 언어 모
 ### A.X 4.0-VL-Light
 * Vision-Language 모델: 이미지와 텍스트 통합 처리
 * 멀티모달 AI: 시각 정보 이해 및 분석 가능
+
+### A.X Encoder
+* 한국어 문서 이해 모델: 모델 구조와 데이터, 학습까지 SK텔레콤이 독자 개발한 약 1.5억 파라미터 인코더
+* ModernBERT 구조: 최대 16,384 토큰의 긴 문서 처리와 빠른 추론 지원
+* 한국어 자연어 이해 성능: KoBEST 85.5, KLUE 86.1
+* A.X LLM 학습 데이터 정제에서 문서 분류기로 활용
 
 ## 기술적 성과
 
@@ -110,6 +120,7 @@ A.X LLM은 SK텔레콤이 독자 개발한 한국어 특화 대규모 언어 모
 * A.X K2 Technical Report: [GitHub](https://github.com/SKT-AI/A.X-K2/blob/main/A_X_K2_Tech_Report.pdf)
 * A.X K1: [GitHub](https://github.com/SKT-AI/A.X-K1) / [Hugging Face](https://huggingface.co/skt/A.X-K1)
 * A.X K1 Technical Report: [arXiv:2601.09200](https://arxiv.org/abs/2601.09200)
+* A.X Encoder: [Hugging Face](https://huggingface.co/skt/A.X-Encoder-base) / [Collection](https://huggingface.co/collections/skt/ax-encoder-68803738614e75d061933bc6)
 * Hugging Face: [SKT-AI Organization](https://huggingface.co/skt)
 * GitHub: [SKT-AI](https://github.com/SKT-AI)
 * 관련 보도자료: [수학 추론 성능](https://news.sktelecom.com/229153) / [A.X K2 공개](https://news.sktelecom.com/228501) / [선행연구 세미나](https://news.sktelecom.com/226835) / [참여사 확대](https://news.sktelecom.com/227799) / [제조 현장 적용](https://news.sktelecom.com/227025) / [엔비디아 협력](https://news.sktelecom.com/224081)
