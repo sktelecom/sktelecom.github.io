@@ -53,5 +53,4 @@ If the manufacturer replies that it cannot provide an SBOM, contact [opensource@
 
 - [Submission Requirements](../requirements/): required formats and data fields
 - [Validation Checklist](../checklist/): items to verify before submission
-- [Submission Process](../submission/): naming conventions and submission channels
-- [Submission Procedure](../submission/): the SBOM submission unit, including multi-node clusters
+- [Submission Process](../submission/): the SBOM submission unit, including multi-node clusters, and submission channels

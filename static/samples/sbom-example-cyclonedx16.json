@@ -9,7 +9,7 @@
       "components": [
         {
           "type": "application",
-          "vendor": "CycloneDX",
+          "group": "org.cyclonedx",
           "name": "cyclonedx-maven-plugin",
           "version": "2.9.1"
         }

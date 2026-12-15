@@ -33,8 +33,8 @@ graph LR
 
 ## 2. Notable Attack Cases
 
-- The SolarWinds incident (2020): The build system was hacked and a backdoor was planted in officially signed updates, affecting some 18,000 organizations worldwide including U.S. government agencies. It demonstrated that even software from a trusted vendor may not be safe.
-- The Log4j vulnerability (2021): A remote code execution vulnerability in a widely used logging library exposed hundreds of millions of servers worldwide. It drove home the need for a way to know which open source components your systems use — that is, an SBOM.
+- The SolarWinds incident (2020): The build system was hacked and a backdoor was planted in officially signed updates, about 18,000 customers downloaded the malicious update, and nine U.S. federal agencies and about 100 private companies among them were actually breached. It demonstrated that even software from a trusted vendor may not be safe.
+- The Log4j vulnerability (2021): A remote code execution vulnerability in a widely used logging library exposed hundreds of millions of servers worldwide. It drove home the need for a way to know which open source components your systems use, that is, an SBOM.
 
 ## 3. Why Supply Chain Security?
 

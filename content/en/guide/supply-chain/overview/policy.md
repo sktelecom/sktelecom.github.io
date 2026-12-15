@@ -36,7 +36,7 @@ Suppliers must comply with the following three principles.
 - The accepted formats and required data fields are defined in the [Submission Requirements](/en/guide/supply-chain/for-suppliers/requirements/).
 
 ### Principle 2: Vulnerability Inspection and Remediation
-- Before delivery, the supplier must independently check for the latest security vulnerabilities (CVEs).
+- Before delivery, the supplier must independently check for the latest security vulnerabilities (CVEs, Common Vulnerabilities and Exposures).
 - If Critical/High severity vulnerabilities are found, the supplier must patch them or apply mitigation measures before delivery.
 - If patching is not possible, the supplier must prove, through a "vulnerability justification statement," that the vulnerability has no actual impact on the service.
 

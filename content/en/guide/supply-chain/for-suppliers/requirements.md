@@ -49,7 +49,7 @@ Information about the document itself and the generation tool.
 
 #### Matching the File Name
 
-When you submit multiple layers (OS, application, and so on), each layer's top-level component name and version must match the leading part of that SBOM's file name (`{name}_{version}`). For example, if the file name is `myserver-os_1.0.0_bom.json`, `metadata.component.name` (CycloneDX) or `DocumentName` (SPDX) must be `myserver-os` and the version must be `1.0.0`.
+When you submit multiple layers (OS, application, and so on), each layer's top-level component name and version must match the leading part of that SBOM's file name (`{name}_{version}`). For example, if the file name is `myserver-os_1.0.0_bom.json`, `metadata.component.name` (CycloneDX) or the SPDX document name (`name` in JSON, `DocumentName` in Tag-Value) must be `myserver-os` and the version must be `1.0.0`.
 
 Keep this name the same on a resubmission. It is the identity of the scan, so a changed name leaves the previous submission in place and vulnerabilities you have already fixed keep being counted.
 
@@ -60,7 +60,7 @@ Generating with BomLens fills this field in automatically from `--project` and `
 Generation tool information must be recorded in the following fields depending on the format.
 
 *   **SPDX**: Record the tool name and version in the `creationInfo.creators` field with the `Tool:` prefix
-*   **CycloneDX**: Record `vendor`, `name`, and `version` in the `metadata.tools` array
+*   **CycloneDX**: For 1.5 and later, record the tool's `name` and `version` in `metadata.tools.components`. The `metadata.tools` array form (`vendor`, `name`, `version`) used up to 1.4 is also accepted.
 
 ```json
 // SPDX creationInfo example
@@ -73,7 +73,7 @@ Generation tool information must be recorded in the following fields depending o
 ### 2.2 Components
 Information about the individual libraries and packages that make up the software. Components the supplier builds itself can be listed here too (see [5. First-Party Components](#5-first-party-components)).
 *   Name: Component name (e.g., `commons-lang3`)
-*   Version: Component version (e.g., `3.12.0`) — required. Record the exact version in SPDX's `versionInfo` field or CycloneDX's `version` field; without a version, vulnerability mapping is impossible.
+*   Version: Component version (e.g., `3.12.0`), required. Record the exact version in SPDX's `versionInfo` field or CycloneDX's `version` field; without a version, vulnerability mapping is impossible.
 *   PURL (Package URL): [Required] Package identifier
 
 ### 2.3 Dependency Scope
@@ -102,7 +102,7 @@ For transitive dependencies to be included accurately, the SBOM must be generate
 - Node.js: Generate after running `npm install` or `yarn install`
 - Go: Generate after running `go mod download`
 
-> For how to include transitive dependencies with each tool, refer to the [Using Open Source Tools](../creation-guide/) guide.
+> For how to include transitive dependencies with each tool, refer to [How to Generate an SBOM](../creation-guide/).
 
 ## 3. Package URL (PURL) Compliance
 
@@ -311,7 +311,7 @@ The scan refuses a declaration file that breaks its rules (for example, a compon
 
 - [Supplier Guide Home](../)
 - [BomLens](../skt-scanner/): SK Telecom's SBOM generation tool
-- [Using Open Source Tools](../creation-guide/): Guidance on open source tools such as cdxgen and Syft
+- [How to Generate an SBOM](../creation-guide/): Guidance on open source tools such as cdxgen and Syft
 - [Validation Checklist](../checklist/): Items to verify before submission, plus the validation tools (BomLens automated validation, CycloneDX Validator)
 - [Submission Process](../submission/): Submission method and email template
 </content>
