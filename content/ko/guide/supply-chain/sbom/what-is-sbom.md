@@ -12,25 +12,36 @@ description: >
 SBOM (Software Bill of Materials)은 소프트웨어를 구성하는 모든 컴포넌트, 라이브러리, 모듈 등의 목록과 그들 간의 의존성 관계를 기술한 정형화된 명세서입니다. 제조업에서 제품의 부품 목록을 관리하는 BOM(Bill of Materials) 개념을 소프트웨어 공학에 적용한 것입니다.
 
 ```mermaid
-graph TD
-    A[소프트웨어 제품] --> B[직접 의존성]
-    B --> C[라이브러리 A v1.2.3]
-    B --> D[라이브러리 B v2.0.1]
-    B --> E[라이브러리 C v3.1.0]
-    C --> F[전이적 의존성]
-    F --> G[라이브러리 D v1.0.0]
-    F --> H[라이브러리 E v2.5.0]
-    D --> F
+graph LR
+    P[소프트웨어 제품]
+
+    subgraph D1["직접 의존성"]
+      A[라이브러리 A v1.2.3]
+      B[라이브러리 B v2.0.1]
+      C[라이브러리 C v3.1.0]
+    end
+
+    subgraph D2["전이적 의존성"]
+      D[라이브러리 D v1.0.0]
+      E[라이브러리 E v2.5.0]
+    end
+
+    P --> A
+    P --> B
+    P --> C
+    A --> D
+    B --> D
+    B --> E
 
     classDef root fill:#F2F2F2,stroke:#171717,color:#171717,stroke-width:1.5px
     classDef direct fill:#D9F0E4,stroke:#00A651,color:#0A5A32,stroke-width:1.5px
     classDef trans fill:#EEDCF3,stroke:#68127A,color:#4A0D57,stroke-width:1.5px
-    classDef lib fill:#ffffff,stroke:#c8c8c8,color:#171717,stroke-width:1px
 
-    class A root
-    class B direct
-    class F trans
-    class C,D,E,G,H lib
+    class P root
+    class A,B,C direct
+    class D,E trans
+    style D1 fill:#F1FAF5,stroke:#00A651,stroke-width:1px,color:#0A5A32
+    style D2 fill:#FAF4FB,stroke:#68127A,stroke-width:1px,color:#4A0D57
 ```
 
 ## SBOM의 주요 구성 요소

@@ -38,9 +38,9 @@ SK텔레콤은 소프트웨어 공급망의 투명성과 보안성을 강화하�
 ```mermaid
 flowchart TD
     A[계약 검토] --> B["소프트웨어 개발/빌드"]
-    B --> C{SBOM 생성}
-    C -->|SKT 제공 도구 활용| D[BomLens 활용]
+    B --> C{생성 방법 선택}
     C -->|자체 도구 활용| E["오픈소스 도구 활용<br>(cdxgen, Syft 등)"]
+    C -->|SKT 제공 도구 활용| D[BomLens 활용]
     C -->|상용 완제품 공급| K[제조사 SBOM 수령]
     D --> F["데이터 검증 (PURL 확인)"]
     E --> F

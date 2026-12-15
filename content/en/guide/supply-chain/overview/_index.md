@@ -19,8 +19,8 @@ Whereas traditional attacks directly target end users, supply chain attacks cont
 
 ```mermaid
 graph LR
-    A[Attacker] -->|Infiltrate| B[Supplier Build Server]
-    B -->|Inject Malware| C[Compromised Software Update]
+    A[Attacker] -->|Infiltrate| B["Supplier<br>Build Server"]
+    B -->|Inject Malware| C["Compromised<br>Software Update"]
     C -->|Distribute| D[Customer A]
     C -->|Distribute| E[Customer B]
     C -->|Distribute| F[Customer C]
