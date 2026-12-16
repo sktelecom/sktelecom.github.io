@@ -12,6 +12,7 @@ description: >
 
 | Version | OSS Notice | Source Code |
 |---|:---:|:---:|
+| 5.0.0 | [notice](https://opensource.sktelecom.com/compliance_artifacts/a./android/5.0.0/A._Android_5.0.0_OSS_Notice.html)  | [zip](https://opensource.sktelecom.com/compliance_artifacts/a./android/4.4.7/sources.zip) |
 | 4.4.7 | [notice](https://opensource.sktelecom.com/compliance_artifacts/a./android/4.4.7/A._Android_4.4.7_OSS_Notice.html)  | [zip](https://opensource.sktelecom.com/compliance_artifacts/a./android/4.4.7/sources.zip) |
 | 4.4.4 | [notice](https://opensource.sktelecom.com/compliance_artifacts/a./android/4.4.4/A._Android_4.4.4_OSS_Notice.html)  | [zip](https://opensource.sktelecom.com/compliance_artifacts/a./android/4.4.4/sources.zip) |
 | 4.3.3 | [notice](https://opensource.sktelecom.com/compliance_artifacts/a./android/4.3.3/A._Android_4.3.3_OSS_Notice.html)  | [zip](https://opensource.sktelecom.com/compliance_artifacts/a./android/4.3.3/sources.zip) |
@@ -40,6 +41,7 @@ description: >
 
 | Version | OSS Notice | Source Code |
 |---|:---:|:---:|
+| 5.0.0 | [notice](https://opensource.sktelecom.com/compliance_artifacts/a./ios/5.0.0/A._iOS_5.0.0_OSS_Notice.html)  | [zip](https://opensource.sktelecom.com/compliance_artifacts/a./ios/4.4.0/openSource_license.zip) |
 | 4.4.7 | [notice](https://opensource.sktelecom.com/compliance_artifacts/a./ios/4.4.7/A._iOS_4.4.7_OSS_Notice.html)  | [zip](https://opensource.sktelecom.com/compliance_artifacts/a./ios/4.4.0/openSource_license.zip) |
 | 4.4.4 | [notice](https://opensource.sktelecom.com/compliance_artifacts/a./ios/4.4.4/A._iOS_4.4.4_OSS_Notice.html)  | [zip](https://opensource.sktelecom.com/compliance_artifacts/a./ios/4.4.0/openSource_license.zip) |
 | 4.4.0 | [notice](https://opensource.sktelecom.com/compliance_artifacts/a./ios/4.4.0/A._iOS_4.4.0_OSS_Notice.html)  | [zip](https://opensource.sktelecom.com/compliance_artifacts/a./ios/4.4.0/openSource_license.zip) |
