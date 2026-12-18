@@ -84,8 +84,10 @@ jq -r --slurpfile ok purl-types-index.json '
 
 [BomLens](../skt-scanner/)의 SBOM 분석 기능은 위 체크리스트의 2~4번을 포함해 [제출 요구사항](../requirements/)을 자동으로 점검합니다. v1.8.0 이상이 필요합니다.
 
+`bomlens.sh`는 `scan-sbom.sh`의 새 이름입니다. 압축본에 `bomlens.sh`가 없으면 같은 옵션으로 `scan-sbom.sh`를 실행하세요.
+
 ```bash
-./scripts/scan-sbom.sh --project my-app --version 1.0.0 \
+./scripts/bomlens.sh --project my-app --version 1.0.0 \
   --analyze "./sbom.json" \
   --lang ko \
   --generate-only

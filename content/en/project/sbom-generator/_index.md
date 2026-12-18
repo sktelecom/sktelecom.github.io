@@ -61,11 +61,13 @@ docker pull ghcr.io/sktelecom/bomlens:latest
 
 ### Web UI
 
+The former names `scan-sbom.sh` and `sbom-ui.bat` still work.
+
 ```bash
 # Run from the folder where results should be saved; it opens http://localhost:8080
-/path/to/bomlens/scripts/scan-sbom.sh --ui
+/path/to/bomlens/scripts/bomlens.sh --ui
 
-# On Windows, double-click scripts\sbom-ui.bat
+# On Windows, double-click scripts\bomlens-ui.bat
 ```
 
 In the browser, enter the project name and version, pick a scan target (current folder, GitHub URL, ZIP, SBOM, firmware upload, or Docker image), run the scan, and then view or download the results.
@@ -74,13 +76,13 @@ In the browser, enter the project name and version, pick a scan target (current 
 
 ```bash
 # Generate all deliverables for the current project
-./scripts/scan-sbom.sh --project MyApp --version 1.0.0 --all --generate-only
+./scripts/bomlens.sh --project MyApp --version 1.0.0 --all --generate-only
 
 # Other inputs (GitHub URL, source archive, Docker image, firmware)
-./scripts/scan-sbom.sh --git https://github.com/org/repo --project MyApp --version 1.0.0 --all --generate-only
-./scripts/scan-sbom.sh --target ./src.zip --project MyApp --version 1.0.0 --all --generate-only
-./scripts/scan-sbom.sh --target nginx:latest --project MyApp --version 1.0.0 --all --generate-only
-./scripts/scan-sbom.sh --target dev.bin --firmware --project MyApp --version 1.0.0 --all --generate-only
+./scripts/bomlens.sh --git https://github.com/org/repo --project MyApp --version 1.0.0 --all --generate-only
+./scripts/bomlens.sh --target ./src.zip --project MyApp --version 1.0.0 --all --generate-only
+./scripts/bomlens.sh --target nginx:latest --project MyApp --version 1.0.0 --all --generate-only
+./scripts/bomlens.sh --target dev.bin --firmware --project MyApp --version 1.0.0 --all --generate-only
 ```
 
 ## License

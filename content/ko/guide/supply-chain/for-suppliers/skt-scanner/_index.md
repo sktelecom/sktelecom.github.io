@@ -30,14 +30,16 @@ BomLens는 공급사가 Docker 환경에서 SK텔레콤 정책에 맞는 산출�
 
 적합성 리포트는 BomLens가 제출된 SBOM에 적용하는 것과 같은 검사의 결과이므로, 제출 전 점검에 그대로 쓸 수 있습니다. 생성 명령에 `--conformance-profile skt-submission`을 붙이면 SK텔레콤 심사 기준(PURL 포함률 100%, `pkg:generic` 없음)으로 확인됩니다.
 
+`bomlens.sh`는 `scan-sbom.sh`의 새 이름입니다. 압축본에 `bomlens.sh`가 없으면 같은 옵션으로 `scan-sbom.sh`를 실행하세요 ([CLI 레퍼런스](https://sktelecom.github.io/bomlens/ko/reference/cli/)).
+
 ```bash
-./scripts/scan-sbom.sh --project myserver --version 1.0.0 --conformance-profile skt-submission --generate-only
+./scripts/bomlens.sh --project myserver --version 1.0.0 --conformance-profile skt-submission --generate-only
 ```
 
 웹 UI의 통과/실패 판정 화면은 이미 만들어진 SBOM을 `--analyze`로 넣었을 때 나타납니다. 이때는 `-o`로 다른 결과 폴더를 지정하세요. 같은 결과 폴더와 같은 `--project`, `--version`으로 실행하면 입력한 SBOM 파일이 이전 실행의 결과로 간주되어 삭제됩니다. 자체개발 구성요소를 선언한 경우의 주의사항은 [검증 체크리스트](../checklist/#bomlens-자동-검증-권장)를 참고하세요.
 
 ```bash
-./scripts/scan-sbom.sh --analyze myserver_1.0.0/myserver_1.0.0_bom.json --project myserver --version 1.0.0 -o check --generate-only
+./scripts/bomlens.sh --analyze myserver_1.0.0/myserver_1.0.0_bom.json --project myserver --version 1.0.0 -o check --generate-only
 ```
 
 ## 시작하기

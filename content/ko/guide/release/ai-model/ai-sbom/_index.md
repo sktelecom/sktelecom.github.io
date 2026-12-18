@@ -88,8 +88,10 @@ SK텔레콤이 공개한 오픈소스인 [BomLens](https://github.com/sktelecom/
 - Docker 엔진이 필요하고, AI 모델 스캔용 이미지(약 3.5GB)를 처음 한 번 내려받습니다.
 - 아래 명령은 BomLens를 설치한 상태에서 실행하는 예시입니다.
 
+`bomlens.sh`는 `scan-sbom.sh`의 새 이름입니다. 압축본에 `bomlens.sh`가 없으면 같은 옵션으로 `scan-sbom.sh`를 실행하세요.
+
 ```bash
-./scripts/scan-sbom.sh --project my-llm --version 1.0.0 \
+./scripts/bomlens.sh --project my-llm --version 1.0.0 \
   --model "my-org/my-llm" --generate-only
 ```
 

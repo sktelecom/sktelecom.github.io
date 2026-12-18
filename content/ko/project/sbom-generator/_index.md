@@ -61,11 +61,13 @@ docker pull ghcr.io/sktelecom/bomlens:latest
 
 ### 웹 UI
 
+옛 이름 `scan-sbom.sh`와 `sbom-ui.bat`도 계속 동작합니다.
+
 ```bash
 # 결과가 저장될 폴더에서 실행하면 http://localhost:8080 이 열립니다
-/path/to/bomlens/scripts/scan-sbom.sh --ui
+/path/to/bomlens/scripts/bomlens.sh --ui
 
-# Windows에서는 scripts\sbom-ui.bat 더블 클릭
+# Windows에서는 scripts\bomlens-ui.bat 더블 클릭
 ```
 
 브라우저에서 프로젝트 이름과 버전을 입력하고, 검사 대상(현재 폴더, GitHub 주소, ZIP, SBOM, 펌웨어 업로드, Docker 이미지)을 고른 뒤 검사를 실행하면 결과를 확인하고 내려받을 수 있습니다.
@@ -74,13 +76,13 @@ docker pull ghcr.io/sktelecom/bomlens:latest
 
 ```bash
 # 현재 프로젝트의 모든 산출물 생성
-./scripts/scan-sbom.sh --project MyApp --version 1.0.0 --all --generate-only
+./scripts/bomlens.sh --project MyApp --version 1.0.0 --all --generate-only
 
 # 다른 입력 예시 (GitHub 주소, 소스 압축 파일, Docker 이미지, 펌웨어)
-./scripts/scan-sbom.sh --git https://github.com/org/repo --project MyApp --version 1.0.0 --all --generate-only
-./scripts/scan-sbom.sh --target ./src.zip --project MyApp --version 1.0.0 --all --generate-only
-./scripts/scan-sbom.sh --target nginx:latest --project MyApp --version 1.0.0 --all --generate-only
-./scripts/scan-sbom.sh --target dev.bin --firmware --project MyApp --version 1.0.0 --all --generate-only
+./scripts/bomlens.sh --git https://github.com/org/repo --project MyApp --version 1.0.0 --all --generate-only
+./scripts/bomlens.sh --target ./src.zip --project MyApp --version 1.0.0 --all --generate-only
+./scripts/bomlens.sh --target nginx:latest --project MyApp --version 1.0.0 --all --generate-only
+./scripts/bomlens.sh --target dev.bin --firmware --project MyApp --version 1.0.0 --all --generate-only
 ```
 
 ## 라이선스
