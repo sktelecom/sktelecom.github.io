@@ -301,6 +301,8 @@ BSI TR-03183-2 기준 검사가 필요하면 다음 옵션을 더합니다. `--s
 
 선언 파일 규칙에 맞지 않는 파일(예: `bomlens:origin`이 없거나, 가리킨 빌드 산출물이 없는 경우)은 스캔이 거부하고 CI 작업이 실패합니다. `--components` 옵션과 `bsi-tr-03183-2` 검사 기준은 BomLens v1.14.0부터 쓸 수 있습니다. 파일 형식과 거부 규칙, 플랫폼별 예시(Android, Zephyr, 베어메탈 펌웨어, Yocto), GitHub Actions 예시는 BomLens의 [자체 구성요소 선언](https://sktelecom.github.io/bomlens/ko/guides/declared-components/) 가이드를 참고하세요.
 
+리눅스 배포판 위에 자체 프로그램을 올린 장비는 납품하는 펌웨어 이미지, 루트 파일시스템, 컨테이너 이미지를 스캔할 때 같은 선언 파일을 `--components`로 지정합니다. 이때 `bomlens:artifact`에는 납품 파일시스템 안의 경로를 적고, 해시는 장비에 실제로 들어가는 파일에서 읽습니다. 자세한 내용은 BomLens의 [리눅스 장비 SBOM 가이드](https://sktelecom.github.io/bomlens/ko/guides/linux-device/)를 참고하세요.
+
 ## 참고 자료
 
 - [CycloneDX Specification](https://cyclonedx.org/specification/overview/)

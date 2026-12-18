@@ -201,7 +201,18 @@ If you build with Yocto, point the scan at the finished build directory instead.
 
 If the firmware is encrypted or in a format BomLens cannot unpack, contact your SK Telecom representative.
 
-If a separate application runs on top of an embedded Linux, scan its source the same way as the "application layer" above. If the firmware image already bundles the application, the OS-layer scan alone may be enough.
+#### A device with your own programs on a Linux distribution
+
+For a device that runs a Linux distribution such as Debian, Ubuntu, RHEL or a Yocto build with your own daemons on top (for example `/usr/sbin/telcod`), an OS-layer scan alone is not enough, even when the firmware image holds every program. The distribution's packages are identified from the package database, but your programs belong to no package and do not appear in the SBOM. The same goes for open source compiled into them, such as a copy of zlib kept in the source tree.
+
+Write your programs and the open source inside them in a declaration file, and pass it with `--components` when you scan the firmware image, the root filesystem (a folder or a tar file) or the container image you deliver. Give each program's path inside the delivered filesystem in `bomlens:artifact` (for example `usr/sbin/telcod`). This one scan puts the distribution's packages, the kernel, your programs, the open source inside them and the libraries they load into one SBOM.
+
+```bash
+./scan-sbom.sh --project mydevice --version 1.0.0 --target /path/to/firmware.bin --firmware \
+  --components sbom-declared.cdx.json --conformance-profile skt-submission --generate-only
+```
+
+The scan lists the executables and libraries that belong to no package and are not declared in `mydevice_1.0.0_components.template.cdx.json`. Fill it in and scan again so no program is left out. For the declaration format, how to copy the filesystem off a running device and what to check, see the BomLens [Linux device SBOM guide](https://sktelecom.github.io/bomlens/guides/linux-device/).
 
 #### When some components have no version
 
