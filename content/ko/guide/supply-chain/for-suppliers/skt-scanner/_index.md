@@ -57,6 +57,7 @@ BomLens는 Docker 위에서 동작하므로 Docker 엔진 20.10 이상이 필요
 | 입력 형태별 시나리오 | [입력 시나리오](https://sktelecom.github.io/bomlens/ko/guides/by-input/) |
 | 고지문·보안 보고서 | [리포트 가이드](https://sktelecom.github.io/bomlens/ko/guides/reports/) |
 | 서버(OS + 애플리케이션) 납품 | [서버 납품 가이드](https://sktelecom.github.io/bomlens/ko/guides/server-delivery/) |
+| 리눅스 장비(배포판 + 자체 프로그램) 납품 | [리눅스 장비 SBOM 가이드](https://sktelecom.github.io/bomlens/ko/guides/linux-device/) |
 
 ## 다음 단계
 
