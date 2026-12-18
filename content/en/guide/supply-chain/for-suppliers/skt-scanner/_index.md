@@ -55,6 +55,7 @@ The authoritative source for using the tool is the repository documentation.
 | Scenarios by input form | [Input scenarios](https://sktelecom.github.io/bomlens/guides/by-input/) |
 | Notice & security reports | [Reports guide](https://sktelecom.github.io/bomlens/guides/reports/) |
 | Server (OS + application) delivery | [Server delivery guide](https://sktelecom.github.io/bomlens/guides/server-delivery/) |
+| Linux device (distribution + your own programs) delivery | [Linux device SBOM guide](https://sktelecom.github.io/bomlens/guides/linux-device/) |
 
 ## Next Steps
 
