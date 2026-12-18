@@ -279,10 +279,12 @@ BomLens를 쓰면 스캔이 찾지 못하는 구성요소를 저장소의 `sbom-
 
 빌드를 먼저 실행해 선언 파일이 가리키는 산출물을 만든 뒤 스캔합니다. BomLens는 선언한 구성요소를 SBOM에 넣고, 빌드 산출물에서 SHA-512와 SHA-256 해시, 파일 이름, 실행 파일인지와 압축 파일인지를 읽어 채웁니다. 스캔 대상 루트에 `sbom-declared.cdx.json`이 있으면 옵션 없이 읽고, 다른 위치의 파일은 `--components`로 지정합니다(여러 파일이면 옵션을 반복).
 
+`bomlens.sh`는 `scan-sbom.sh`의 새 이름입니다. 압축본에 `bomlens.sh`가 없으면 같은 옵션으로 `scan-sbom.sh`를 실행하세요.
+
 ```bash
 make   # 선언 파일이 가리키는 빌드 산출물(예: out/bin/media-daemon)을 만든다
 
-/path/to/scripts/scan-sbom.sh --project "MediaBox" --version "2.1.0" \
+/path/to/scripts/bomlens.sh --project "MediaBox" --version "2.1.0" \
   --components sbom-declared.cdx.json \
   --generate-only
 ```
@@ -290,7 +292,7 @@ make   # 선언 파일이 가리키는 빌드 산출물(예: out/bin/media-daemo
 BSI TR-03183-2 기준 검사가 필요하면 다음 옵션을 더합니다. `--supplier`는 제품의 공급자를, `--sbom-author`는 SBOM 작성자를, `--license`는 제품의 배포 라이선스를 기록합니다. 기준을 충족하지 못하면 `--fail-on-conformance`가 CI 작업을 실패로 끝냅니다.
 
 ```bash
-/path/to/scripts/scan-sbom.sh --project "MediaBox" --version "2.1.0" \
+/path/to/scripts/bomlens.sh --project "MediaBox" --version "2.1.0" \
   --components sbom-declared.cdx.json \
   --generate-only \
   --conformance-profile bsi-tr-03183-2 --fail-on-conformance \

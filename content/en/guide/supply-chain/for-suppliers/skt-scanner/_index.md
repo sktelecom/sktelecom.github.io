@@ -30,14 +30,16 @@ A run generates the following deliverables in a `{project}_{version}/` subfolder
 
 The conformance report comes from the same checks BomLens applies to a submitted SBOM, so you can use it as is for the pre-submission check. Add `--conformance-profile skt-submission` to the generation command to check against SK Telecom's review criteria (100% PURL coverage, no `pkg:generic`).
 
+`bomlens.sh` is the new name of `scan-sbom.sh`. If your archive has no `bomlens.sh`, run `scan-sbom.sh` with the same options ([CLI reference](https://sktelecom.github.io/bomlens/reference/cli/)).
+
 ```bash
-./scripts/scan-sbom.sh --project myserver --version 1.0.0 --conformance-profile skt-submission --generate-only
+./scripts/bomlens.sh --project myserver --version 1.0.0 --conformance-profile skt-submission --generate-only
 ```
 
 The web UI's pass/fail screen appears when you feed an already-generated SBOM in with `--analyze`. In that case, give it a different output folder with `-o`. If you run it with the same output folder, `--project`, and `--version`, the input SBOM file is treated as an earlier result and deleted. If you declared first-party components, see the note in the [Validation Checklist](../checklist/#bomlens-automated-validation-recommended).
 
 ```bash
-./scripts/scan-sbom.sh --analyze myserver_1.0.0/myserver_1.0.0_bom.json --project myserver --version 1.0.0 -o check --generate-only
+./scripts/bomlens.sh --analyze myserver_1.0.0/myserver_1.0.0_bom.json --project myserver --version 1.0.0 -o check --generate-only
 ```
 
 ## Getting Started

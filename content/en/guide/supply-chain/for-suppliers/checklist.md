@@ -84,8 +84,10 @@ jq -r --slurpfile ok purl-types-index.json '
 
 The SBOM analysis feature of [BomLens](../skt-scanner/) automatically checks the [Submission Requirements](../requirements/), covering items 2 through 4 of the checklist above. Version 1.8.0 or later is required.
 
+`bomlens.sh` is the new name of `scan-sbom.sh`. If your archive has no `bomlens.sh`, run `scan-sbom.sh` with the same options.
+
 ```bash
-./scripts/scan-sbom.sh --project my-app --version 1.0.0 \
+./scripts/bomlens.sh --project my-app --version 1.0.0 \
   --analyze "./sbom.json" \
   --generate-only
 ```
