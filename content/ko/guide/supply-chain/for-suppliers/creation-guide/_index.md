@@ -201,7 +201,18 @@ Yocto로 빌드한다면 펌웨어 파일 대신 빌드가 끝난 빌드 디렉�
 
 펌웨어가 암호화되어 있거나 BomLens가 풀지 못하는 형식이면 SK텔레콤 담당자에게 문의하시기 바랍니다.
 
-임베디드 리눅스 위에서 자체 애플리케이션이 별도로 동작한다면, 그 애플리케이션 소스는 위의 "애플리케이션 층" 스캔을 동일하게 적용합니다. 펌웨어 이미지 안에 애플리케이션까지 모두 포함되어 있다면 OS 층 스캔 하나로 끝날 수도 있습니다.
+#### 리눅스 배포판 위에 자체 프로그램을 올린 장비
+
+Debian, Ubuntu, RHEL, Yocto 같은 리눅스 배포판 위에 공급사가 만든 데몬(예: `/usr/sbin/telcod`)을 올린 장비는, 펌웨어 이미지 안에 프로그램이 모두 들어 있어도 OS 층 스캔만으로는 충분하지 않습니다. 배포판 패키지는 패키지 데이터베이스로 식별되지만, 공급사 프로그램은 어떤 패키지에도 속하지 않아 SBOM에 나타나지 않기 때문입니다. 프로그램 안에 함께 컴파일된 오픈소스(예: 소스 트리에 복사해 둔 zlib)도 마찬가지입니다.
+
+이때는 공급사 프로그램과 그 안의 오픈소스를 선언 파일에 적고, 납품하는 펌웨어 이미지, 루트 파일시스템(폴더나 tar 파일), 컨테이너 이미지를 스캔할 때 `--components`로 함께 지정합니다. 선언 파일의 각 프로그램에는 납품 파일시스템 안의 경로를 `bomlens:artifact`로 적습니다(예: `usr/sbin/telcod`). 이렇게 한 번 스캔하면 배포판 패키지, 커널, 공급사 프로그램, 그 안의 오픈소스, 프로그램이 불러오는 라이브러리와의 의존 관계가 SBOM 하나에 담깁니다. 펌웨어, 루트 파일시스템, 컨테이너 이미지 스캔에서 `--components`는 BomLens 1.16.0부터 쓸 수 있습니다.
+
+```bash
+./bomlens.sh --project mydevice --version 1.0.0 --target /path/to/firmware.bin --firmware \
+  --components sbom-declared.cdx.json --conformance-profile skt-submission --generate-only
+```
+
+스캔은 어떤 패키지에도 속하지 않고 선언에도 없는 실행 파일과 라이브러리를 `mydevice_1.0.0_components.template.cdx.json`에 나열합니다. 이 파일을 채워 다시 스캔하면 빠진 프로그램이 없게 됩니다. 선언 파일 형식, 동작 중인 장비에서 파일시스템을 가져오는 방법, 확인 절차는 BomLens의 [리눅스 장비 SBOM 가이드](https://sktelecom.github.io/bomlens/ko/guides/linux-device/)를 참고하세요.
 
 #### 버전을 읽지 못한 컴포넌트가 있을 때
 
