@@ -279,10 +279,12 @@ A `first-party` component with no version takes the product version (`--version`
 
 Run the build first so the artifacts the declaration file points to exist, then scan. BomLens adds the declared components to the SBOM and fills in, from each build artifact, the SHA-512 and SHA-256 hashes, the file name, and whether the file is an executable and whether it is an archive. A `sbom-declared.cdx.json` at the root of the scan target is read without any option; a file elsewhere is passed with `--components` (repeat the option for several files).
 
+`bomlens.sh` is the new name of `scan-sbom.sh`. If your archive has no `bomlens.sh`, run `scan-sbom.sh` with the same options.
+
 ```bash
 make   # builds the artifacts the declaration file points to (e.g. out/bin/media-daemon)
 
-/path/to/scripts/scan-sbom.sh --project "MediaBox" --version "2.1.0" \
+/path/to/scripts/bomlens.sh --project "MediaBox" --version "2.1.0" \
   --components sbom-declared.cdx.json \
   --generate-only
 ```
@@ -290,7 +292,7 @@ make   # builds the artifacts the declaration file points to (e.g. out/bin/media
 To check against BSI TR-03183-2, add the options below. `--supplier` records the product's supplier, `--sbom-author` the SBOM author, and `--license` the product's distribution license. If the SBOM does not meet the guideline, `--fail-on-conformance` makes the CI job fail.
 
 ```bash
-/path/to/scripts/scan-sbom.sh --project "MediaBox" --version "2.1.0" \
+/path/to/scripts/bomlens.sh --project "MediaBox" --version "2.1.0" \
   --components sbom-declared.cdx.json \
   --generate-only \
   --conformance-profile bsi-tr-03183-2 --fail-on-conformance \

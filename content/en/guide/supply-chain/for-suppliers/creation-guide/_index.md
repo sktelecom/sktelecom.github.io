@@ -29,7 +29,8 @@ BomLens is an SBOM generation tool built by SK Telecom. It scans source code, co
 
 Before submission, verify against SK Telecom's own review criteria (100% PURL coverage and more) with the `--conformance-profile skt-submission` option. See the [Validation Checklist](../checklist/) for details. If a scan errors out or the result looks wrong, check [Common Rejection Reasons](../rejection-reasons/) for a similar case first.
 
-- Usage: [BomLens](../skt-scanner/) (on Windows, use `scripts\scan-sbom.bat` or the desktop app instead of `scan-sbom.sh`; installation is covered on that page too)
+- Usage: [BomLens](../skt-scanner/) (on Windows, use `scripts\bomlens.bat` or the desktop app instead of `bomlens.sh`; installation is covered on that page too)
+- `bomlens.sh` is the new name of `scan-sbom.sh`. If your archive has no `bomlens.sh`, run `scan-sbom.sh` with the same options.
 - GitHub: [https://github.com/sktelecom/bomlens](https://github.com/sktelecom/bomlens)
 
 If BomLens does not cover your case, or you prefer to combine open source tools directly, see below.
@@ -153,13 +154,13 @@ Point `--target` at the rootfs folder itself. If your delivery has the rootfs ne
 cat /path/to/server-rootfs/etc/os-release
 
 # With BomLens (point it at the rootfs directory directly; it also fills in the top-level component name)
-./scan-sbom.sh --project myserver-os --version 1.0.0 --target /path/to/server-rootfs --generate-only
+./bomlens.sh --project myserver-os --version 1.0.0 --target /path/to/server-rootfs --generate-only
 
 # To use an open source tool directly instead: against a rootfs directory
 syft dir:/path/to/server-rootfs -o cyclonedx-json=myserver-os_1.0.0_bom.json
 
 # If the server is packaged as a container image (BomLens takes the image name as the target directly)
-./scan-sbom.sh --project myserver-os --version 1.0.0 --target myserver:7 --generate-only
+./bomlens.sh --project myserver-os --version 1.0.0 --target myserver:7 --generate-only
 syft myserver:7 -o cyclonedx-json=myserver-os_1.0.0_bom.json
 ```
 
@@ -170,7 +171,7 @@ cd /path/to/app-source
 cdxgen -o myserver-app_1.0.0_bom.json
 
 # Or with BomLens
-./scan-sbom.sh --project myserver-app --version 1.0.0 --target /path/to/app-source --generate-only
+./bomlens.sh --project myserver-app --version 1.0.0 --target /path/to/app-source --generate-only
 ```
 
 The OS-layer scan sometimes picks up dependencies installed as files, such as Python or Node.js packages. Generate the application layer anyway. A C/C++ application that vendors its libraries into the source is not identified by the OS-layer scan at all.
@@ -187,16 +188,16 @@ Point the scan at the firmware file you install on the device, or at the OS-area
 
 ```bash
 # Scanning the firmware file
-./scan-sbom.sh --project mydevice-os --version 1.0.0 --target /path/to/firmware.bin --firmware --generate-only
+./bomlens.sh --project mydevice-os --version 1.0.0 --target /path/to/firmware.bin --firmware --generate-only
 
 # Scanning the OS-area folder
-./scan-sbom.sh --project mydevice-os --version 1.0.0 --target /path/to/rootfs --firmware --generate-only
+./bomlens.sh --project mydevice-os --version 1.0.0 --target /path/to/rootfs --firmware --generate-only
 ```
 
 If you build with Yocto, point the scan at the finished build directory instead. BomLens reads the installed packages and their exact versions from the build records, so the result is more accurate.
 
 ```bash
-./scan-sbom.sh --project mydevice-os --version 1.0.0 --target /path/to/yocto-build --generate-only
+./bomlens.sh --project mydevice-os --version 1.0.0 --target /path/to/yocto-build --generate-only
 ```
 
 If the firmware is encrypted or in a format BomLens cannot unpack, contact your SK Telecom representative.
@@ -214,7 +215,7 @@ libradius,,own-code
 ```
 
 ```bash
-./scan-sbom.sh --project mydevice-os --version 1.0.0 --target /path/to/firmware.bin --firmware \
+./bomlens.sh --project mydevice-os --version 1.0.0 --target /path/to/firmware.bin --firmware \
   --component-versions mydevice-os_1.0.0_component-versions.template.csv --generate-only
 ```
 

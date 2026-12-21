@@ -29,7 +29,8 @@ SK텔레콤이 만든 SBOM 생성 도구입니다. 소스코드, 컨테이너 �
 
 제출 전에는 `--conformance-profile skt-submission` 옵션으로 SK텔레콤 심사 기준(PURL 포함률 100% 등)을 미리 확인하시기 바랍니다. 자세한 내용은 [검증 체크리스트](../checklist/)를 참고하세요. 스캔 중 오류가 나거나 결과가 이상하면 [자주 발생하는 반려 사유](../rejection-reasons/)에서 비슷한 사례를 먼저 확인하시기 바랍니다.
 
-- 사용법: [BomLens](../skt-scanner/) (Windows는 `scan-sbom.sh` 대신 `scripts\scan-sbom.bat`나 데스크톱 앱을 씁니다. 설치 방법도 이 페이지에 있습니다)
+- 사용법: [BomLens](../skt-scanner/) (Windows는 `bomlens.sh` 대신 `scripts\bomlens.bat`나 데스크톱 앱을 씁니다. 설치 방법도 이 페이지에 있습니다)
+- `bomlens.sh`는 `scan-sbom.sh`의 새 이름입니다. 압축본에 `bomlens.sh`가 없으면 같은 옵션으로 `scan-sbom.sh`를 실행하세요.
 - GitHub: [https://github.com/sktelecom/bomlens](https://github.com/sktelecom/bomlens)
 
 BomLens로 처리되지 않는 경우이거나 오픈소스 도구를 직접 조합해서 쓰려면 아래를 참고하시기 바랍니다.
@@ -152,13 +153,13 @@ OS 층은 서버의 rootfs(추출한 루트 파일시스템)나 그 컨테이너
 cat /path/to/server-rootfs/etc/os-release
 
 # BomLens로 (rootfs 디렉터리를 그대로 대상으로 지정, 최상위 컴포넌트 이름도 자동 기입)
-./scan-sbom.sh --project myserver-os --version 1.0.0 --target /path/to/server-rootfs --generate-only
+./bomlens.sh --project myserver-os --version 1.0.0 --target /path/to/server-rootfs --generate-only
 
 # 오픈소스 도구를 직접 쓰려면: rootfs 디렉터리를 대상으로
 syft dir:/path/to/server-rootfs -o cyclonedx-json=myserver-os_1.0.0_bom.json
 
 # 서버가 컨테이너 이미지로 패키징돼 있다면(BomLens는 이미지 이름을 그대로 대상으로 지정)
-./scan-sbom.sh --project myserver-os --version 1.0.0 --target myserver:7 --generate-only
+./bomlens.sh --project myserver-os --version 1.0.0 --target myserver:7 --generate-only
 syft myserver:7 -o cyclonedx-json=myserver-os_1.0.0_bom.json
 ```
 
@@ -169,7 +170,7 @@ cd /path/to/app-source
 cdxgen -o myserver-app_1.0.0_bom.json
 
 # 또는 BomLens로
-./scan-sbom.sh --project myserver-app --version 1.0.0 --target /path/to/app-source --generate-only
+./bomlens.sh --project myserver-app --version 1.0.0 --target /path/to/app-source --generate-only
 ```
 
 OS 층 스캔에 파이썬이나 Node.js처럼 파일로 설치된 의존성이 함께 잡히기도 합니다. 그래도 애플리케이션 층은 따로 만드시기 바랍니다. C/C++처럼 소스에 라이브러리를 포함하는 방식은 OS 층 스캔으로 전혀 식별되지 않습니다.
@@ -186,16 +187,16 @@ OS 층 스캔에 파이썬이나 Node.js처럼 파일로 설치된 의존성이 
 
 ```bash
 # 펌웨어 파일을 스캔할 때
-./scan-sbom.sh --project mydevice-os --version 1.0.0 --target /path/to/firmware.bin --firmware --generate-only
+./bomlens.sh --project mydevice-os --version 1.0.0 --target /path/to/firmware.bin --firmware --generate-only
 
 # OS 영역 폴더를 스캔할 때
-./scan-sbom.sh --project mydevice-os --version 1.0.0 --target /path/to/rootfs --firmware --generate-only
+./bomlens.sh --project mydevice-os --version 1.0.0 --target /path/to/rootfs --firmware --generate-only
 ```
 
 Yocto로 빌드한다면 펌웨어 파일 대신 빌드가 끝난 빌드 디렉터리를 지정합니다. 빌드 기록에서 설치된 패키지와 정확한 버전을 읽으므로 더 정확합니다.
 
 ```bash
-./scan-sbom.sh --project mydevice-os --version 1.0.0 --target /path/to/yocto-build --generate-only
+./bomlens.sh --project mydevice-os --version 1.0.0 --target /path/to/yocto-build --generate-only
 ```
 
 펌웨어가 암호화되어 있거나 BomLens가 풀지 못하는 형식이면 SK텔레콤 담당자에게 문의하시기 바랍니다.
@@ -213,7 +214,7 @@ libradius,,own-code
 ```
 
 ```bash
-./scan-sbom.sh --project mydevice-os --version 1.0.0 --target /path/to/firmware.bin --firmware \
+./bomlens.sh --project mydevice-os --version 1.0.0 --target /path/to/firmware.bin --firmware \
   --component-versions mydevice-os_1.0.0_component-versions.template.csv --generate-only
 ```
 

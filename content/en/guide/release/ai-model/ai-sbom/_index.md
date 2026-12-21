@@ -94,8 +94,10 @@ download the weight files themselves.)
 - It needs a Docker engine, and pulls the AI-model scanning image (about 3.5 GB) once.
 - The command below assumes BomLens is already installed.
 
+`bomlens.sh` is the new name of `scan-sbom.sh`. If your archive has no `bomlens.sh`, run `scan-sbom.sh` with the same options.
+
 ```bash
-./scripts/scan-sbom.sh --project my-llm --version 1.0.0 \
+./scripts/bomlens.sh --project my-llm --version 1.0.0 \
   --model "my-org/my-llm" --generate-only
 ```
 
