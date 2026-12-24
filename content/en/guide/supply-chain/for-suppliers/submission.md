@@ -41,7 +41,7 @@ BomLens builds a file name in this form automatically from the `--project` and `
 The SBOM file is submitted to SK Telecom's business unit and security team representatives via email (or a channel designated by the representative).
 
 - Email subject: `[SBOM Submission] SupplierName_ProjectName_Version`
-- Attachment: The generated SBOM file (password-protected archive files are not allowed)
+- Attachment: Only the SBOM file whose name ends in `_bom.json` in the output folder, one per layer if you generated layers. Reports such as `_security.json` and `_conformance.json` are not SBOMs, so do not attach them, and do not send the whole output folder as an archive. (Password-protected archive files are not allowed)
 
 Required information in the body:
 
@@ -49,6 +49,7 @@ Required information in the body:
 2. Representative information (name, department, contact)
 3. Project information (system name, detailed version)
 4. Tool used and its version (e.g., BomLens, cdxgen)
+5. If a vendor binary has no PURL you can give, the component name and the reason (see [Submission Requirements](../requirements/#5-first-party-components))
 
 ## 4. Post-Submission Validation and Actions
 

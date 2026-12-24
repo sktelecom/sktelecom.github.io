@@ -9,13 +9,14 @@ description: >
 
 SK텔레콤은 소프트웨어 공급망의 투명성과 보안성을 강화하기 위해, 공급사로부터 납품받는 모든 소프트웨어 구성 요소 및 의존성에 대한 SBOM(Software Bill of Materials) 제출을 요청드리고 있습니다. 본 가이드는 공급사가 SK텔레콤의 보안 정책에 맞는 형식으로 SBOM을 생성하고 제출하는 방법을 안내합니다. 제출을 요청하는 배경과 원칙은 [SK텔레콤 공급망 보안 정책](/guide/supply-chain/overview/policy/)에서 확인할 수 있습니다.
 
-## 빠른 시작: 제출까지 5단계
+## 빠른 시작: 제출까지 6단계
 
 1. [제출 요구사항](requirements/)에서 허용 포맷(CycloneDX JSON 권장)과 필수 데이터 필드를 확인합니다.
 2. 자체 도구 체계를 이미 운영한다면 그 도구로 SBOM을 생성합니다([SBOM 생성 방법](creation-guide/)의 오픈소스 도구 안내 참고). 아직 없다면 [BomLens](skt-scanner/)로 생성합니다.
-3. 서버, 컨테이너 이미지, OS 내장 펌웨어처럼 OS를 포함해 납품한다면 [SBOM 생성 방법](creation-guide/#서버-납품)의 서버 납품 절에 따라 층별로 생성해 함께 제출합니다.
-4. [검증 체크리스트](checklist/)로 PURL과 전이 의존성 포함 여부를 점검합니다.
-5. [제출 절차](submission/)에 따라 파일명을 정하고 제출합니다.
+3. 서버, 컨테이너 이미지, OS 내장 펌웨어처럼 OS를 포함해 납품한다면 [SBOM 생성 방법](creation-guide/#서버-납품)의 서버 납품 절에 따릅니다. OS와 애플리케이션을 층별로 생성해 함께 제출하거나, C/C++ 등으로 빌드한 자체 프로그램을 올린 제품이면 선언 파일과 함께 한 번 스캔해 SBOM 하나를 제출합니다.
+4. [검증 체크리스트](checklist/)로 PURL(Package URL, 패키지를 가리키는 표준 식별자)과 전이 의존성 포함 여부를 점검합니다.
+5. 알려진 취약점을 점검합니다. BomLens 결과 폴더의 보안 보고서(`_security.html`)나 사용 중인 취약점 점검 도구에서 Critical, High 취약점을 확인해 패치하거나 완화 조치합니다. 패치할 수 없으면 취약점 소명서를 준비합니다. 소명서 양식과 조치 기한은 계약의 사업부서 담당자에게 문의하시기 바랍니다([공급망 보안 정책](/guide/supply-chain/overview/policy/)).
+6. [제출 절차](submission/)에 따라 파일명을 정하고 제출합니다.
 
 타사가 제조한 상용 소프트웨어나 완제품을 공급해 소스코드에 접근할 수 없다면, 2~3단계 대신 [상용 소프트웨어 공급](commercial-software/)에 따라 제조사로부터 SBOM을 받아 제출합니다. 제출한 SBOM이 반려되면 [자주 발생하는 반려 사유](rejection-reasons/)에서 원인별 해결 방법을 확인합니다.
 
@@ -45,7 +46,8 @@ flowchart TD
     D --> F["데이터 검증 (PURL 확인)"]
     E --> F
     K --> F
-    F --> G["SBOM 제출 (이메일/지정 채널)"]
+    F --> L["취약점 점검 및 조치"]
+    L --> G["SBOM 제출 (이메일/지정 채널)"]
     G --> H[SKT 보안성 검토]
     H -->|승인| I[납품 완료]
     H -->|반려| J[보완 및 재제출]
@@ -59,7 +61,7 @@ flowchart TD
     classDef vendor fill:#FFF3CD,stroke:#E0A800,color:#5A4100,stroke-width:1.5px
 
     class A start
-    class B,E,F,G proc
+    class B,E,F,G,L proc
     class C,H decision
     class D,I good
     class J danger

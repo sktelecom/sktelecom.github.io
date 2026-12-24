@@ -28,7 +28,7 @@ SK텔레콤은 글로벌 표준으로 자리 잡은 두 가지 형식을 모두 
 | 메타데이터 (생성 일시, 생성 도구, 최상위 컴포넌트) | 필수 | 2.1 메타데이터 |
 | 컴포넌트 이름과 버전 | 필수 | 2.2 컴포넌트 정보 |
 | 직접·전이적 의존성 포함 | 필수 | 2.3 의존성 범위 |
-| PURL(Package URL, 소프트웨어 패키지를 표준 형식으로 가리키는 식별자. `pkg:` 형식, 규격에 정의된 타입, 네임스페이스 필수 타입은 생략 불가) | 필수 | 3. PURL 준수 |
+| PURL(Package URL, 소프트웨어 패키지를 표준 형식으로 가리키는 식별자. `pkg:` 형식, 규격에 정의된 타입, 네임스페이스 필수 타입은 생략 불가. 자체개발 구성요소와 공개 저장소에 없는 벤더 바이너리는 5절의 예외) | 필수 | 3. PURL 준수 |
 | 개발 전용 의존성 | 권장 | 2.3 의존성 범위 |
 | 라이선스 정보 | 권장 | 4. 샘플 문서 |
 | 자체개발 구성요소 (공급사가 직접 만들어 배포하는 실행 파일, 라이브러리, 펌웨어, 압축 파일과 스캔으로 찾지 못하는 벤더 바이너리, 복사해 넣은 소스. 공급자, 라이선스, 해시 포함) | 권장 | 5. 자체개발 구성요소 |
@@ -102,13 +102,15 @@ SK텔레콤은 제출된 SBOM을 기반으로 취약점을 분석합니다. 직�
 - Node.js: `npm install` 또는 `yarn install` 실행 후 생성
 - Go: `go mod download` 실행 후 생성
 
+BomLens는 npm과 Maven 프로젝트라면 빌드하지 않은 상태에서도 의존성을 직접 해석합니다. 다만 납품물과 같은 버전이 기록되도록 lock 파일을 두거나 빌드를 마친 뒤 스캔하시기 바랍니다.
+
 > 각 도구별 전이적 의존성 포함 방법은 [SBOM 생성 방법](../creation-guide/)을 참고하시기 바랍니다.
 
 ## 3. Package URL (PURL) 준수
 
 PURL(Package URL)은 소프트웨어 패키지를 고유하게 식별하기 위한 표준 URL 형식입니다. SK텔레콤의 취약점 분석 시스템은 PURL을 기준으로 동작하므로, 모든 컴포넌트에 유효한 PURL이 포함되어야 합니다.
 
-여기서 컴포넌트는 SBOM의 `components` 목록(개별 라이브러리·패키지)을 뜻하며, 최상위 제품 자체(SBOM 메타데이터의 컴포넌트 정보)에는 적용되지 않습니다. 공급자와 SHA-512 해시를 갖춘 자체개발 구성요소도 PURL 없이 제출할 수 있습니다([5. 자체개발 구성요소](#5-자체개발-구성요소) 참고).
+여기서 컴포넌트는 SBOM의 `components` 목록(개별 라이브러리·패키지)을 뜻하며, 최상위 제품 자체(SBOM 메타데이터의 컴포넌트 정보)에는 적용되지 않습니다. 공급자와 SHA-512 해시를 갖춘 자체개발 구성요소도 PURL 없이 제출할 수 있습니다([5. 자체개발 구성요소](#5-자체개발-구성요소) 참고). 공개 저장소에 없는 벤더 바이너리도 같은 절의 방법으로 사유를 밝히고 제출할 수 있습니다.
 
 이미지, 바이너리, 펌웨어를 스캔하면 `type`이 `file`인 항목(실행 파일, 설정 파일 같은 개별 파일)과 `operating-system`인 항목(배포판 자체, 예: `debian 12`)이 함께 기록될 수 있습니다. PURL 규격에는 파일 하나나 배포판 전체를 가리키는 타입이 없으므로, 이 두 종류의 항목은 PURL 요구에서 제외됩니다. 파일 항목은 해시로 식별합니다. 다만 그 파일 안에 들어 있는 패키지(예: 이미지 안의 jar, 바이너리에 링크된 라이브러리)는 별도 컴포넌트로 PURL을 갖춰야 합니다.
 
@@ -177,6 +179,8 @@ PURL(Package URL)은 소프트웨어 패키지를 고유하게 식별하기 위�
 *   **철자**: 소유자와 저장소 이름이 한 글자라도 다르면 매칭되지 않습니다. 원본 저장소 주소와 대조해 확인하시기 바랍니다.
 *   **원본을 알 수 없거나 분석 시스템에 없는 소스**: PURL을 적어도 매칭되지 않을 수 있습니다. 이 경우 원본 주소, 버전, 라이선스를 컴포넌트 설명에 함께 적어 주시기 바랍니다.
 
+BomLens는 `--identify-vendored` 옵션으로 소스에 복사해 넣은 C/C++ 오픈소스를 찾아 줍니다. 이 옵션은 소스 내용이 아니라 파일 해시를 외부 서비스(OSSKB)로 보내 대조합니다. 찾은 결과의 이름, 버전, PURL이 원본과 맞는지 확인하고, 찾지 못한 것은 [선언 파일](#선언-파일-예시)에 적습니다. 자세한 내용은 BomLens의 [번들된 오픈소스 식별](https://sktelecom.github.io/bomlens/ko/guides/identify-vendored/)을 참고하세요.
+
 소스를 어디서 가져왔는지는 제출하시는 쪽에서만 알 수 있으므로, PURL 값은 원본 저장소를 확인해 직접 정해 주시기 바랍니다.
 
 > PURL에 대한 자세한 사양은 [Package URL 공식 스펙](https://github.com/package-url/purl-spec)을 참고하시기 바랍니다.
@@ -238,7 +242,9 @@ PURL(Package URL)은 소프트웨어 패키지를 고유하게 식별하기 위�
 
 구성요소마다 이름, 버전, 공급자(이름과 함께 URL이나 이메일), 배포 라이선스를 적고, 파일로 배포되는 구성요소에는 SHA-512 해시를 함께 적습니다. 자체 라이선스처럼 SPDX License List에 없는 라이선스는 `LicenseRef-`로 시작하는 이름(예: `LicenseRef-ExampleCorp-Proprietary`)으로 적습니다.
 
-자체개발 구성요소는 패키지 저장소에 올라가지 않으므로 PURL이 없습니다. 공급자와 SHA-512 해시가 있는 자체개발 구성요소는 3절의 PURL 요구에서 제외됩니다. 벤더 바이너리나 복사해 넣은 소스처럼 다른 곳에서 받은 구성요소에는 PURL이 계속 필요합니다.
+자체개발 구성요소는 패키지 저장소에 올라가지 않으므로 PURL이 없습니다. 공급자와 SHA-512 해시가 있는 자체개발 구성요소는 3절의 PURL 요구에서 제외됩니다. 복사해 넣은 소스처럼 원본 저장소가 있는 구성요소에는 PURL이 계속 필요합니다.
+
+공개 저장소에 없는 벤더 바이너리는 PURL을 비우고 공급자, 이름, 버전, SHA-512를 적습니다. 저장소에 없는 좌표를 지어내거나 `pkg:generic`을 쓰지 마시기 바랍니다. 제출 메일 본문에는 그 구성요소의 이름과 PURL을 적을 수 없는 사유를 씁니다. BomLens 소스 스캔의 적합성 리포트에서는 이 구성요소가 PURL 항목 실패로 표시될 수 있습니다.
 
 ### 선언 파일 예시
 
@@ -261,10 +267,11 @@ BomLens를 쓰면 스캔이 찾지 못하는 구성요소를 저장소의 `sbom-
     },
     {
       "type": "library",
-      "name": "vendor-hal",
-      "version": "4.2.0",
-      "supplier": { "name": "Example Chip Vendor", "url": ["https://chip.example.com"] },
-      "licenses": [ { "license": { "id": "BSD-3-Clause" } } ],
+      "name": "cJSON",
+      "version": "1.7.18",
+      "purl": "pkg:github/DaveGamble/cJSON@v1.7.18",
+      "supplier": { "name": "cJSON project", "url": ["https://github.com/DaveGamble/cJSON"] },
+      "licenses": [ { "license": { "id": "MIT" } } ],
       "properties": [
         { "name": "bomlens:origin", "value": "third-party" }
       ]
@@ -273,20 +280,18 @@ BomLens를 쓰면 스캔이 찾지 못하는 구성요소를 저장소의 `sbom-
 }
 ```
 
-버전을 적지 않은 `first-party` 구성요소는 제품 버전(`--version`)을 씁니다. `third-party` 구성요소는 받은 버전을 반드시 적습니다. 펌웨어에 컴파일되어 들어간 HAL처럼 별도 파일이 없는 구성요소는 `bomlens:artifact` 없이 적습니다.
+버전을 적지 않은 `first-party` 구성요소는 제품 버전(`--version`)을 씁니다. `third-party` 구성요소는 받은 버전을 반드시 적습니다. 실행 파일에 함께 컴파일된 cJSON이나 HAL처럼 별도 파일이 없는 구성요소는 `bomlens:artifact` 없이 적습니다.
 
 ### BomLens로 SBOM에 넣기
 
 빌드를 먼저 실행해 선언 파일이 가리키는 산출물을 만든 뒤 스캔합니다. BomLens는 선언한 구성요소를 SBOM에 넣고, 빌드 산출물에서 SHA-512와 SHA-256 해시, 파일 이름, 실행 파일인지와 압축 파일인지를 읽어 채웁니다. 스캔 대상 루트에 `sbom-declared.cdx.json`이 있으면 옵션 없이 읽고, 다른 위치의 파일은 `--components`로 지정합니다(여러 파일이면 옵션을 반복).
-
-`bomlens.sh`는 `scan-sbom.sh`의 새 이름입니다. 압축본에 `bomlens.sh`가 없으면 같은 옵션으로 `scan-sbom.sh`를 실행하세요.
 
 ```bash
 make   # 선언 파일이 가리키는 빌드 산출물(예: out/bin/media-daemon)을 만든다
 
 /path/to/scripts/bomlens.sh --project "MediaBox" --version "2.1.0" \
   --components sbom-declared.cdx.json \
-  --generate-only
+  --conformance-profile skt-submission --generate-only
 ```
 
 BSI TR-03183-2 기준 검사가 필요하면 다음 옵션을 더합니다. `--supplier`는 제품의 공급자를, `--sbom-author`는 SBOM 작성자를, `--license`는 제품의 배포 라이선스를 기록합니다. 기준을 충족하지 못하면 `--fail-on-conformance`가 CI 작업을 실패로 끝냅니다.
@@ -301,9 +306,9 @@ BSI TR-03183-2 기준 검사가 필요하면 다음 옵션을 더합니다. `--s
   --license Apache-2.0
 ```
 
-선언 파일 규칙에 맞지 않는 파일(예: `bomlens:origin`이 없거나, 가리킨 빌드 산출물이 없는 경우)은 스캔이 거부하고 CI 작업이 실패합니다. `--components` 옵션과 `bsi-tr-03183-2` 검사 기준은 BomLens v1.14.0부터 쓸 수 있습니다. 파일 형식과 거부 규칙, 플랫폼별 예시(Android, Zephyr, 베어메탈 펌웨어, Yocto), GitHub Actions 예시는 BomLens의 [자체 구성요소 선언](https://sktelecom.github.io/bomlens/ko/guides/declared-components/) 가이드를 참고하세요.
+선언 파일 규칙에 맞지 않는 파일(예: `bomlens:origin`이 없거나, 가리킨 빌드 산출물이 없는 경우)은 스캔이 거부하고 CI 작업이 실패합니다. 파일 형식과 거부 규칙, 플랫폼별 예시(Android, Zephyr, 베어메탈 펌웨어, Yocto), GitHub Actions 예시는 BomLens의 [자체 구성요소 선언](https://sktelecom.github.io/bomlens/ko/guides/declared-components/) 가이드를 참고하세요.
 
-리눅스 배포판 위에 자체 프로그램을 올린 장비는 납품하는 펌웨어 이미지, 루트 파일시스템, 컨테이너 이미지를 스캔할 때 같은 선언 파일을 `--components`로 지정합니다. 이때 `bomlens:artifact`에는 납품 파일시스템 안의 경로를 적고, 해시는 장비에 실제로 들어가는 파일에서 읽습니다. 자세한 내용은 BomLens의 [리눅스 장비 SBOM 가이드](https://sktelecom.github.io/bomlens/ko/guides/linux-device/)를 참고하세요.
+리눅스 배포판 위에 자체 프로그램을 올린 서버나 장비는 납품하는 펌웨어 이미지, 루트 파일시스템, 컨테이너 이미지를 스캔할 때 같은 선언 파일을 `--components`로 지정합니다. 이때 `bomlens:artifact`에는 납품 파일시스템 안의 경로를 적고, 해시는 제품에 실제로 들어가는 파일에서 읽습니다. 자세한 내용은 BomLens의 [리눅스 장비 SBOM 가이드](https://sktelecom.github.io/bomlens/ko/guides/linux-device/)를 참고하세요.
 
 ## 참고 자료
 

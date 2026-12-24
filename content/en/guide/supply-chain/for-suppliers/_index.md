@@ -9,13 +9,14 @@ description: >
 
 To strengthen the transparency and security of its software supply chain, SK Telecom asks suppliers to submit an SBOM (Software Bill of Materials) for all software components and dependencies they deliver. This guide explains how suppliers can generate and submit an SBOM in a format that meets SK Telecom's security policy. For the background and principles behind this request, see the [SK Telecom Supply Chain Security Policy](/en/guide/supply-chain/overview/policy/).
 
-## Quick Start: Five Steps to Submission
+## Quick Start: Six Steps to Submission
 
 1. Check the accepted formats (CycloneDX JSON recommended) and required data fields in the [Submission Requirements](requirements/).
 2. If you already run your own tool chain, generate the SBOM with it (see the open source tool guidance in [How to Generate an SBOM](creation-guide/)). If you do not have one yet, generate it with [BomLens](skt-scanner/).
-3. If your delivery includes an OS, such as a server, a container image, or firmware with a built-in OS, follow the server delivery section of [How to Generate an SBOM](creation-guide/#server-delivery): generate each layer and submit them together.
-4. Verify PURLs and transitive dependency coverage with the [Validation Checklist](checklist/).
-5. Name the file and submit it following the [Submission Process](submission/).
+3. If your delivery includes an OS, such as a server, a container image, or firmware with a built-in OS, follow the server delivery section of [How to Generate an SBOM](creation-guide/#server-delivery). Either generate the OS and application layers and submit them together, or, for a product that carries your own programs built from C/C++ and similar, scan once with a declaration file and submit one SBOM.
+4. Verify PURLs (Package URL, a standard identifier for a package) and transitive dependency coverage with the [Validation Checklist](checklist/).
+5. Check for known vulnerabilities. In the security report in the BomLens output folder (`_security.html`), or in the vulnerability tool you already use, look for Critical and High vulnerabilities and patch or mitigate them. If a patch is not possible, prepare a written justification. Ask the business unit representative for your contract about its form and the time allowed ([Supply Chain Security Policy](/en/guide/supply-chain/overview/policy/)).
+6. Name the file and submit it following the [Submission Process](submission/).
 
 If you supply commercial software or a finished product made by a third party and have no access to the source code, skip steps 2–3 and follow [Commercial Software](commercial-software/) to obtain the SBOM from the manufacturer and submit it. If your submission is rejected, check [Common Rejection Reasons](rejection-reasons/) for the cause and how to fix it.
 
@@ -45,7 +46,8 @@ flowchart TD
     D --> F["Data Validation (PURL Check)"]
     E --> F
     K --> F
-    F --> G["Submit SBOM (Email/Designated channel)"]
+    F --> L["Vulnerability Check and Remediation"]
+    L --> G["Submit SBOM (Email/Designated channel)"]
     G --> H[SKT Security Review]
     H -->|Approved| I[Delivery Complete]
     H -->|Rejected| J[Remediate and Resubmit]
@@ -59,7 +61,7 @@ flowchart TD
     classDef vendor fill:#FFF3CD,stroke:#E0A800,color:#5A4100,stroke-width:1.5px
 
     class A start
-    class B,E,F,G proc
+    class B,E,F,G,L proc
     class C,H decision
     class D,I good
     class J danger
