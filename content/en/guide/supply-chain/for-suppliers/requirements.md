@@ -110,7 +110,7 @@ For npm and Maven projects, BomLens resolves the dependencies itself even before
 
 PURL (Package URL) is a standard URL format for uniquely identifying a software package. SK Telecom's vulnerability analysis system operates based on PURL, so a valid PURL must be included for every component.
 
-Here, "component" means an entry in the SBOM's `components` list (an individual library or package); it does not apply to the top-level product itself (the component information in the SBOM's metadata). A first-party component that has a supplier and a SHA-512 hash may also be submitted without a PURL (see [5. First-Party Components](#5-first-party-components)). A vendor binary that is in no public repository may also be submitted without one if you give the reason, as described in the same section.
+Here, "component" means an entry in the SBOM's `components` list (an individual library or package); it does not apply to the top-level product itself (the component information in the SBOM's metadata). A first-party component that has a supplier and a SHA-512 hash may also be submitted without a PURL (see [5. First-Party Components](#5-first-party-components)). A vendor binary that is in no public repository may also be submitted without one when it has the information described in the same section.
 
 A scan of an image, a binary or firmware can also record entries whose `type` is `file` (an individual file such as an executable or a configuration file) and `operating-system` (the distribution itself, for example `debian 12`). The Package URL specification defines no type for a single file or for a whole distribution, so these two kinds of entries are exempt from the PURL requirement. A file entry is identified by its hash. A package contained in such a file (for example a jar inside an image or a library linked into a binary) still needs its own component with a PURL.
 
@@ -242,9 +242,11 @@ List only the components the scan does not find. Do not list again the open sour
 
 For each component, give the name, version, supplier (a name with a URL or email address) and distribution license, and add a SHA-512 hash for components shipped as files. A license that is not on the SPDX License List, such as your own proprietary license, is written as a name starting with `LicenseRef-` (for example `LicenseRef-ExampleCorp-Proprietary`).
 
-First-party components are not published to a package repository, so they have no PURL. A first-party component that has a supplier and a SHA-512 hash is exempt from the PURL requirement in section 3. Components that have an original repository, such as copied-in source, still need a PURL.
+First-party components are not published to a package repository, so they have no PURL. A first-party component that has a supplier, a SHA-512 hash and the property `bomlens:origin` set to `first-party` is exempt from the PURL requirement in section 3. Leave the PURL out, and do not write `pkg:generic` either. Components that have an original repository, such as copied-in source, still need a PURL.
 
-For a vendor binary that is in no public repository, leave the PURL out and give the supplier, name, version and SHA-512. Do not invent coordinates that no repository has, and do not use `pkg:generic`. In the submission email, give the component name and the reason it has no PURL. The conformance report of a BomLens source scan may show such a component as a failure on the PURL item.
+For a vendor binary that is in no public repository, leave the PURL out, give the supplier, name, version and SHA-512, and set the property `bomlens:origin` to `third-party`. If any of these is missing, the conformance check fails. An SBOM made from a Yocto build may give a SHA-256 instead. Do not invent coordinates that no repository has, and do not use `pkg:generic`. In the submission email, give the component name and the reason it has no PURL. Open source needs the PURL of its original repository even when a vendor delivered it.
+
+The BomLens conformance report lists by name, as warnings, the components it accepts without a PURL this way. They do not block the submission, and SK Telecom looks through the list on receipt. If you made the SBOM with another tool, add `bomlens:origin` to the `properties` of those components yourself. SPDX 2.x cannot carry this property, so submit CycloneDX.
 
 ### Example declaration file
 

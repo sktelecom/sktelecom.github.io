@@ -11,7 +11,7 @@ description: >
 
 BomLens is an open source tool that lets suppliers generate deliverables that meet SK Telecom policy in a Docker environment. You do not need to install per-language tools locally; it analyzes multiple languages and produces a CycloneDX (JSON) deliverable.
 
-This page covers only the deliverables and the pre-submission check. For installation, how to run it, the full set of options, and the web UI, the BomLens documentation below is the authoritative source. This guide assumes BomLens v1.16.0 or later, so use the [latest release](https://github.com/sktelecom/bomlens/releases/latest).
+This page covers only the deliverables and the pre-submission check. For installation, how to run it, the full set of options, and the web UI, the BomLens documentation below is the authoritative source. This guide assumes BomLens v1.17.0 or later, so use the [latest release](https://github.com/sktelecom/bomlens/releases/latest).
 
 > [github.com/sktelecom/bomlens](https://github.com/sktelecom/bomlens)
 >
@@ -44,7 +44,7 @@ On Windows, replace `./scripts/bomlens.sh` with `scripts\bomlens.bat` and run it
 scripts\bomlens.bat --project myserver --version 1.0.0 --target C:\work\app-source --conformance-profile skt-submission --generate-only
 ```
 
-When the run ends, check that the `Components:` count at the end is about the size you expect. If it is zero or far too small, `--target` may be wrong. The conformance result can be a pass even with no components, so check the count as well as the result.
+When the run ends, check that the `Components:` count at the end is about the size you expect. If it is zero or far too small, `--target` may be wrong. With no components at all, the check against the submission criteria fails. It can still pass when only some were found, so check the count as well as the result.
 
 See whether the SBOM passes in the conformance report made along with it, or on the web UI's conformance screen; you do not need to check it again. If you do re-check an existing SBOM with `--analyze`, give it a different output folder with `-o`. If you run it with the same output folder, `--project`, and `--version`, the input SBOM file is treated as an earlier result and deleted. If you declared first-party components, see the note in the [Validation Checklist](../checklist/#bomlens-automated-validation-recommended).
 

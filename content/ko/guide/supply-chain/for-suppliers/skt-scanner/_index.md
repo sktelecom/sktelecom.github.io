@@ -11,7 +11,7 @@ description: >
 
 BomLens는 공급사가 Docker 환경에서 SK텔레콤 정책에 맞는 산출물을 생성할 수 있는 오픈소스 도구입니다. 로컬에 언어별 도구를 따로 설치하지 않아도 여러 언어를 분석해 CycloneDX(JSON) 산출물을 만듭니다.
 
-이 페이지는 제출과 관련된 산출물과 제출 전 점검만 다룹니다. 설치, 실행 방법, 전체 옵션, 웹 UI 등 사용법은 아래 BomLens 문서가 정본입니다. 이 가이드는 BomLens v1.16.0 이상을 기준으로 하므로 [최신 릴리스](https://github.com/sktelecom/bomlens/releases/latest)를 사용하시기 바랍니다.
+이 페이지는 제출과 관련된 산출물과 제출 전 점검만 다룹니다. 설치, 실행 방법, 전체 옵션, 웹 UI 등 사용법은 아래 BomLens 문서가 정본입니다. 이 가이드는 BomLens v1.17.0 이상을 기준으로 하므로 [최신 릴리스](https://github.com/sktelecom/bomlens/releases/latest)를 사용하시기 바랍니다.
 
 > [github.com/sktelecom/bomlens](https://github.com/sktelecom/bomlens)
 >
@@ -44,7 +44,7 @@ Windows에서는 `./scripts/bomlens.sh`를 `scripts\bomlens.bat`로 바꿔 한 �
 scripts\bomlens.bat --project myserver --version 1.0.0 --target C:\work\app-source --conformance-profile skt-submission --generate-only
 ```
 
-실행이 끝나면 마지막에 나오는 `Components:` 개수가 예상한 규모인지 확인합니다. 0개이거나 너무 적으면 `--target`이 잘못되었을 수 있습니다. 구성요소가 없어도 적합성 판정은 통과로 나올 수 있으므로 판정만 보지 말고 개수도 함께 확인하시기 바랍니다.
+실행이 끝나면 마지막에 나오는 `Components:` 개수가 예상한 규모인지 확인합니다. 0개이거나 너무 적으면 `--target`이 잘못되었을 수 있습니다. 구성요소가 하나도 없으면 제출 기준 적합성 검사는 실패합니다. 일부만 찾은 경우에는 통과할 수 있으므로 판정과 함께 개수도 확인하시기 바랍니다.
 
 통과 여부는 생성할 때 함께 만들어진 적합성 리포트나 웹 UI의 적합성 검사 화면에서 확인하면 되며, 다시 검사할 필요는 없습니다. 이미 만들어진 SBOM을 `--analyze`로 다시 검사할 때는 `-o`로 다른 결과 폴더를 지정하세요. 같은 결과 폴더와 같은 `--project`, `--version`으로 실행하면 입력한 SBOM 파일이 이전 실행의 결과로 간주되어 삭제됩니다. 자체개발 구성요소를 선언한 경우의 주의사항은 [검증 체크리스트](../checklist/#bomlens-자동-검증-권장)를 참고하세요.
 
