@@ -43,7 +43,7 @@ Then name the file and submit it following the [Submission Process](../submissio
 
 ## If the product is a cluster
 
-A product in which multiple nodes form one cluster (for example, distributed storage) is still submitted as one SBOM per product. For how to determine the SBOM unit, see the submission unit section of [Submission Procedure](../submission/).
+A product in which multiple nodes form one cluster (for example, distributed storage) does not need one SBOM per node. If all nodes have the same configuration, submit the SBOM of one representative node; if the installed software differs by node role, obtain an SBOM per role and submit them together. For how to determine the SBOM unit, see the submission unit section of [Submission Procedure](../submission/).
 
 ## If the manufacturer cannot provide an SBOM
 

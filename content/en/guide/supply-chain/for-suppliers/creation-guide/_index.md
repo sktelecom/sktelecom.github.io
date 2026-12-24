@@ -9,15 +9,15 @@ aliases:
   - /guide/supply-chain/for-suppliers/server-delivery/
 ---
 
-> If you already run your own tool chain, generate the SBOM with it and use the Tool Selection Guide below to fill any gaps. If you do not have one yet, [BomLens](../skt-scanner/) alone can scan source code, container images, server rootfs, executables, and firmware, and it only needs Docker.
+> If you already run your own tool chain, generate the SBOM with it and use the Tool Selection Guide below to fill any gaps. If you do not have one yet, [BomLens](../skt-scanner/) alone can scan source code, container images, a server rootfs (extracted root filesystem), and firmware, and it only needs Docker.
 
 ## Tool Selection Guide
 
 {{< inline-svg "tool-selection.svg" >}}
 
-Source code and apps, executables or libraries, and firmware with no OS are all scanned from the source code you developed with [BomLens](../skt-scanner/) or cdxgen. Scanning a finished binary directly yields no package manager metadata, so purls are omitted and the SBOM is rejected.
+Source code and apps, executables or libraries, and firmware with no OS are all scanned from the source code you developed with [BomLens](../skt-scanner/) or cdxgen. Scanning a finished binary directly yields no package manager metadata, so purls are omitted and the SBOM is rejected. BomLens can also scan an executable directly, but that is for your own review; make the SBOM you submit from the source code.
 
-When you ship an OS or base image as part of the delivery (a container image, a server, or firmware with an embedded OS), split it into two layers, scan each, and submit them together. Scan the image or rootfs as delivered with BomLens or Syft/Trivy for the OS layer, and the source code (the app layer) with BomLens or cdxgen. For firmware with an embedded OS, scan the firmware file or the OS-area folder with BomLens for the OS layer. The per-layer commands and the file naming rule are in [Server delivery](#server-delivery) below.
+When you ship an OS or base image as part of the delivery (a container image, a server, or firmware with an embedded OS), split it into two layers, scan each, and submit them together. Scan the image or rootfs as delivered with BomLens or Syft/Trivy for the OS layer, and the source code (the app layer) with BomLens or cdxgen. For firmware with an embedded OS, scan the firmware file or the OS-area folder with BomLens for the OS layer. For a product that carries your own programs, built from C/C++ and similar, on a Linux distribution, scan once with a declaration file and submit one SBOM instead of two layers. How to choose, the per-layer commands and the file naming rule are in [Server delivery](#server-delivery) below.
 
 If you supply commercial software or a finished product made by a third party and have no access to the source code, obtain the SBOM from the manufacturer instead of scanning. See [Commercial Software](../commercial-software/).
 
@@ -25,12 +25,11 @@ If you supply commercial software or a finished product made by a third party an
 
 ### BomLens (provided by SK Telecom)
 
-BomLens is an SBOM generation tool built by SK Telecom. It scans source code, container images, server rootfs, executables, and firmware with a single Docker container, instead of installing the open source tools below individually. It also includes features tuned for SK Telecom's submission criteria, such as automatically filling in the top-level component name and self-checking the SBOM (a conformance report) before submission.
+BomLens is an SBOM generation tool built by SK Telecom. It scans source code, container images, server rootfs, and firmware with a single Docker container, instead of installing the open source tools below individually. It also includes features tuned for SK Telecom's submission criteria, such as automatically filling in the top-level component name and self-checking the SBOM (a conformance report) before submission.
 
 Before submission, verify against SK Telecom's own review criteria (100% PURL coverage and more) with the `--conformance-profile skt-submission` option. See the [Validation Checklist](../checklist/) for details. If a scan errors out or the result looks wrong, check [Common Rejection Reasons](../rejection-reasons/) for a similar case first.
 
 - Usage: [BomLens](../skt-scanner/) (on Windows, use `scripts\bomlens.bat` or the desktop app instead of `bomlens.sh`; installation is covered on that page too)
-- `bomlens.sh` is the new name of `scan-sbom.sh`. If your archive has no `bomlens.sh`, run `scan-sbom.sh` with the same options.
 - GitHub: [https://github.com/sktelecom/bomlens](https://github.com/sktelecom/bomlens)
 
 If BomLens does not cover your case, or you prefer to combine open source tools directly, see below.
@@ -85,10 +84,14 @@ Generate a CycloneDX SBOM as shown below. Following the security warning below, 
 
 ```bash
 # Container image
-trivy image --format cyclonedx --output myserver-os_1.0.0_bom.json myserver:7
+trivy image --format cyclonedx --output raw.json myserver:7
 
 # Server rootfs (point at the root of the rootfs)
-trivy rootfs --format cyclonedx --output myserver-os_1.0.0_bom.json /path/to/server-rootfs
+trivy rootfs --format cyclonedx --output raw.json /path/to/server-rootfs
+
+# Make the top-level component name and version match the file name
+jq '.metadata.component.name="myserver-os" | .metadata.component.version="1.0.0"' \
+  raw.json > myserver-os_1.0.0_bom.json
 ```
 
 {{% alert title="Security Warning: Trivy Supply Chain Attack Incident (2026)" color="danger" %}}
@@ -132,7 +135,14 @@ Using a build tool plugin lets you extract more accurate dependency information.
 
 ## Server Delivery
 
-This applies when you deliver something that includes an OS or base image (a server, a container image, or firmware with an embedded OS). Generate each of the two layers and submit them together.
+This applies when you deliver something that includes an OS or base image (a server, a container image, or firmware with an embedded OS). Choose the method by the applications in the product.
+
+| Product | Method | SBOMs to submit |
+|------|------|------|
+| Applications that use a package manager, such as Java, Node.js or Python | [Scan the two layers separately](#scan-the-two-layers-separately) | Two: the OS layer and the application layer |
+| Your own programs, built from C/C++ and similar, on a Linux distribution | [Scan once with a declaration file](#a-product-with-your-own-programs-on-a-linux-distribution-server-or-device) | One |
+
+If the product has both, submit the SBOM scanned with the declaration file together with an SBOM for the applications that use a package manager. When you split by layer, the target of each layer is as follows.
 
 | Layer | Target | Symptom if missing |
 |----|------|--------------|
@@ -146,7 +156,7 @@ For the OS layer, target the server's rootfs (the extracted root filesystem) or 
 The target must be the root of the rootfs. Point Syft at a subdirectory and it still reads the package database, but it cannot determine the distribution. Syft takes the distribution from `/etc/os-release` inside the target and writes it into each purl. A correct result looks like `pkg:rpm/redhat/bind@9.11.36-16.el8_10.6`, with the distribution between the type and the package name. When that slot is empty, the SBOM passes format validation but SK Telecom's system cannot identify the packages, so every OS package fails to match and the submission is rejected. Confirm that this file is present in the target before you scan.
 
 {{% alert title="Warning: do not point --target at a release folder that only wraps the rootfs" color="warning" %}}
-Point `--target` at the rootfs folder itself. If your delivery has the rootfs nested one level inside a release folder, like `release-20260919/rootfs/`, and you point `--target` at that release folder, BomLens 1.13.2 and earlier do not recognize it as a rootfs. They silently fall back to a plain source scan and produce an SBOM with almost no components. From 1.13.3 on, if a folder that is not a source tree directly holds one rootfs or firmware image, BomLens scans it with a notice; if it holds several, BomLens stops and prints the `--target` to use for each. If you see that message, run it again with the target shown. You can also compress the whole release folder as a `.tar.gz` or `.zip` (an archive is searched a level or two deep automatically, so a nested rootfs inside it is still found).
+Point `--target` at the rootfs folder itself. If your delivery has the rootfs nested one level inside a release folder, like `release-20260919/rootfs/`, and you point `--target` at that release folder, BomLens scans the rootfs or firmware image with a notice when a folder that is not a source tree directly holds just one; if it holds several, BomLens stops and prints the `--target` to use for each. If you see that message, run it again with the target shown. You can also compress the whole release folder as a `.tar.gz` or `.zip` (an archive is searched a level or two deep automatically, so a nested rootfs inside it is still found).
 {{% /alert %}}
 
 ```bash
@@ -154,27 +164,35 @@ Point `--target` at the rootfs folder itself. If your delivery has the rootfs ne
 cat /path/to/server-rootfs/etc/os-release
 
 # With BomLens (point it at the rootfs directory directly; it also fills in the top-level component name)
-./bomlens.sh --project myserver-os --version 1.0.0 --target /path/to/server-rootfs --generate-only
+./scripts/bomlens.sh --project myserver-os --version 1.0.0 --target /path/to/server-rootfs \
+  --conformance-profile skt-submission --generate-only
 
 # To use an open source tool directly instead: against a rootfs directory
-syft dir:/path/to/server-rootfs -o cyclonedx-json=myserver-os_1.0.0_bom.json
+syft dir:/path/to/server-rootfs --source-name myserver-os --source-version 1.0.0 \
+  -o cyclonedx-json=myserver-os_1.0.0_bom.json
 
 # If the server is packaged as a container image (BomLens takes the image name as the target directly)
-./bomlens.sh --project myserver-os --version 1.0.0 --target myserver:7 --generate-only
-syft myserver:7 -o cyclonedx-json=myserver-os_1.0.0_bom.json
+./scripts/bomlens.sh --project myserver-os --version 1.0.0 --target myserver:7 \
+  --conformance-profile skt-submission --generate-only
+syft myserver:7 --source-name myserver-os --source-version 1.0.0 \
+  -o cyclonedx-json=myserver-os_1.0.0_bom.json
 ```
 
 For the application layer, scan the application source after the build is complete. With a package manager (Maven, npm, pip, Go modules, Conan, and so on), transitive dependencies are resolved automatically.
 
 ```bash
 cd /path/to/app-source
-cdxgen -o myserver-app_1.0.0_bom.json
+cdxgen -o raw.json
+# Make the top-level component name and version match the file name
+jq '.metadata.component.name="myserver-app" | .metadata.component.version="1.0.0"' \
+  raw.json > myserver-app_1.0.0_bom.json
 
 # Or with BomLens
-./bomlens.sh --project myserver-app --version 1.0.0 --target /path/to/app-source --generate-only
+./scripts/bomlens.sh --project myserver-app --version 1.0.0 --target /path/to/app-source \
+  --conformance-profile skt-submission --generate-only
 ```
 
-The OS-layer scan sometimes picks up dependencies installed as files, such as Python or Node.js packages. Generate the application layer anyway. A C/C++ application that vendors its libraries into the source is not identified by the OS-layer scan at all.
+The OS-layer scan sometimes picks up dependencies installed as files, such as Python or Node.js packages. Generate the application layer anyway. A C/C++ application that vendors its libraries into the source is not identified by the OS-layer scan. Find and list those libraries as described in [Submission Requirements](../requirements/#36-libraries-included-as-source).
 
 {{% alert title="Scanning only the application source drops the OS packages entirely" color="warning" %}}
 Server deliveries repeatedly arrive with only the application source tree scanned. In that case not a single installed rpm package is included, so upgrading the OS never shows up in the SBOM. Confirm that you generated both layers.
@@ -182,38 +200,28 @@ Server deliveries repeatedly arrive with only the application source tree scanne
 
 ### Firmware with an embedded OS (base stations, routers, and similar)
 
-Firmware that embeds an OS, such as a base station, router, OLT/ONT, or set-top box, follows the same two-layer structure above. The OS layer, however, must not be produced the server way (scanning the rootfs with Syft or Trivy). An embedded device usually has no package database, so that produces an SBOM in which almost no open source is identified. Produce the OS layer with BomLens 1.13.9 or later as follows.
+Firmware that embeds an OS, such as a base station, router, OLT/ONT, or set-top box, follows the same two-layer structure above. The OS layer, however, must not be produced the server way (scanning the rootfs with Syft or Trivy). An embedded device usually has no package database, so that produces an SBOM in which almost no open source is identified. Produce the OS layer with BomLens as follows.
 
-Point the scan at the firmware file you install on the device, or at the OS-area folder (rootfs) produced by your build. Use whichever you have; the result is the same. Submit only the generated `mydevice-os_1.0.0_bom.json`. The notice, security report, and other files created in the same folder are for your own review.
+Point the scan at the firmware file you install on the device, or at the OS-area folder (rootfs) produced by your build. Use whichever you have; the result is the same. Of the files in the output folder, `mydevice-os_1.0.0_bom.json` is the one to submit for the OS layer. If the product has applications that use a package manager, generate the application layer too and submit them together. If it has your own programs built from C/C++ and similar, [scan once with a declaration file](#a-product-with-your-own-programs-on-a-linux-distribution-server-or-device) as described below instead. The notice, security report, and other files created in the same folder are for your own review.
 
 ```bash
 # Scanning the firmware file
-./bomlens.sh --project mydevice-os --version 1.0.0 --target /path/to/firmware.bin --firmware --generate-only
+./scripts/bomlens.sh --project mydevice-os --version 1.0.0 --target /path/to/firmware.bin --firmware \
+  --conformance-profile skt-submission --generate-only
 
 # Scanning the OS-area folder
-./bomlens.sh --project mydevice-os --version 1.0.0 --target /path/to/rootfs --firmware --generate-only
+./scripts/bomlens.sh --project mydevice-os --version 1.0.0 --target /path/to/rootfs --firmware \
+  --conformance-profile skt-submission --generate-only
 ```
 
 If you build with Yocto, point the scan at the finished build directory instead. BomLens reads the installed packages and their exact versions from the build records, so the result is more accurate.
 
 ```bash
-./bomlens.sh --project mydevice-os --version 1.0.0 --target /path/to/yocto-build --generate-only
+./scripts/bomlens.sh --project mydevice-os --version 1.0.0 --target /path/to/yocto-build \
+  --conformance-profile skt-submission --generate-only
 ```
 
 If the firmware is encrypted or in a format BomLens cannot unpack, contact your SK Telecom representative.
-
-#### A device with your own programs on a Linux distribution
-
-For a device that runs a Linux distribution such as Debian, Ubuntu, RHEL or a Yocto build with your own daemons on top (for example `/usr/sbin/telcod`), an OS-layer scan alone is not enough, even when the firmware image holds every program. The distribution's packages are identified from the package database, but your programs belong to no package and do not appear in the SBOM. The same goes for open source compiled into them, such as a copy of zlib kept in the source tree.
-
-Write your programs and the open source inside them in a declaration file, and pass it with `--components` when you scan the firmware image, the root filesystem (a folder or a tar file) or the container image you deliver. Give each program's path inside the delivered filesystem in `bomlens:artifact` (for example `usr/sbin/telcod`). This one scan puts the distribution's packages, the kernel, your programs, the open source inside them and the libraries they load into one SBOM. `--components` with firmware, root filesystem and container image scans needs BomLens 1.16.0 or later.
-
-```bash
-./bomlens.sh --project mydevice --version 1.0.0 --target /path/to/firmware.bin --firmware \
-  --components sbom-declared.cdx.json --conformance-profile skt-submission --generate-only
-```
-
-The scan lists the executables and libraries that belong to no package and are not declared in `mydevice_1.0.0_components.template.cdx.json`. Fill it in and scan again so no program is left out. For the declaration format, how to copy the filesystem off a running device and what to check, see the BomLens [Linux device SBOM guide](https://sktelecom.github.io/bomlens/guides/linux-device/).
 
 #### When some components have no version
 
@@ -226,17 +234,40 @@ libradius,,own-code
 ```
 
 ```bash
-./bomlens.sh --project mydevice-os --version 1.0.0 --target /path/to/firmware.bin --firmware \
-  --component-versions mydevice-os_1.0.0_component-versions.template.csv --generate-only
+./scripts/bomlens.sh --project mydevice-os --version 1.0.0 --target /path/to/firmware.bin --firmware \
+  --component-versions mydevice-os_1.0.0/mydevice-os_1.0.0_component-versions.template.csv \
+  --conformance-profile skt-submission --generate-only
 ```
+
+### A product with your own programs on a Linux distribution (server or device)
+
+For a server or device that runs a Linux distribution such as Debian, Ubuntu, RHEL or a Yocto build with your own daemons on top (for example `/usr/sbin/telcod`), an OS-layer scan alone is not enough, even when the delivered image holds every program. The distribution's packages are identified from the package database, but your programs belong to no package and do not appear in the SBOM. The same goes for open source compiled into them, such as a copy of zlib kept in the source tree.
+
+Write your programs and the open source inside them in a declaration file, and pass it with `--components` when you scan the firmware image, the root filesystem (a folder or a tar file) or the container image you deliver. Give each program's path inside the delivered filesystem in `bomlens:artifact` (for example `usr/sbin/telcod`). This one scan puts the distribution's packages, the kernel, your programs, the open source inside them and the libraries they load into one SBOM. Leave out `--firmware` in the command below when the target is not a firmware image.
+
+```bash
+./scripts/bomlens.sh --project mydevice --version 1.0.0 --target /path/to/firmware.bin --firmware \
+  --components sbom-declared.cdx.json --conformance-profile skt-submission --generate-only
+```
+
+The scan lists the executables and libraries that belong to no package and are not declared in `mydevice_1.0.0/mydevice_1.0.0_components.template.cdx.json`. Copy this file under another name, mark each entry `first-party` (you built it) or `third-party` (you obtained it elsewhere), and fill in the supplier. Give a version for each `third-party` entry too, and delete entries you do not deliver. Then scan again, passing it together with your original declaration file. If you pass only the filled-in file, the components you declared first are missing from the SBOM.
+
+```bash
+./scripts/bomlens.sh --project mydevice --version 1.0.0 --target /path/to/firmware.bin --firmware \
+  --components sbom-declared.cdx.json \
+  --components mydevice-filled.cdx.json \
+  --conformance-profile skt-submission --generate-only
+```
+
+For the declaration format, how to copy the filesystem off a running device and what to check, see the BomLens [Linux device SBOM guide](https://sktelecom.github.io/bomlens/guides/linux-device/).
 
 ### Submit each layer
 
 Submit the per-layer SBOMs as they are, without merging them. SK Telecom's system registers each SBOM document as one scan unit and treats the documents registered against the same product version as a single combined list. The layers may even use different formats. Each layer's file name carries a suffix (`-os`, `-app`), following the file naming rule section of [Submission Process](../submission/#file-naming-rule).
 
-With BomLens, the layer is distinguished by a suffix on the `--project` value. BomLens always produces `{project name}_{version}_bom.json`, so give each layer a different `--project` (e.g. `myserver-os`, `myserver-app`) when generating both with BomLens. Running it twice with the same name produces the same file name, so the later run overwrites the earlier one's output. When you generate a layer directly with cdxgen or Syft, match its output file name to the same convention (e.g. `-o myserver-app_1.0.0_bom.json`).
+With BomLens, the layer is distinguished by a suffix on the `--project` value. BomLens always produces `{project name}_{version}_bom.json`, so give each layer a different `--project` (e.g. `myserver-os`, `myserver-app`) when generating both with BomLens. Running it twice with the same name produces the same file name, so the later run overwrites the earlier one's output. When you generate a layer directly with cdxgen or Syft, match its output file name to the same convention (e.g. `myserver-app_1.0.0_bom.json`).
 
-Record the same value as the leading part of the file name (`{name}_{version}`) for the top-level component name (`metadata.component.name` in CycloneDX, `name` in SPDX JSON, `DocumentName` in SPDX Tag-Value). BomLens fills this in automatically from `--project`/`--version`, so you do not need to edit it by hand. That value is the identifier that must be unique across all submissions. See the metadata section of [Submission Requirements](../requirements/#matching-the-file-name) for details.
+Record the same value as the leading part of the file name (`{name}_{version}`) for the top-level component name (`metadata.component.name` in CycloneDX, `name` in SPDX JSON, `DocumentName` in SPDX Tag-Value). BomLens fills this in automatically from `--project`/`--version`, so you do not need to edit it by hand. cdxgen, Trivy and the language plugins write the name from the project file or the scanned path, so correct it with `jq` as in the examples above; for Syft, set `--source-name` and `--source-version`. That value is the identifier that must be unique across all submissions. See the metadata section of [Submission Requirements](../requirements/#matching-the-file-name) for details.
 
 For how to decide the submission unit for a product with several nodes, such as a cluster, see the submission unit section of [Submission Procedure](../submission/).
 

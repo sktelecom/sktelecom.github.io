@@ -36,7 +36,7 @@ jq empty sbom.json && echo "OK: valid JSON"
 - [ ] 컴포넌트 수가 합리적인가? (직접 의존성만 몇 개인 프로젝트에서 총 컴포넌트 수가 10개 미만이라면 전이적 의존성이 누락되었을 가능성이 높음)
 - [ ] Maven·Gradle 프로젝트를 Syft로만 스캔하지 않았는가? Syft는 `pom.xml`이나 빌드 스크립트의 직접 선언만 읽어 전이 의존성이 빠집니다. cdxgen이나 언어별 CycloneDX 플러그인을 사용하시기 바랍니다.
 - [ ] npm 개발 의존성을 포함해야 하는데 빠지지 않았는가? Syft는 기본값으로 제외하므로 `SYFT_JAVASCRIPT_INCLUDE_DEV_DEPENDENCIES=true`를 지정해야 포함됩니다.
-- [ ] 서버 납품인 경우 OS 패키지가 포함되어 있는가? 애플리케이션 소스만 스캔하면 설치된 rpm/dpkg 패키지가 통째로 빠집니다. 절차는 [SBOM 생성 방법](../creation-guide/#서버-납품)의 서버 납품 절을 참고하세요.
+- [ ] 서버 납품인 경우 OS 패키지가 포함되어 있는가? 애플리케이션 소스만 스캔하면 설치된 rpm/dpkg 패키지가 통째로 빠집니다. 선언 파일과 함께 납품 파일시스템을 한 번 스캔했다면 SBOM 하나에 OS 패키지와 자체 프로그램이 모두 있는지 확인합니다. 절차는 [SBOM 생성 방법](../creation-guide/#서버-납품)의 서버 납품 절을 참고하세요.
 
 ### 4. 식별자 (PURL) 확인
 SK텔레콤 시스템은 PURL로 취약점을 매핑합니다. 가장 중요한 항목입니다.
@@ -82,22 +82,17 @@ jq -r --slurpfile ok purl-types-index.json '
 
 ### BomLens 자동 검증 (권장)
 
-[BomLens](../skt-scanner/)의 SBOM 분석 기능은 위 체크리스트의 2~4번을 포함해 [제출 요구사항](../requirements/)을 자동으로 점검합니다. v1.8.0 이상이 필요합니다.
-
-`bomlens.sh`는 `scan-sbom.sh`의 새 이름입니다. 압축본에 `bomlens.sh`가 없으면 같은 옵션으로 `scan-sbom.sh`를 실행하세요.
+[BomLens](../skt-scanner/)의 SBOM 분석 기능은 위 체크리스트의 2~4번을 포함해 [제출 요구사항](../requirements/)을 자동으로 점검합니다. 제출 전에는 아래처럼 `--conformance-profile skt-submission`을 붙여 SK텔레콤 심사와 같은 기준(PURL 포함률 100%, `pkg:generic` 식별자 없음)으로 확인하시기 바랍니다.
 
 ```bash
 ./scripts/bomlens.sh --project my-app --version 1.0.0 \
-  --analyze "./sbom.json" \
+  --analyze "./my-app_1.0.0_bom.json" \
+  --conformance-profile skt-submission \
   --lang ko \
   --generate-only
 ```
 
 실행하면 `my-app_1.0.0/` 폴더에 적합성 리포트(`my-app_1.0.0_conformance.html`)가 생성됩니다. 리포트가 자동으로 확인하는 항목은 다음과 같습니다.
-
-BomLens로 SBOM을 생성했다면 생성할 때 같은 검사를 거친 적합성 리포트가 함께 만들어지므로, 그 리포트로 제출 전 점검을 할 수 있습니다. 생성 명령에 `--conformance-profile skt-submission`을 붙이면 SK텔레콤 심사 기준으로 확인됩니다. 특히 [자체개발 구성요소](../requirements/#5-자체개발-구성요소)를 선언했다면 생성할 때의 리포트를 기준으로 하세요. `--analyze`로 다시 검사하면 이 구성요소에 PURL 예외가 적용되지 않아 실패로 표시됩니다.
-
-BomLens가 만든 SBOM을 `--analyze`로 다시 검사하려면 `-o`로 다른 결과 폴더를 지정하세요(예: `-o check`). 생성할 때와 같은 결과 폴더, 같은 `--project`와 `--version`으로 실행하면 입력한 SBOM 파일이 이전 실행의 결과로 간주되어 삭제됩니다.
 
 | 검사 항목 | 체크리스트 대응 |
 |-----------|-----------------|
@@ -108,11 +103,11 @@ BomLens가 만든 SBOM을 `--analyze`로 다시 검사하려면 `-o`로 다른 �
 | PURL 보유율, 표준 형식(`pkg:type/name@version`), `pkg:generic` 금지, 규격에 정의된 타입, 네임스페이스 필수 타입의 네임스페이스 | 4. 식별자 (PURL) 확인 |
 | 라이선스·해시 보유율 (권장 항목) | - |
 
-위 표는 BomLens v1.12.1 이상 기준입니다. 이전 버전으로 검증한다면 CycloneDX 1.7로 생성했거나 maven 등 네임스페이스가 필요한 타입을 쓰는 경우에 위 jq 명령으로 함께 확인하시기 바랍니다.
+결과가 fail이면 어떤 컴포넌트가 어느 항목에 미달하는지 목록으로 표시되므로, 해당 부분을 보완해 SBOM을 다시 생성한 뒤 재검증하면 됩니다. 웹 UI(`--ui` 실행 후 SBOM 업로드)에서도 같은 검증을 할 수 있으며, SBOM 업로드에는 이 기준이 기본값으로 적용됩니다. 웹 UI나 데스크톱 앱에서 직접 스캔할 때는 적합성 검사 기준을 SKT 제출 기준으로 바꾸시기 바랍니다.
 
-결과가 fail이면 어떤 컴포넌트가 어느 항목에 미달하는지 목록으로 표시되므로, 해당 부분을 보완해 SBOM을 다시 생성한 뒤 재검증하면 됩니다. 웹 UI(`--ui` 실행 후 SBOM 업로드)에서도 같은 검증을 할 수 있습니다.
+BomLens로 SBOM을 생성했다면 생성할 때 같은 검사를 거친 적합성 리포트가 함께 만들어지므로, 그 리포트로 제출 전 점검을 할 수 있습니다. 생성 명령에 `--conformance-profile skt-submission`을 붙이면 SK텔레콤 심사 기준으로 확인됩니다. 특히 [자체개발 구성요소](../requirements/#5-자체개발-구성요소)를 선언했다면 생성할 때의 리포트를 기준으로 하세요. 소스 스캔으로 만든 SBOM을 `--analyze`로 다시 검사하면 이 구성요소에 PURL 예외가 적용되지 않아 실패로 표시됩니다.
 
-제출 전에는 위 명령에 `--conformance-profile skt-submission`을 추가해서, SK텔레콤 심사와 같은 기준(PURL 포함률 100%, `pkg:generic` 식별자 없음)으로 확인하시기 바랍니다. 웹 UI의 제출 검토 화면은 이 기준을 이미 기본값으로 적용하므로, 이 옵션은 CLI를 직접 실행할 때만 필요합니다.
+BomLens가 만든 SBOM을 `--analyze`로 다시 검사하려면 `-o`로 다른 결과 폴더를 지정하세요(예: `-o check`). 생성할 때와 같은 결과 폴더, 같은 `--project`와 `--version`으로 실행하면 입력한 SBOM 파일이 이전 실행의 결과로 간주되어 삭제됩니다.
 
 ### CycloneDX Validator (스키마 검사)
 

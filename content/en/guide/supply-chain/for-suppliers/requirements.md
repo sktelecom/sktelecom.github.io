@@ -28,7 +28,7 @@ The requirement level of each item. A missing required item leads to rejection. 
 | Metadata (timestamp, generation tool, top-level component) | Required | 2.1 Metadata |
 | Component name and version | Required | 2.2 Component Information |
 | Direct and transitive dependencies | Required | 2.3 Dependency Scope |
-| PURL (Package URL, a standard identifier that points to a software package; `pkg:` form, a type defined by the spec, and no empty namespace where the type requires one) | Required | 3. PURL Compliance |
+| PURL (Package URL, a standard identifier that points to a software package; `pkg:` form, a type defined by the spec, and no empty namespace where the type requires one; section 5 lists the exceptions for first-party components and for vendor binaries that are in no public repository) | Required | 3. PURL Compliance |
 | Dev-only dependencies | Recommended | 2.3 Dependency Scope |
 | License information | Recommended | 4. Sample Documents |
 | First-party components (the executables, libraries, firmware and archives the supplier builds and ships, plus vendor binaries and copied-in source that scans cannot find; with supplier, license and hash) | Recommended | 5. First-Party Components |
@@ -102,13 +102,15 @@ For transitive dependencies to be included accurately, the SBOM must be generate
 - Node.js: Generate after running `npm install` or `yarn install`
 - Go: Generate after running `go mod download`
 
+For npm and Maven projects, BomLens resolves the dependencies itself even before a build. Still, keep a lock file or finish the build first so that the versions recorded are the ones you deliver.
+
 > For how to include transitive dependencies with each tool, refer to [How to Generate an SBOM](../creation-guide/).
 
 ## 3. Package URL (PURL) Compliance
 
 PURL (Package URL) is a standard URL format for uniquely identifying a software package. SK Telecom's vulnerability analysis system operates based on PURL, so a valid PURL must be included for every component.
 
-Here, "component" means an entry in the SBOM's `components` list (an individual library or package); it does not apply to the top-level product itself (the component information in the SBOM's metadata). A first-party component that has a supplier and a SHA-512 hash may also be submitted without a PURL (see [5. First-Party Components](#5-first-party-components)).
+Here, "component" means an entry in the SBOM's `components` list (an individual library or package); it does not apply to the top-level product itself (the component information in the SBOM's metadata). A first-party component that has a supplier and a SHA-512 hash may also be submitted without a PURL (see [5. First-Party Components](#5-first-party-components)). A vendor binary that is in no public repository may also be submitted without one if you give the reason, as described in the same section.
 
 A scan of an image, a binary or firmware can also record entries whose `type` is `file` (an individual file such as an executable or a configuration file) and `operating-system` (the distribution itself, for example `debian 12`). The Package URL specification defines no type for a single file or for a whole distribution, so these two kinds of entries are exempt from the PURL requirement. A file entry is identified by its hash. A package contained in such a file (for example a jar inside an image or a library linked into a binary) still needs its own component with a PURL.
 
@@ -177,6 +179,8 @@ Write the PURL based on the original repository the source was taken from. For s
 *   **Spelling**: If the owner or repository name differs by even one character, it will not match. Check it against the original repository address.
 *   **Source whose origin is unknown or that the analysis system does not know**: A PURL may still not match. In that case, also write the original address, version, and license in the component's description.
 
+BomLens finds C/C++ open source copied into your source tree with the `--identify-vendored` option. It sends file hashes, not the source itself, to an external service (OSSKB) for matching. Check that the names, versions and PURLs it finds match the originals, and list whatever it misses in the [declaration file](#example-declaration-file). See the BomLens guide [Identify bundled open source](https://sktelecom.github.io/bomlens/guides/identify-vendored/).
+
 Only the submitter knows where the source was taken from, so please decide the PURL value yourself by checking the original repository.
 
 > For detailed PURL specifications, refer to the [official Package URL spec](https://github.com/package-url/purl-spec).
@@ -238,7 +242,9 @@ List only the components the scan does not find. Do not list again the open sour
 
 For each component, give the name, version, supplier (a name with a URL or email address) and distribution license, and add a SHA-512 hash for components shipped as files. A license that is not on the SPDX License List, such as your own proprietary license, is written as a name starting with `LicenseRef-` (for example `LicenseRef-ExampleCorp-Proprietary`).
 
-First-party components are not published to a package repository, so they have no PURL. A first-party component that has a supplier and a SHA-512 hash is exempt from the PURL requirement in section 3. Components obtained elsewhere, such as vendor binaries or copied-in source, still need a PURL.
+First-party components are not published to a package repository, so they have no PURL. A first-party component that has a supplier and a SHA-512 hash is exempt from the PURL requirement in section 3. Components that have an original repository, such as copied-in source, still need a PURL.
+
+For a vendor binary that is in no public repository, leave the PURL out and give the supplier, name, version and SHA-512. Do not invent coordinates that no repository has, and do not use `pkg:generic`. In the submission email, give the component name and the reason it has no PURL. The conformance report of a BomLens source scan may show such a component as a failure on the PURL item.
 
 ### Example declaration file
 
@@ -261,10 +267,11 @@ With BomLens, the components the scan cannot find are written into a `sbom-decla
     },
     {
       "type": "library",
-      "name": "vendor-hal",
-      "version": "4.2.0",
-      "supplier": { "name": "Example Chip Vendor", "url": ["https://chip.example.com"] },
-      "licenses": [ { "license": { "id": "BSD-3-Clause" } } ],
+      "name": "cJSON",
+      "version": "1.7.18",
+      "purl": "pkg:github/DaveGamble/cJSON@v1.7.18",
+      "supplier": { "name": "cJSON project", "url": ["https://github.com/DaveGamble/cJSON"] },
+      "licenses": [ { "license": { "id": "MIT" } } ],
       "properties": [
         { "name": "bomlens:origin", "value": "third-party" }
       ]
@@ -273,20 +280,18 @@ With BomLens, the components the scan cannot find are written into a `sbom-decla
 }
 ```
 
-A `first-party` component with no version takes the product version (`--version`). A `third-party` component must give the version you received. A component with no file of its own, such as a HAL compiled into the firmware, is listed without `bomlens:artifact`.
+A `first-party` component with no version takes the product version (`--version`). A `third-party` component must give the version you received. A component with no file of its own, such as cJSON or a HAL compiled into the program, is listed without `bomlens:artifact`.
 
 ### Adding them to the SBOM with BomLens
 
 Run the build first so the artifacts the declaration file points to exist, then scan. BomLens adds the declared components to the SBOM and fills in, from each build artifact, the SHA-512 and SHA-256 hashes, the file name, and whether the file is an executable and whether it is an archive. A `sbom-declared.cdx.json` at the root of the scan target is read without any option; a file elsewhere is passed with `--components` (repeat the option for several files).
-
-`bomlens.sh` is the new name of `scan-sbom.sh`. If your archive has no `bomlens.sh`, run `scan-sbom.sh` with the same options.
 
 ```bash
 make   # builds the artifacts the declaration file points to (e.g. out/bin/media-daemon)
 
 /path/to/scripts/bomlens.sh --project "MediaBox" --version "2.1.0" \
   --components sbom-declared.cdx.json \
-  --generate-only
+  --conformance-profile skt-submission --generate-only
 ```
 
 To check against BSI TR-03183-2, add the options below. `--supplier` records the product's supplier, `--sbom-author` the SBOM author, and `--license` the product's distribution license. If the SBOM does not meet the guideline, `--fail-on-conformance` makes the CI job fail.
@@ -301,9 +306,9 @@ To check against BSI TR-03183-2, add the options below. `--supplier` records the
   --license Apache-2.0
 ```
 
-The scan refuses a declaration file that breaks its rules (for example, a component without `bomlens:origin`, or a build artifact that does not exist), and the CI job fails. The `--components` option and the `bsi-tr-03183-2` profile are available from BomLens v1.14.0. For the file format, the refusal rules, examples by platform (Android, Zephyr, bare-metal firmware, Yocto) and a GitHub Actions example, see the BomLens guide [Declaring your own components](https://sktelecom.github.io/bomlens/guides/declared-components/).
+The scan refuses a declaration file that breaks its rules (for example, a component without `bomlens:origin`, or a build artifact that does not exist), and the CI job fails. For the file format, the refusal rules, examples by platform (Android, Zephyr, bare-metal firmware, Yocto) and a GitHub Actions example, see the BomLens guide [Declaring your own components](https://sktelecom.github.io/bomlens/guides/declared-components/).
 
-For a device that runs your own programs on a Linux distribution, give the same declaration file with `--components` when you scan the firmware image, root filesystem or container image you deliver. `bomlens:artifact` then names the path inside the delivered filesystem, and the hashes are read from the file the device ships. See the BomLens [Linux device SBOM guide](https://sktelecom.github.io/bomlens/guides/linux-device/).
+For a server or device that runs your own programs on a Linux distribution, give the same declaration file with `--components` when you scan the firmware image, root filesystem or container image you deliver. `bomlens:artifact` then names the path inside the delivered filesystem, and the hashes are read from the file the product ships. See the BomLens [Linux device SBOM guide](https://sktelecom.github.io/bomlens/guides/linux-device/).
 
 ## References
 

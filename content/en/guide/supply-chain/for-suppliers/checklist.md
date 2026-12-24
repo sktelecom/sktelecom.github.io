@@ -36,7 +36,7 @@ Missing transitive dependencies are the most common reason for rejection. Be sur
 - [ ] Is the number of components reasonable? (If a project with only a few direct dependencies has fewer than 10 total components, transitive dependencies have likely been omitted)
 - [ ] Did you scan a Maven or Gradle project with Syft alone? Syft reads only what `pom.xml` or the build script declares directly, so transitive dependencies are lost. Use cdxgen or a language-specific CycloneDX plugin.
 - [ ] Are npm development dependencies missing when you need them? Syft excludes them by default; set `SYFT_JAVASCRIPT_INCLUDE_DEV_DEPENDENCIES=true` to include them.
-- [ ] For a server delivery, are the OS packages included? Scanning only the application source drops every installed rpm/dpkg package. See the server delivery section of [How to Generate an SBOM](../creation-guide/#server-delivery) for the procedure.
+- [ ] For a server delivery, are the OS packages included? Scanning only the application source drops every installed rpm/dpkg package. If you scanned the delivered filesystem once with a declaration file, check that the one SBOM holds both the OS packages and your own programs. See the server delivery section of [How to Generate an SBOM](../creation-guide/#server-delivery) for the procedure.
 
 ### 4. Identifier (PURL) Check
 SK Telecom's system maps vulnerabilities by PURL. This is the most important item.
@@ -82,21 +82,16 @@ jq -r --slurpfile ok purl-types-index.json '
 
 ### BomLens Automated Validation (Recommended)
 
-The SBOM analysis feature of [BomLens](../skt-scanner/) automatically checks the [Submission Requirements](../requirements/), covering items 2 through 4 of the checklist above. Version 1.8.0 or later is required.
-
-`bomlens.sh` is the new name of `scan-sbom.sh`. If your archive has no `bomlens.sh`, run `scan-sbom.sh` with the same options.
+The SBOM analysis feature of [BomLens](../skt-scanner/) automatically checks the [Submission Requirements](../requirements/), covering items 2 through 4 of the checklist above. Before submitting, add `--conformance-profile skt-submission` as shown below to apply the same thresholds SK Telecom's review uses: 100% PURL coverage and no `pkg:generic` identifiers.
 
 ```bash
 ./scripts/bomlens.sh --project my-app --version 1.0.0 \
-  --analyze "./sbom.json" \
+  --analyze "./my-app_1.0.0_bom.json" \
+  --conformance-profile skt-submission \
   --generate-only
 ```
 
 Running it produces a conformance report (`my-app_1.0.0_conformance.html`) in the `my-app_1.0.0/` folder. The report automatically verifies the following items.
-
-If you generated the SBOM with BomLens, the run already produced a conformance report from the same checks, so you can use that report for the pre-submission check. Add `--conformance-profile skt-submission` to the generation command to check against SK Telecom's review criteria. In particular, if you declared [first-party components](../requirements/#5-first-party-components), rely on the report from generation: re-checking with `--analyze` does not apply the PURL exemption to those components, so they show as failures.
-
-To re-check a BomLens-generated SBOM with `--analyze`, give it a different output folder with `-o` (e.g., `-o check`). If you run it with the same output folder, `--project`, and `--version` as the generation run, the input SBOM file is treated as an earlier result and deleted.
 
 | Check | Checklist Item |
 |-------|----------------|
@@ -107,11 +102,11 @@ To re-check a BomLens-generated SBOM with `--analyze`, give it a different outpu
 | PURL coverage, standard format (`pkg:type/name@version`), no `pkg:generic`, a type the specification defines, and the namespace for types that require one | 4. Identifier (PURL) Check |
 | License and hash coverage (recommended items) | - |
 
-The table above describes BomLens v1.12.1 and later. If you validate with an earlier release and your SBOM is CycloneDX 1.7, or uses maven and other types that require a namespace, check those with the jq commands above as well.
+If the result is fail, the report lists which components fall short on which item, so you can fix those parts, regenerate the SBOM, and validate again. The same validation is available in the web UI (run with `--ui` and upload the SBOM), where an uploaded SBOM uses these criteria by default. When you scan directly in the web UI or the desktop app, set the conformance profile to SKT submission.
 
-If the result is fail, the report lists which components fall short on which item, so you can fix those parts, regenerate the SBOM, and validate again. The same validation is available in the web UI (run with `--ui` and upload the SBOM).
+If you generated the SBOM with BomLens, the run already produced a conformance report from the same checks, so you can use that report for the pre-submission check. Add `--conformance-profile skt-submission` to the generation command to check against SK Telecom's review criteria. In particular, if you declared [first-party components](../requirements/#5-first-party-components), rely on the report from generation: re-checking an SBOM made by a source scan with `--analyze` does not apply the PURL exemption to those components, so they show as failures.
 
-Before submitting, add `--conformance-profile skt-submission` to the command above to apply the same stricter thresholds SK Telecom's review uses: 100% PURL coverage and no `pkg:generic` identifiers. The web UI's submission-review screen already applies this profile by default, so the flag only matters when you run the CLI directly.
+To re-check a BomLens-generated SBOM with `--analyze`, give it a different output folder with `-o` (e.g., `-o check`). If you run it with the same output folder, `--project`, and `--version` as the generation run, the input SBOM file is treated as an earlier result and deleted.
 
 ### CycloneDX Validator (Schema Check)
 
