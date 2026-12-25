@@ -11,9 +11,9 @@ description: >
 
 BomLens는 공급사가 Docker 환경에서 SK텔레콤 정책에 맞는 산출물을 생성할 수 있는 오픈소스 도구입니다. 로컬에 언어별 도구를 따로 설치하지 않아도 여러 언어를 분석해 CycloneDX(JSON) 산출물을 만듭니다.
 
-이 페이지는 제출과 관련된 산출물과 제출 전 점검만 다룹니다. 설치, 실행 방법, 전체 옵션, 웹 UI 등 사용법은 아래 BomLens 문서가 정본입니다. 이 가이드는 BomLens v1.17.0 이상을 기준으로 하므로 [최신 릴리스](https://github.com/sktelecom/bomlens/releases/latest)를 사용하시기 바랍니다.
+이 페이지는 제출과 관련된 산출물과 제출 전 점검만 다룹니다. 설치, 실행 방법, 전체 옵션, 웹 UI 등 사용법은 아래 BomLens 문서가 정본입니다. 이 가이드는 BomLens v1.17.0 이상을 기준으로 하므로 [최신 릴리스](https://github.com/OWASP/bomlens/releases/latest)를 사용하시기 바랍니다.
 
-> [github.com/sktelecom/bomlens](https://github.com/sktelecom/bomlens)
+> [github.com/OWASP/bomlens](https://github.com/OWASP/bomlens)
 >
 > 버그 제보, 기능 제안, Pull Request 기여를 환영합니다.
 
@@ -29,7 +29,7 @@ BomLens는 공급사가 Docker 환경에서 SK텔레콤 정책에 맞는 산출�
 | 오픈소스위험분석보고서 | `{프로젝트}_{버전}_risk-report.{md,html}` | 라이선스와 취약점 위험 집계 |
 | 적합성 리포트 | `{프로젝트}_{버전}_conformance.{json,md,html}` | 제출 품질 기준 충족 여부와 누락 항목 |
 
-적합성 리포트는 BomLens가 제출된 SBOM에 적용하는 것과 같은 검사의 결과이므로, 제출 전 점검에 그대로 쓸 수 있습니다. 생성 명령에 `--conformance-profile skt-submission`을 붙이면 SK텔레콤 심사 기준(PURL 포함률 100%, `pkg:generic` 없음)으로 확인됩니다. 이 옵션이 없으면 더 느슨한 기본 기준으로 판정하므로 제출용 스캔에는 항상 붙이시기 바랍니다. 데스크톱 앱과 웹 UI에서는 스캔 설정의 출력 형식에서 적합성 검사 기준을 SKT 제출 기준으로 바꿉니다([직접 만든 SBOM을 제출할 때](https://sktelecom.github.io/bomlens/ko/guides/supplier-sbom/)).
+적합성 리포트는 BomLens가 제출된 SBOM에 적용하는 것과 같은 검사의 결과이므로, 제출 전 점검에 그대로 쓸 수 있습니다. 생성 명령에 `--conformance-profile skt-submission`을 붙이면 SK텔레콤 심사 기준(PURL 포함률 100%, `pkg:generic` 없음)으로 확인됩니다. 이 옵션이 없으면 더 느슨한 기본 기준으로 판정하므로 제출용 스캔에는 항상 붙이시기 바랍니다. 데스크톱 앱과 웹 UI에서는 스캔 설정의 출력 형식에서 적합성 검사 기준을 SKT 제출 기준으로 바꿉니다([직접 만든 SBOM을 제출할 때](https://owasp.github.io/bomlens/ko/guides/supplier-sbom/)).
 
 ```bash
 # --target에 스캔할 소스 폴더를 지정한다. 생략하면 현재 폴더를 스캔한다
@@ -55,7 +55,7 @@ scripts\bomlens.bat --project myserver --version 1.0.0 --target C:\work\app-sour
 
 ## 시작하기
 
-BomLens는 Docker 위에서 동작하므로 Docker 엔진 20.10 이상이 필요합니다. 설치와 첫 SBOM 생성은 [시작하기](https://sktelecom.github.io/bomlens/ko/start/first-scan/)를, 명령줄이 익숙하지 않다면 설치형 앱과 웹 UI를 안내하는 [명령줄 없이 시작하기](https://sktelecom.github.io/bomlens/ko/start/no-cli/)를 따릅니다. 제출 전까지는 `--generate-only` 옵션으로 로컬에 파일만 생성하기를 권장합니다.
+BomLens는 Docker 위에서 동작하므로 Docker 엔진 20.10 이상이 필요합니다. 설치와 첫 SBOM 생성은 [시작하기](https://owasp.github.io/bomlens/ko/start/first-scan/)를, 명령줄이 익숙하지 않다면 설치형 앱과 웹 UI를 안내하는 [명령줄 없이 시작하기](https://owasp.github.io/bomlens/ko/start/no-cli/)를 따릅니다. 제출 전까지는 `--generate-only` 옵션으로 로컬에 파일만 생성하기를 권장합니다.
 
 ## 더 알아보기
 
@@ -63,12 +63,12 @@ BomLens는 Docker 위에서 동작하므로 Docker 엔진 20.10 이상이 필요
 
 | 주제 | 문서 |
 |------|------|
-| 설치, 첫 SBOM, 웹 UI | [시작하기](https://sktelecom.github.io/bomlens/ko/start/first-scan/) |
-| 전체 옵션, 언어별, CI/CD | [CLI 레퍼런스](https://sktelecom.github.io/bomlens/ko/reference/cli/) |
-| 입력 형태별 시나리오 | [입력 시나리오](https://sktelecom.github.io/bomlens/ko/guides/by-input/) |
-| 고지문·보안 보고서 | [리포트 가이드](https://sktelecom.github.io/bomlens/ko/guides/reports/) |
-| 서버(OS + 애플리케이션) 납품 | [서버 납품 가이드](https://sktelecom.github.io/bomlens/ko/guides/server-delivery/) |
-| 리눅스 서버와 장비(배포판 + 자체 프로그램) 납품 | [리눅스 장비 SBOM 가이드](https://sktelecom.github.io/bomlens/ko/guides/linux-device/) |
+| 설치, 첫 SBOM, 웹 UI | [시작하기](https://owasp.github.io/bomlens/ko/start/first-scan/) |
+| 전체 옵션, 언어별, CI/CD | [CLI 레퍼런스](https://owasp.github.io/bomlens/ko/reference/cli/) |
+| 입력 형태별 시나리오 | [입력 시나리오](https://owasp.github.io/bomlens/ko/guides/by-input/) |
+| 고지문·보안 보고서 | [리포트 가이드](https://owasp.github.io/bomlens/ko/guides/reports/) |
+| 서버(OS + 애플리케이션) 납품 | [서버 납품 가이드](https://owasp.github.io/bomlens/ko/guides/server-delivery/) |
+| 리눅스 서버와 장비(배포판 + 자체 프로그램) 납품 | [리눅스 장비 SBOM 가이드](https://owasp.github.io/bomlens/ko/guides/linux-device/) |
 
 ## 다음 단계
 

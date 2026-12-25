@@ -30,7 +30,7 @@ SK텔레콤이 만든 SBOM 생성 도구입니다. 소스코드, 컨테이너 �
 제출 전에는 `--conformance-profile skt-submission` 옵션으로 SK텔레콤 심사 기준(PURL 포함률 100% 등)을 미리 확인하시기 바랍니다. 자세한 내용은 [검증 체크리스트](../checklist/)를 참고하세요. 스캔 중 오류가 나거나 결과가 이상하면 [자주 발생하는 반려 사유](../rejection-reasons/)에서 비슷한 사례를 먼저 확인하시기 바랍니다.
 
 - 사용법: [BomLens](../skt-scanner/) (Windows는 `bomlens.sh` 대신 `scripts\bomlens.bat`나 데스크톱 앱을 씁니다. 설치 방법도 이 페이지에 있습니다)
-- GitHub: [https://github.com/sktelecom/bomlens](https://github.com/sktelecom/bomlens)
+- GitHub: [https://github.com/OWASP/bomlens](https://github.com/OWASP/bomlens)
 
 BomLens로 처리되지 않는 경우이거나 오픈소스 도구를 직접 조합해서 쓰려면 아래를 참고하시기 바랍니다.
 
@@ -258,7 +258,7 @@ Debian, Ubuntu, RHEL, Yocto 같은 리눅스 배포판 위에 공급사가 만�
   --conformance-profile skt-submission --generate-only
 ```
 
-선언 파일 형식, 동작 중인 장비에서 파일시스템을 가져오는 방법, 확인 절차는 BomLens의 [리눅스 장비 SBOM 가이드](https://sktelecom.github.io/bomlens/ko/guides/linux-device/)를 참고하세요.
+선언 파일 형식, 동작 중인 장비에서 파일시스템을 가져오는 방법, 확인 절차는 BomLens의 [리눅스 장비 SBOM 가이드](https://owasp.github.io/bomlens/ko/guides/linux-device/)를 참고하세요.
 
 ### 층별로 제출
 
