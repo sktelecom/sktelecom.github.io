@@ -84,13 +84,13 @@ recommendation, not a regulation.
 
 ## Producing an AI SBOM
 
-Give [BomLens](https://github.com/sktelecom/bomlens), SK Telecom's open-source SBOM generator, a
+Give [BomLens](https://github.com/OWASP/bomlens), SK Telecom's open-source SBOM generator, a
 model id and it reads the model card, builds a CycloneDX AI SBOM, and reports G7 element coverage
 alongside the regulatory mapping. (It reads the model card and the repository metadata; it does not
 download the weight files themselves.)
 
 - Setup, usage and how to read the reports are covered in the
-  [BomLens AI model guide](https://sktelecom.github.io/bomlens/guides/ai-model/).
+  [BomLens AI model guide](https://owasp.github.io/bomlens/guides/ai-model/).
 - It needs a Docker engine, and pulls the AI-model scanning image (about 3.5 GB) once.
 - The command below assumes BomLens is already installed.
 
@@ -106,7 +106,7 @@ A private repository needs a token with read access.
 - Create a read-scoped token under Access Tokens in your Hugging Face account settings. A
   fine-grained token needs read access to that repository granted explicitly.
 - How to pass it as `HF_TOKEN`, and what a gated repository additionally requires, are in
-  [Private and gated models](https://sktelecom.github.io/bomlens/guides/ai-model/#private-and-gated-models).
+  [Private and gated models](https://owasp.github.io/bomlens/guides/ai-model/#private-and-gated-models).
 
 You get:
 
@@ -125,7 +125,7 @@ move the verdict. Read the covered count and the gap count separately.
 - Gaps come in two kinds: those you close by writing in the model card, and those a person has to
   judge. Start with the first kind.
 - To see what a report looks like before running anything, open the
-  [conformance report](https://sktelecom.github.io/bomlens/samples/aether-7b-5attn_conformance.html)
+  [conformance report](https://owasp.github.io/bomlens/samples/aether-7b-5attn_conformance.html)
   from a sample model scan. It opens with coverage per cluster and the licences flagged for review,
   then works down to the per-check verdicts.
 
@@ -134,7 +134,7 @@ move the verdict. Read the covered count and the gap count separately.
 - [Model card](../model-card/) — the input to an AI SBOM
 - [Pre-release checklist](../checklist/) — what to confirm before release
 - [What is an SBOM](/guide/supply-chain/sbom/what-is-sbom/) — SBOMs in general
-- [BomLens AI model guide](https://sktelecom.github.io/bomlens/guides/ai-model/) — setup, usage, reading the reports
+- [BomLens AI model guide](https://owasp.github.io/bomlens/guides/ai-model/) — setup, usage, reading the reports
 - [BomLens](/guide/supply-chain/for-suppliers/skt-scanner/) — the tool, and its supplier-facing usage
 
 ## References

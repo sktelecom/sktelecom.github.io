@@ -179,7 +179,7 @@ Write the PURL based on the original repository the source was taken from. For s
 *   **Spelling**: If the owner or repository name differs by even one character, it will not match. Check it against the original repository address.
 *   **Source whose origin is unknown or that the analysis system does not know**: A PURL may still not match. In that case, also write the original address, version, and license in the component's description.
 
-BomLens finds C/C++ open source copied into your source tree with the `--identify-vendored` option. It sends file hashes, not the source itself, to an external service (OSSKB) for matching. Check that the names, versions and PURLs it finds match the originals, and list whatever it misses in the [declaration file](#example-declaration-file). See the BomLens guide [Identify bundled open source](https://sktelecom.github.io/bomlens/guides/identify-vendored/).
+BomLens finds C/C++ open source copied into your source tree with the `--identify-vendored` option. It sends file hashes, not the source itself, to an external service (OSSKB) for matching. Check that the names, versions and PURLs it finds match the originals, and list whatever it misses in the [declaration file](#example-declaration-file). See the BomLens guide [Identify bundled open source](https://owasp.github.io/bomlens/guides/identify-vendored/).
 
 Only the submitter knows where the source was taken from, so please decide the PURL value yourself by checking the original repository.
 
@@ -308,9 +308,9 @@ To check against BSI TR-03183-2, add the options below. `--supplier` records the
   --license Apache-2.0
 ```
 
-The scan refuses a declaration file that breaks its rules (for example, a component without `bomlens:origin`, or a build artifact that does not exist), and the CI job fails. For the file format, the refusal rules, examples by platform (Android, Zephyr, bare-metal firmware, Yocto) and a GitHub Actions example, see the BomLens guide [Declaring your own components](https://sktelecom.github.io/bomlens/guides/declared-components/).
+The scan refuses a declaration file that breaks its rules (for example, a component without `bomlens:origin`, or a build artifact that does not exist), and the CI job fails. For the file format, the refusal rules, examples by platform (Android, Zephyr, bare-metal firmware, Yocto) and a GitHub Actions example, see the BomLens guide [Declaring your own components](https://owasp.github.io/bomlens/guides/declared-components/).
 
-For a server or device that runs your own programs on a Linux distribution, give the same declaration file with `--components` when you scan the firmware image, root filesystem or container image you deliver. `bomlens:artifact` then names the path inside the delivered filesystem, and the hashes are read from the file the product ships. See the BomLens [Linux device SBOM guide](https://sktelecom.github.io/bomlens/guides/linux-device/).
+For a server or device that runs your own programs on a Linux distribution, give the same declaration file with `--components` when you scan the firmware image, root filesystem or container image you deliver. `bomlens:artifact` then names the path inside the delivered filesystem, and the hashes are read from the file the product ships. See the BomLens [Linux device SBOM guide](https://owasp.github.io/bomlens/guides/linux-device/).
 
 ## References
 

@@ -3,7 +3,7 @@ title: "BomLens"
 linkTitle: "BomLens"
 weight: 7
 type: docs
-github: "https://github.com/sktelecom/bomlens"
+github: "https://github.com/OWASP/bomlens"
 techs: ["Supply Chain", "Security", "Compliance"]
 description: >
   공급망 보안을 위한 SBOM 자동 생성 및 오픈소스 리스크 분석 도구
@@ -18,7 +18,7 @@ BomLens는 소프트웨어의 구성 요소를 분석해 CycloneDX 1.6 형식의
 
 * 개발: SK텔레콤
 * 라이선스: Apache License 2.0
-* GitHub: [https://github.com/sktelecom/bomlens](https://github.com/sktelecom/bomlens)
+* GitHub: [https://github.com/OWASP/bomlens](https://github.com/OWASP/bomlens)
 * 컨테이너 이미지: `ghcr.io/sktelecom/bomlens`
 
 ## 주요 특징
@@ -54,7 +54,7 @@ Docker 엔진(20.10 이상)이 필요합니다. Windows에서는 무료인 [Ranc
 ### 준비
 
 ```bash
-git clone https://github.com/sktelecom/bomlens.git
+git clone https://github.com/OWASP/bomlens.git
 cd bomlens
 docker pull ghcr.io/sktelecom/bomlens:latest
 ```
@@ -91,8 +91,8 @@ Apache License 2.0 - 상업적 사용 가능
 
 ## 리소스
 
-* GitHub: [https://github.com/sktelecom/bomlens](https://github.com/sktelecom/bomlens)
-* 시작하기: [첫 스캔](https://sktelecom.github.io/bomlens/ko/start/first-scan/)
-* 결과 확인: [보고서 가이드](https://sktelecom.github.io/bomlens/ko/guides/reports/)
-* 데스크톱 앱 다운로드: [Releases](https://github.com/sktelecom/bomlens/releases)
-* 이슈: [GitHub Issues](https://github.com/sktelecom/bomlens/issues)
+* GitHub: [https://github.com/OWASP/bomlens](https://github.com/OWASP/bomlens)
+* 시작하기: [첫 스캔](https://owasp.github.io/bomlens/ko/start/first-scan/)
+* 결과 확인: [보고서 가이드](https://owasp.github.io/bomlens/ko/guides/reports/)
+* 데스크톱 앱 다운로드: [Releases](https://github.com/OWASP/bomlens/releases)
+* 이슈: [GitHub Issues](https://github.com/OWASP/bomlens/issues)
