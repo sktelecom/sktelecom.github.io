@@ -105,7 +105,7 @@ jq -r --slurpfile ok purl-types-index.json '
 
 결과가 fail이면 어떤 컴포넌트가 어느 항목에 미달하는지 목록으로 표시되므로, 해당 부분을 보완해 SBOM을 다시 생성한 뒤 재검증하면 됩니다. 웹 UI(`--ui` 실행 후 SBOM 업로드)에서도 같은 검증을 할 수 있으며, SBOM 업로드에는 이 기준이 기본값으로 적용됩니다. 웹 UI나 데스크톱 앱에서 직접 스캔할 때는 적합성 검사 기준을 SKT 제출 기준으로 바꾸시기 바랍니다.
 
-BomLens로 SBOM을 생성했다면 생성할 때 같은 검사를 거친 적합성 리포트가 함께 만들어지므로, 그 리포트로 제출 전 점검을 할 수 있습니다. 생성 명령에 `--conformance-profile skt-submission`을 붙이면 SK텔레콤 심사 기준으로 확인됩니다. 특히 [자체개발 구성요소](../requirements/#5-자체개발-구성요소)를 선언했다면 생성할 때의 리포트를 기준으로 하세요. 소스 스캔으로 만든 SBOM을 `--analyze`로 다시 검사하면 이 구성요소에 PURL 예외가 적용되지 않아 실패로 표시됩니다.
+BomLens로 SBOM을 생성했다면 생성할 때 같은 검사를 거친 적합성 리포트가 함께 만들어지므로, 그 리포트로 제출 전 점검을 할 수 있습니다. 생성 명령에 `--conformance-profile skt-submission`을 붙이면 SK텔레콤 심사 기준으로 확인됩니다. [자체개발 구성요소](../requirements/#5-자체개발-구성요소)를 선언한 SBOM을 `--analyze`로 다시 검사할 때도 `--conformance-profile skt-submission`을 붙이세요. 이 기준에서는 생성할 때와 같은 PURL 예외가 적용됩니다(BomLens v1.17.0 이상). 옵션을 빼거나 다른 기준을 지정하면 `--analyze`에서 예외가 적용되지 않아 이 구성요소가 PURL이 없는 것으로 표시됩니다.
 
 BomLens가 만든 SBOM을 `--analyze`로 다시 검사하려면 `-o`로 다른 결과 폴더를 지정하세요(예: `-o check`). 생성할 때와 같은 결과 폴더, 같은 `--project`와 `--version`으로 실행하면 입력한 SBOM 파일이 이전 실행의 결과로 간주되어 삭제됩니다.
 
