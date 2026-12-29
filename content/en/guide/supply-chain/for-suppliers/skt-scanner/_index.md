@@ -11,9 +11,9 @@ description: >
 
 BomLens is an open source tool that lets suppliers generate deliverables that meet SK Telecom policy in a Docker environment. You do not need to install per-language tools locally; it analyzes multiple languages and produces a CycloneDX (JSON) deliverable.
 
-This page covers only the deliverables and the pre-submission check. For installation, how to run it, the full set of options, and the web UI, the BomLens documentation below is the authoritative source. This guide assumes BomLens v1.17.0 or later, so use the [latest release](https://github.com/sktelecom/bomlens/releases/latest).
+This page covers only the deliverables and the pre-submission check. For installation, how to run it, the full set of options, and the web UI, the BomLens documentation below is the authoritative source. This guide assumes BomLens v1.17.0 or later, so use the [latest release](https://github.com/OWASP/bomlens/releases/latest).
 
-> [github.com/sktelecom/bomlens](https://github.com/sktelecom/bomlens)
+> [github.com/OWASP/bomlens](https://github.com/OWASP/bomlens)
 >
 > Bug reports, feature suggestions, and Pull Request contributions are welcome.
 
@@ -29,7 +29,7 @@ A run generates the following deliverables by default in a `{project}_{version}/
 | Open Source Risk Analysis Report | `{project}_{version}_risk-report.{md,html}` | Aggregation of license and vulnerability risks |
 | Conformance Report | `{project}_{version}_conformance.{json,md,html}` | Whether the submission quality criteria are met, and what is missing |
 
-The conformance report comes from the same checks BomLens applies to a submitted SBOM, so you can use it as is for the pre-submission check. Add `--conformance-profile skt-submission` to the generation command to check against SK Telecom's review criteria (100% PURL coverage, no `pkg:generic`). Without this option the report uses looser default criteria, so always add it to a scan you intend to submit. In the desktop app and the web UI, open **Output format** in the scan settings and set **Conformance profile** to SKT submission ([Submitting an SBOM you made](https://sktelecom.github.io/bomlens/guides/supplier-sbom/)).
+The conformance report comes from the same checks BomLens applies to a submitted SBOM, so you can use it as is for the pre-submission check. Add `--conformance-profile skt-submission` to the generation command to check against SK Telecom's review criteria (100% PURL coverage, no `pkg:generic`). Without this option the report uses looser default criteria, so always add it to a scan you intend to submit. In the desktop app and the web UI, open **Output format** in the scan settings and set **Conformance profile** to SKT submission ([Submitting an SBOM you made](https://owasp.github.io/bomlens/guides/supplier-sbom/)).
 
 ```bash
 # --target is the source folder to scan. Without it, the current folder is scanned
@@ -55,7 +55,7 @@ See whether the SBOM passes in the conformance report made along with it, or on 
 
 ## Getting Started
 
-BomLens runs on Docker, so Docker Engine 20.10 or later is required. For installation and your first SBOM, follow [Getting started](https://sktelecom.github.io/bomlens/start/first-scan/); if you are not comfortable with the command line, see [Getting started without the command line](https://sktelecom.github.io/bomlens/start/no-cli/) for the installer app and the web UI. Until you submit, we recommend using the `--generate-only` option so files are created only locally.
+BomLens runs on Docker, so Docker Engine 20.10 or later is required. For installation and your first SBOM, follow [Getting started](https://owasp.github.io/bomlens/start/first-scan/); if you are not comfortable with the command line, see [Getting started without the command line](https://owasp.github.io/bomlens/start/no-cli/) for the installer app and the web UI. Until you submit, we recommend using the `--generate-only` option so files are created only locally.
 
 ## Learn More
 
@@ -63,12 +63,12 @@ The authoritative source for using the tool is the repository documentation.
 
 | Topic | Document |
 |------|------|
-| Installation, first SBOM, web UI | [Getting started](https://sktelecom.github.io/bomlens/start/first-scan/) |
-| Full options, by language, CI/CD | [CLI reference](https://sktelecom.github.io/bomlens/reference/cli/) |
-| Scenarios by input form | [Input scenarios](https://sktelecom.github.io/bomlens/guides/by-input/) |
-| Notice & security reports | [Reports guide](https://sktelecom.github.io/bomlens/guides/reports/) |
-| Server (OS + application) delivery | [Server delivery guide](https://sktelecom.github.io/bomlens/guides/server-delivery/) |
-| Linux server or device (distribution + your own programs) delivery | [Linux device SBOM guide](https://sktelecom.github.io/bomlens/guides/linux-device/) |
+| Installation, first SBOM, web UI | [Getting started](https://owasp.github.io/bomlens/start/first-scan/) |
+| Full options, by language, CI/CD | [CLI reference](https://owasp.github.io/bomlens/reference/cli/) |
+| Scenarios by input form | [Input scenarios](https://owasp.github.io/bomlens/guides/by-input/) |
+| Notice & security reports | [Reports guide](https://owasp.github.io/bomlens/guides/reports/) |
+| Server (OS + application) delivery | [Server delivery guide](https://owasp.github.io/bomlens/guides/server-delivery/) |
+| Linux server or device (distribution + your own programs) delivery | [Linux device SBOM guide](https://owasp.github.io/bomlens/guides/linux-device/) |
 
 ## Next Steps
 

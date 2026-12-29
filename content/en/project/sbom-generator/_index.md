@@ -3,7 +3,7 @@ title: "BomLens"
 linkTitle: "BomLens"
 weight: 7
 type: docs
-github: "https://github.com/sktelecom/bomlens"
+github: "https://github.com/OWASP/bomlens"
 techs: ["Supply Chain", "Security", "Compliance"]
 description: >
   Automated SBOM generation and open-source risk analysis for supply chain security
@@ -18,7 +18,7 @@ BomLens is a supply chain security tool that analyzes the components of your sof
 
 * Developer: SK Telecom
 * License: Apache License 2.0
-* GitHub: [https://github.com/sktelecom/bomlens](https://github.com/sktelecom/bomlens)
+* GitHub: [https://github.com/OWASP/bomlens](https://github.com/OWASP/bomlens)
 * Container image: `ghcr.io/sktelecom/bomlens`
 
 ## Key Features
@@ -54,7 +54,7 @@ A Docker engine (20.10 or later) is required. On Windows, the free [Rancher Desk
 ### Setup
 
 ```bash
-git clone https://github.com/sktelecom/bomlens.git
+git clone https://github.com/OWASP/bomlens.git
 cd bomlens
 docker pull ghcr.io/sktelecom/bomlens:latest
 ```
@@ -91,8 +91,8 @@ Apache License 2.0 - Commercial use allowed
 
 ## Resources
 
-* GitHub: [https://github.com/sktelecom/bomlens](https://github.com/sktelecom/bomlens)
-* Getting started: [First scan](https://sktelecom.github.io/bomlens/start/first-scan/)
-* Reading results: [Reports guide](https://sktelecom.github.io/bomlens/guides/reports/)
-* Desktop app download: [Releases](https://github.com/sktelecom/bomlens/releases)
-* Issues: [GitHub Issues](https://github.com/sktelecom/bomlens/issues)
+* GitHub: [https://github.com/OWASP/bomlens](https://github.com/OWASP/bomlens)
+* Getting started: [First scan](https://owasp.github.io/bomlens/start/first-scan/)
+* Reading results: [Reports guide](https://owasp.github.io/bomlens/guides/reports/)
+* Desktop app download: [Releases](https://github.com/OWASP/bomlens/releases)
+* Issues: [GitHub Issues](https://github.com/OWASP/bomlens/issues)

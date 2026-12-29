@@ -30,7 +30,7 @@ BomLens is an SBOM generation tool built by SK Telecom. It scans source code, co
 Before submission, verify against SK Telecom's own review criteria (100% PURL coverage and more) with the `--conformance-profile skt-submission` option. See the [Validation Checklist](../checklist/) for details. If a scan errors out or the result looks wrong, check [Common Rejection Reasons](../rejection-reasons/) for a similar case first.
 
 - Usage: [BomLens](../skt-scanner/) (on Windows, use `scripts\bomlens.bat` or the desktop app instead of `bomlens.sh`; installation is covered on that page too)
-- GitHub: [https://github.com/sktelecom/bomlens](https://github.com/sktelecom/bomlens)
+- GitHub: [https://github.com/OWASP/bomlens](https://github.com/OWASP/bomlens)
 
 If BomLens does not cover your case, or you prefer to combine open source tools directly, see below.
 
@@ -259,7 +259,7 @@ The scan lists the executables and libraries that belong to no package and are n
   --conformance-profile skt-submission --generate-only
 ```
 
-For the declaration format, how to copy the filesystem off a running device and what to check, see the BomLens [Linux device SBOM guide](https://sktelecom.github.io/bomlens/guides/linux-device/).
+For the declaration format, how to copy the filesystem off a running device and what to check, see the BomLens [Linux device SBOM guide](https://owasp.github.io/bomlens/guides/linux-device/).
 
 ### Submit each layer
 

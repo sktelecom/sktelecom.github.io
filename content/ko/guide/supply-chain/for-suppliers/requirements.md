@@ -179,7 +179,7 @@ PURL(Package URL)은 소프트웨어 패키지를 고유하게 식별하기 위�
 *   **철자**: 소유자와 저장소 이름이 한 글자라도 다르면 매칭되지 않습니다. 원본 저장소 주소와 대조해 확인하시기 바랍니다.
 *   **원본을 알 수 없거나 분석 시스템에 없는 소스**: PURL을 적어도 매칭되지 않을 수 있습니다. 이 경우 원본 주소, 버전, 라이선스를 컴포넌트 설명에 함께 적어 주시기 바랍니다.
 
-BomLens는 `--identify-vendored` 옵션으로 소스에 복사해 넣은 C/C++ 오픈소스를 찾아 줍니다. 이 옵션은 소스 내용이 아니라 파일 해시를 외부 서비스(OSSKB)로 보내 대조합니다. 찾은 결과의 이름, 버전, PURL이 원본과 맞는지 확인하고, 찾지 못한 것은 [선언 파일](#선언-파일-예시)에 적습니다. 자세한 내용은 BomLens의 [번들된 오픈소스 식별](https://sktelecom.github.io/bomlens/ko/guides/identify-vendored/)을 참고하세요.
+BomLens는 `--identify-vendored` 옵션으로 소스에 복사해 넣은 C/C++ 오픈소스를 찾아 줍니다. 이 옵션은 소스 내용이 아니라 파일 해시를 외부 서비스(OSSKB)로 보내 대조합니다. 찾은 결과의 이름, 버전, PURL이 원본과 맞는지 확인하고, 찾지 못한 것은 [선언 파일](#선언-파일-예시)에 적습니다. 자세한 내용은 BomLens의 [번들된 오픈소스 식별](https://owasp.github.io/bomlens/ko/guides/identify-vendored/)을 참고하세요.
 
 소스를 어디서 가져왔는지는 제출하시는 쪽에서만 알 수 있으므로, PURL 값은 원본 저장소를 확인해 직접 정해 주시기 바랍니다.
 
@@ -308,9 +308,9 @@ BSI TR-03183-2 기준 검사가 필요하면 다음 옵션을 더합니다. `--s
   --license Apache-2.0
 ```
 
-선언 파일 규칙에 맞지 않는 파일(예: `bomlens:origin`이 없거나, 가리킨 빌드 산출물이 없는 경우)은 스캔이 거부하고 CI 작업이 실패합니다. 파일 형식과 거부 규칙, 플랫폼별 예시(Android, Zephyr, 베어메탈 펌웨어, Yocto), GitHub Actions 예시는 BomLens의 [자체 구성요소 선언](https://sktelecom.github.io/bomlens/ko/guides/declared-components/) 가이드를 참고하세요.
+선언 파일 규칙에 맞지 않는 파일(예: `bomlens:origin`이 없거나, 가리킨 빌드 산출물이 없는 경우)은 스캔이 거부하고 CI 작업이 실패합니다. 파일 형식과 거부 규칙, 플랫폼별 예시(Android, Zephyr, 베어메탈 펌웨어, Yocto), GitHub Actions 예시는 BomLens의 [자체 구성요소 선언](https://owasp.github.io/bomlens/ko/guides/declared-components/) 가이드를 참고하세요.
 
-리눅스 배포판 위에 자체 프로그램을 올린 서버나 장비는 납품하는 펌웨어 이미지, 루트 파일시스템, 컨테이너 이미지를 스캔할 때 같은 선언 파일을 `--components`로 지정합니다. 이때 `bomlens:artifact`에는 납품 파일시스템 안의 경로를 적고, 해시는 제품에 실제로 들어가는 파일에서 읽습니다. 자세한 내용은 BomLens의 [리눅스 장비 SBOM 가이드](https://sktelecom.github.io/bomlens/ko/guides/linux-device/)를 참고하세요.
+리눅스 배포판 위에 자체 프로그램을 올린 서버나 장비는 납품하는 펌웨어 이미지, 루트 파일시스템, 컨테이너 이미지를 스캔할 때 같은 선언 파일을 `--components`로 지정합니다. 이때 `bomlens:artifact`에는 납품 파일시스템 안의 경로를 적고, 해시는 제품에 실제로 들어가는 파일에서 읽습니다. 자세한 내용은 BomLens의 [리눅스 장비 SBOM 가이드](https://owasp.github.io/bomlens/ko/guides/linux-device/)를 참고하세요.
 
 ## 참고 자료
 

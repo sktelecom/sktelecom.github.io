@@ -79,11 +79,11 @@ Elements"를 공동 발행했습니다. 독일 BSI와 이탈리아 ACN이 작업
 
 ## AI SBOM 생성 방법
 
-SK텔레콤이 공개한 오픈소스인 [BomLens](https://github.com/sktelecom/bomlens)에 모델 id를 주면
+SK텔레콤이 공개한 오픈소스인 [BomLens](https://github.com/OWASP/bomlens)에 모델 id를 주면
 모델 카드를 읽어 CycloneDX(SBOM 표준 형식) 형식의 AI SBOM을 만들고, G7 요소 충족도와 규제 대응
 관계를 함께 정리합니다. (모델 가중치 파일 전체를 내려받지 않고 모델 카드와 저장소 정보를 조회)
 
-- 설치와 실행 방법, 보고서를 읽는 방법은 [BomLens AI 모델 가이드](https://sktelecom.github.io/bomlens/ko/guides/ai-model/)에
+- 설치와 실행 방법, 보고서를 읽는 방법은 [BomLens AI 모델 가이드](https://owasp.github.io/bomlens/ko/guides/ai-model/)에
   있습니다.
 - Docker 엔진이 필요하고, AI 모델 스캔용 이미지(약 3.5GB)를 처음 한 번 내려받습니다.
 - 아래 명령은 BomLens를 설치한 상태에서 실행하는 예시입니다.
@@ -99,7 +99,7 @@ SK텔레콤이 공개한 오픈소스인 [BomLens](https://github.com/sktelecom/
 
 - Hugging Face 계정 설정의 Access Tokens에서 read 권한 토큰을 만듭니다. 세분화(fine-grained)
   토큰이라면 해당 저장소 읽기를 따로 허용해야 합니다.
-- 토큰을 `HF_TOKEN`으로 넘기는 방법과 게이트 저장소 조건은 [비공개 모델과 게이트 모델](https://sktelecom.github.io/bomlens/ko/guides/ai-model/#비공개-모델과-게이트-모델)에
+- 토큰을 `HF_TOKEN`으로 넘기는 방법과 게이트 저장소 조건은 [비공개 모델과 게이트 모델](https://owasp.github.io/bomlens/ko/guides/ai-model/#비공개-모델과-게이트-모델)에
   있습니다.
 
 결과로 다음이 나옵니다.
@@ -120,7 +120,7 @@ SK텔레콤이 공개한 오픈소스인 [BomLens](https://github.com/sktelecom/
 - 비어 있는 항목은 두 종류로 나뉩니다. 모델 카드에 쓰면 채워지는 것과, 사람이 판단해야 하는
   것입니다. 앞의 것부터 메우시면 됩니다.
 - 보고서가 실제로 어떤 모습인지는 예시로 미리 볼 수 있습니다. 예시 모델을 스캔해 나온
-  [적합성 보고서](https://sktelecom.github.io/bomlens/ko/samples/aether-7b-5attn_conformance.html)를
+  [적합성 보고서](https://owasp.github.io/bomlens/ko/samples/aether-7b-5attn_conformance.html)를
   브라우저에서 그대로 열어 볼 수 있습니다. 묶음별 충족 현황과 검토 대상 라이선스가 맨 위에,
   항목별 판정이 그 아래에 나옵니다.
 
@@ -129,7 +129,7 @@ SK텔레콤이 공개한 오픈소스인 [BomLens](https://github.com/sktelecom/
 - [모델 카드](../model-card/) — AI SBOM의 재료
 - [공개 전 체크리스트](../checklist/) — 공개 전 점검 항목
 - [SBOM이란](/guide/supply-chain/sbom/what-is-sbom/) — SBOM 일반
-- [BomLens AI 모델 가이드](https://sktelecom.github.io/bomlens/ko/guides/ai-model/) — 설치와 실행, 보고서 읽는 법
+- [BomLens AI 모델 가이드](https://owasp.github.io/bomlens/ko/guides/ai-model/) — 설치와 실행, 보고서 읽는 법
 - [BomLens](/guide/supply-chain/for-suppliers/skt-scanner/) — SBOM 생성 도구 소개
 
 ## 참고 자료
