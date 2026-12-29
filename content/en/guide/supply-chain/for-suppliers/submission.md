@@ -49,7 +49,7 @@ Required information in the body:
 2. Representative information (name, department, contact)
 3. Project information (system name, detailed version)
 4. Tool used and its version (e.g., BomLens, cdxgen)
-5. If a vendor binary has no PURL you can give, the component name and the reason (see [Submission Requirements](../requirements/#5-first-party-components))
+5. If a vendor binary, or a component with no file of its own (for example a HAL compiled into the firmware), has no PURL you can give, the component name and the reason (see [Submission Requirements](../requirements/#5-first-party-components))
 
 ## 4. Post-Submission Validation and Actions
 

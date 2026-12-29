@@ -40,7 +40,7 @@ Missing transitive dependencies are the most common reason for rejection. Be sur
 
 ### 4. Identifier (PURL) Check
 SK Telecom's system maps vulnerabilities by PURL. This is the most important item.
-- [ ] Does every component (`components`) object contain a `purl` field? (Entries of type `file` and `operating-system`, and first-party components that carry a supplier and a SHA-512 hash, are exempt; see the PURL section of [Submission Requirements](../requirements/).)
+- [ ] Does every component (`components`) object contain a `purl` field? (Entries of type `file` and `operating-system`, and the components that [section 5 of Submission Requirements](../requirements/#5-first-party-components) accepts without a PURL, are exempt.)
 - [ ] Does the number of components with a PURL match (or come close to) the total component count?
 - [ ] Does the PURL format follow the standard (`pkg:type/namespace/name@version`)?
 - [ ] Is every PURL type one that the Package URL specification defines? A type invented by a tool (for example `pkg:applications/`) passes format validation, but it names no repository to query, so matching fails.
@@ -51,7 +51,7 @@ SK Telecom's system maps vulnerabilities by PURL. This is the most important ite
 - [ ] For rpm/deb/apk packages, is the distribution in the namespace (between the type and the package name)? If it only appears in a query parameter (`?distro=...`), it is not recognized and is rejected the same way as an empty namespace.
 - [ ] Did a binary scan produce components with no PURL? Syft's binary catalogers can leave entries with no PURL when the ecosystem cannot be determined. Remove those entries or replace them with the real components.
 
-Use the commands below to check the PURL count directly. The total component count and the PURL-bearing count should be equal. If you declared first-party components, a difference equal to their number is expected.
+Use the commands below to check the PURL count directly. The total component count and the PURL-bearing count should be equal. If you list components without a PURL under section 5 of Submission Requirements, a difference equal to their number is expected.
 
 ```bash
 # CycloneDX: the two values should be equal
