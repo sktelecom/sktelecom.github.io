@@ -248,7 +248,7 @@ For a vendor binary that is in no public repository, leave the PURL out, give th
 
 A closed-source component compiled into an executable or firmware, such as a chip vendor's HAL, has no file of its own and so no SHA-512 to give. Whether you built it or a vendor supplied it, it is accepted without a PURL and a hash when its `type` is `library` or `framework` and it has a name, a version, a supplier and `bomlens:origin`. In the submission email, give the component name and the reason it has no PURL here too. Do not use this exception for a component you deliver as a file; give its SHA-512. A type that is delivered as a file, such as an application or firmware, needs a SHA-512.
 
-The BomLens conformance report lists by name, as warnings, the components it accepts without a PURL this way, with components that have no file of their own on a separate list. None of them block the submission, and SK Telecom looks through the lists on receipt. If you made the SBOM with another tool, add `bomlens:origin` to the `properties` of those components yourself. SPDX 2.x cannot carry this property, so submit CycloneDX.
+The BomLens conformance report lists by name, as warnings, the components it accepts without a PURL this way, with components that have no file of their own on a separate list. BomLens accepts components with no file of their own from v1.19.2; the conformance check of earlier versions fails them. None of them block the submission, and SK Telecom looks through the lists on receipt. If you made the SBOM with another tool, add `bomlens:origin` to the `properties` of those components yourself. SPDX 2.x cannot carry this property, so submit CycloneDX.
 
 ### Example declaration file
 
